@@ -10,11 +10,7 @@
 
     <header class="ab-header">
       <a href="index.html" class="ab-brand" aria-label="ARCHBUILD by Faiz and Associates">
-        <img class="ab-brand-mark" src="src/1797506074628.jpg" alt="">
-        <span class="ab-brand-text">
-          ARCHBUILD
-          <small>BY FAIZ & ASSOCIATES</small>
-        </span>
+        <img class="ab-brand-wordmark" src="src/1797506074882.jpg" alt="ARCHBUILD by Faiz & Associates">
       </a>
 
       <button class="ab-menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
