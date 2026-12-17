@@ -38,22 +38,21 @@
 }
 
 .ab-brand-mark {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #c6a875;
-  color: #e4cca0;
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: block;
+  object-fit: contain;
+  filter: invert(1) grayscale(1) contrast(1.25);
+  mix-blend-mode: screen;
 }
 
 .ab-brand-text {
-  color: #fff;
+  color: #f4f0e8;
   font-family: 'Manrope', sans-serif;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 3.5px;
 }
 
 .ab-brand-text span {
