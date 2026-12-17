@@ -9,10 +9,10 @@
     </div>
 
     <header class="ab-header">
-      <a href="index.html" class="ab-brand">
-        <span class="ab-brand-mark">A.</span>
+      <a href="index.html" class="ab-brand" aria-label="ARCHBUILD by Faiz and Associates">
+        <img class="ab-brand-mark" src="src/1797506074628.jpg" alt="">
         <span class="ab-brand-text">
-          ARCH<span>BUILD</span>
+          ARCHBUILD
           <small>BY FAIZ & ASSOCIATES</small>
         </span>
       </a>
