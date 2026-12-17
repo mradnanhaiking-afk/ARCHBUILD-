@@ -92,11 +92,8 @@ img{max-width:100%;display:block}
   border-bottom:1px solid rgba(255,255,255,.08);
 }
 .nav-inner{height:82px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:12px;line-height:1;text-decoration:none}
-.logo-mark{width:48px;height:48px;object-fit:contain;filter:invert(1) grayscale(1) contrast(1.25);mix-blend-mode:screen}
-.logo-copy{display:flex;flex-direction:column;gap:5px}
-.logo strong{font-family:var(--heading);font-size:23px;letter-spacing:3.5px;font-weight:800;color:#f4f0e8}
-.logo span{font-size:8px;letter-spacing:2.3px;color:var(--gold-light);font-weight:600}
+.logo{display:flex;align-items:center;line-height:1;text-decoration:none}
+.logo-mark{display:block;width:190px;height:58px;object-fit:contain;border-radius:2px}
 .nav-links{display:flex;align-items:center;gap:31px}
 .nav-links>a,.nav-dropdown-trigger{
   font-size:11px;
@@ -293,7 +290,7 @@ img{max-width:100%;display:block}
 /* FOOTER */
 .footer{background:#091321;color:#b4bdc7;padding:70px 0 25px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:45px;padding-bottom:50px}
-.footer-logo{font-family:var(--heading);font-size:26px;letter-spacing:5px;color:white}
+.footer-logo img{display:block;width:190px;height:58px;object-fit:contain;border-radius:2px}
 .footer-brand p{font-size:12px;line-height:1.9;margin-top:18px;max-width:270px}
 .footer-column h4{color:var(--gold-light);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:23px}
 .footer-column a,.footer-column p{display:block;color:#aab4bf;font-size:11px;line-height:2.2;margin-bottom:7px;overflow-wrap:anywhere}
@@ -402,11 +399,7 @@ img{max-width:100%;display:block}
 <nav class="navbar">
   <div class="container nav-inner">
     <a href="index.html" class="logo" aria-label="ARCHBUILD by Faiz and Associates">
-      <img class="logo-mark" src="src/1797506074628.jpg" alt="">
-      <span class="logo-copy">
-        <strong>ARCHBUILD</strong>
-        <span>BY FAIZ & ASSOCIATES</span>
-      </span>
+      <img class="logo-mark" src="src/1797506074882.jpg" alt="ARCHBUILD by Faiz & Associates">
     </a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
@@ -838,7 +831,7 @@ img{max-width:100%;display:block}
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo">ARCHBUILD <span style="color:#c7a66a;font-size:9px;letter-spacing:2px;display:block;margin-top:7px;">BY FAIZ & ASSOCIATES</span></div>
+        <div class="footer-logo"><img src="src/1797506074882.jpg" alt="ARCHBUILD by Faiz & Associates"></div>
         <p>
           By Faiz & Associates. Thoughtful architecture,
           planning and design-focused building solutions
