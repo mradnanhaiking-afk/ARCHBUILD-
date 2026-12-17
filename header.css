@@ -37,36 +37,13 @@
   text-decoration: none;
 }
 
-.ab-brand-mark {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
+.ab-brand-wordmark {
   display: block;
+  width: 190px;
+  height: 58px;
+  flex: 0 0 auto;
   object-fit: contain;
-  filter: invert(1) grayscale(1) contrast(1.25);
-  mix-blend-mode: screen;
-}
-
-.ab-brand-text {
-  color: #f4f0e8;
-  font-family: 'Manrope', sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 3.5px;
-}
-
-.ab-brand-text span {
-  color: #e4cca0;
-}
-
-.ab-brand-text small {
-  display: block;
-  margin-top: 3px;
-  color: #bdc5ce;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  border-radius: 2px;
 }
 
 .ab-nav {
@@ -254,13 +231,8 @@
 }
 
 @media (max-width: 420px) {
-  .ab-brand-text {
-    font-size: 17px;
-    letter-spacing: 2px;
-  }
-
-  .ab-brand-mark {
-    width: 38px;
-    height: 38px;
+  .ab-brand-wordmark {
+    width: 160px;
+    height: 50px;
   }
 }
