@@ -10,7 +10,7 @@
 
     <header class="ab-header">
       <a href="index.html" class="ab-brand" aria-label="ARCHBUILD by Faiz and Associates">
-        <img class="ab-brand-emblem" src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/1797506074628.jpg" alt="ARCHBUILD emblem"><img class="ab-brand-wordmark" src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/1797506074882.jpg" alt="ARCHBUILD by Faiz & Associates">
+        <img class="ab-brand-emblem" src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/1797506074628.jpg" alt="ARCHBUILD emblem"><img class="ab-brand-wordmark" src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/IMG_20261217_171604.png" alt="ARCHBUILD by Faiz & Associates">
       </a>
 
       <button class="ab-menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
