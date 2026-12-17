@@ -999,5 +999,48 @@ document.querySelectorAll(".reveal").forEach(function(element){
 });
 </script>
 
+
+<script>
+/* ARCHBUILD interaction layer */
+(function(){
+  const buttons=document.querySelectorAll('.btn,.btn-gold,.btn-outline,.submit-btn');
+  buttons.forEach(function(button){
+    button.addEventListener('pointermove',function(event){
+      if(event.pointerType!=='mouse') return;
+      const rect=button.getBoundingClientRect();
+      const dx=(event.clientX-(rect.left+rect.width/2))/rect.width;
+      const dy=(event.clientY-(rect.top+rect.height/2))/rect.height;
+      button.style.setProperty('--mag-x',(dx*5).toFixed(2)+'px');
+      button.style.setProperty('--mag-y',(dy*5).toFixed(2)+'px');
+      button.style.transform='translate3d(var(--mag-x),var(--mag-y),0)';
+    });
+    button.addEventListener('pointerleave',function(){
+      button.style.removeProperty('--mag-x');
+      button.style.removeProperty('--mag-y');
+      button.style.removeProperty('transform');
+    });
+  });
+  const progress=document.createElement('div');
+  progress.className='ab-scroll-progress';
+  progress.setAttribute('aria-hidden','true');
+  document.body.appendChild(progress);
+  let ticking=false;
+  function updateProgress(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const amount=max>0?window.scrollY/max:0;
+    progress.style.transform='scaleX('+amount+')';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){window.requestAnimationFrame(updateProgress);ticking=true;}
+  },{passive:true});
+  updateProgress();
+})();
+</script>
+<style>
+.ab-scroll-progress{position:fixed;z-index:2000;left:0;top:0;width:100%;height:3px;background:#c8ff3d;transform:scaleX(0);transform-origin:left;pointer-events:none;box-shadow:0 0 14px rgba(200,255,61,.55)}
+@media(prefers-reduced-motion:reduce){.ab-scroll-progress{display:none}}
+</style>
+
 </body>
 </html>
