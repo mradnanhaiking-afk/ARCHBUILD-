@@ -1,1025 +1,256 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0E1419">
-<meta name="description" content="ARCHBUILD by Faiz & Associates — Architecture, planning, construction and interior design in Ranchi, Jharkhand.">
-<meta name="robots" content="index,follow">
-<title>ARCHBUILD | Architecture & Design Studio — Ranchi</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee7da">
+<title>ARCHBUILD — by Faiz & Associates | Architecture & Construction, Ranchi</title>
+<meta name="description" content="ARCHBUILD by Faiz & Associates — architecture, interior design, planning and construction in Ranchi, Jharkhand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --ink:#0E1419;
-  --ink-2:#141C23;
-  --ink-3:#1A242D;
-  --paper:#F2EFE8;
-  --paper-2:#E8E3D8;
-  --accent:#B8956A;
-  --accent-soft:#D4BA92;
-  --muted:#78838E;
-  --muted-2:#5A6571;
-  --serif:'Playfair Display',Georgia,serif;
-  --sans:'DM Sans',system-ui,sans-serif;
-  --mono:'JetBrains Mono',monospace;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --gutter:clamp(20px,5vw,64px);
-  --rule:rgba(255,255,255,.1);
-  --rule-dark:rgba(14,20,25,.13);
-}
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{
-  font-family:var(--sans);
-  background:var(--ink);
-  color:var(--paper);
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-body.menu-open{overflow:hidden}
-a{text-decoration:none;color:inherit}
-img,svg{display:block;max-width:100%}
-button{font:inherit;border:0;background:none;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent-soft);outline-offset:5px}
-::selection{background:var(--accent);color:var(--ink)}
-.wrap{width:min(1320px,calc(100% - var(--gutter)*2));margin-inline:auto}
-
-.display{
-  font-family:var(--serif);
-  font-weight:500;
-  font-size:clamp(34px,5.4vw,72px);
-  line-height:1.06;
-  letter-spacing:-.02em;
-}
-.display em{font-style:italic}
-.lede{font-size:14.5px;line-height:1.95;color:var(--muted);max-width:56ch}
-.section--paper .lede{color:var(--muted-2)}
-.kicker{
-  display:flex;align-items:center;gap:14px;
-  font-family:var(--mono);font-size:10px;
-  letter-spacing:.3em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:26px;
-}
-.kicker::before{content:'';width:34px;height:1px;background:var(--accent)}
-.mono{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:15px 30px;font-family:var(--mono);
-  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  border:1px solid currentColor;
-  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s;
-}
-.btn-dark{color:var(--ink);border-color:var(--ink)}
-.btn-dark:hover{background:var(--ink);color:var(--paper)}
-.btn-light{color:var(--paper);border-color:rgba(255,255,255,.42)}
-.btn-light:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.link{
-  position:relative;display:inline-block;
-  font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.16em;text-transform:uppercase;
-  padding-bottom:4px;
-}
-.link::after{
-  content:'';position:absolute;left:0;bottom:0;
-  width:100%;height:1px;background:currentColor;
-  transform:scaleX(0);transform-origin:left;
-  transition:transform .5s var(--ease);
-}
-.link:hover::after{transform:scaleX(1)}
-.link-light{color:var(--paper)}
-.link-dark{color:var(--ink)}
-
-/* Loader */
-.loader{
-  position:fixed;inset:0;z-index:9999;
-  background:var(--ink);
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:24px;
-  transition:transform .9s var(--ease);
-}
-.loader-word{font-family:var(--serif);font-size:clamp(28px,6vw,56px);letter-spacing:.03em;display:flex;overflow:hidden}
-.loader-word span{display:inline-block;animation:loaderUp .8s var(--ease) both}
-.loader-word span:nth-child(2){animation-delay:.04s}
-.loader-word span:nth-child(3){animation-delay:.08s}
-.loader-word span:nth-child(4){animation-delay:.12s}
-.loader-word span:nth-child(5){animation-delay:.16s}
-.loader-word span:nth-child(6){animation-delay:.2s}
-.loader-word span:nth-child(7){animation-delay:.24s}
-.loader-word span:nth-child(8){animation-delay:.28s}
-.loader-word span:nth-child(9){animation-delay:.32s}
-@keyframes loaderUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
-.loader-sub{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
-.loader-bar{width:min(220px,50vw);height:1px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
-.loader-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:loaderFill 1.1s .2s var(--ease) both}
-@keyframes loaderFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.loader.is-out{transform:translateY(-100%);pointer-events:none}
-
-/* Topbar */
-.topbar{background:#070B0F;color:#6C7782;font:9.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
-.topbar-inner{display:flex;justify-content:space-between;gap:16px}
-.topbar-right{display:flex;gap:26px}
-
-/* Navigation */
-.navbar{position:sticky;top:0;z-index:900;background:rgba(14,20,25,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
-.nav-inner{height:82px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-emblem{width:44px;height:44px;border-radius:50%;object-fit:contain}
-.logo-wordmark{width:180px;height:42px;object-fit:contain}
-.nav-links{display:flex;align-items:center;gap:30px}
-.nav-links>a,.nav-dropdown-trigger{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
-  text-transform:uppercase;color:#C0C8D0;transition:color .3s;
-}
-.nav-links>a:hover,.nav-dropdown-trigger:hover{color:var(--accent-soft)}
-.nav-dropdown{position:relative}
-.nav-dropdown-trigger{padding:12px 0}
-.mega-menu{
-  position:absolute;top:calc(100% + 18px);left:-30px;width:260px;
-  padding:6px;background:var(--ink-2);
-  border:1px solid rgba(184,149,106,.2);
-  box-shadow:0 24px 56px rgba(0,0,0,.55);
-  opacity:0;visibility:hidden;transform:translateY(-8px);
-  transition:opacity .3s,transform .3s,visibility .3s;
-}
-.nav-dropdown:hover .mega-menu,.nav-dropdown.open .mega-menu{
-  opacity:1;visibility:visible;transform:translateY(0)
-}
-.mega-menu a{display:block;padding:12px 16px;font-size:12px;color:#C0C8D0;border-bottom:1px solid rgba(255,255,255,.06)}
-.mega-menu a:last-child{border:0}
-.mega-menu a:hover{color:var(--accent-soft);padding-left:22px}
-.menu-toggle{display:none;color:var(--paper);font-size:22px;line-height:1}
-
-/* Hero */
-.hero{position:relative;height:100vh;min-height:660px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--ink)}
-.hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hero-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.06);transform-origin:50% 40%}
-.hero-media::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(8,12,17,.94),rgba(8,12,17,.68) 42%,rgba(8,12,17,.22)),linear-gradient(0deg,rgba(8,12,17,.72),transparent 42%);
-}
-.hero-content{position:relative;z-index:1;width:min(1320px,calc(100% - var(--gutter)*2));margin-inline:auto;padding-bottom:clamp(80px,12vh,140px)}
-.hero-eyebrow{display:flex;align-items:center;gap:14px;font:10px var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:28px}
-.hero-eyebrow::before{content:'';width:44px;height:1px;background:var(--accent)}
-.hero-title{font-family:var(--serif);font-weight:500;font-size:clamp(48px,8vw,112px);line-height:1;letter-spacing:-.025em;max-width:14ch}
-.hero-title em{font-style:italic}
-.hero-lede{margin-top:28px;max-width:46ch;font-size:14.5px;line-height:1.95;color:#B4BEC8}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:38px}
-.hero-foot{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 var(--gutter) 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;font:9px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.42)}
-.hero-scroll{display:flex;align-items:center;gap:12px}
-.hero-scroll i{display:block;width:44px;height:1px;background:var(--accent);animation:scrollPulse 2.6s infinite}
-@keyframes scrollPulse{0%,100%{transform:scaleX(.3);opacity:.35}50%{transform:scaleX(1);opacity:1}}
-
-/* Marquee */
-.marquee{border-block:1px solid var(--rule);background:var(--ink-2);padding:18px 0;overflow:hidden;display:flex}
-.marquee-track{display:flex;gap:56px;flex-shrink:0;animation:marquee 42s linear infinite;padding-right:56px}
-.marquee-track span{font:10px var(--mono);letter-spacing:.28em;text-transform:uppercase;color:#64707C;white-space:nowrap;display:flex;align-items:center;gap:56px}
-.marquee-track span::after{content:'';width:4px;height:4px;background:var(--accent);transform:rotate(45deg);flex-shrink:0}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-/* Sections and reveals */
-.section{padding:clamp(84px,12vh,160px) 0;position:relative}
-.section--paper{background:var(--paper);color:var(--ink)}
-.section--ink2{background:var(--ink-2)}
-.section--ink3{background:var(--ink-3)}
-.reveal-lines .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
-.reveal-lines .line>i{display:block;font-style:normal;transform:translateY(112%);transition:transform 1.1s var(--ease)}
-.reveal-lines.is-in .line>i{transform:translateY(0)}
-.reveal-lines .line:nth-child(2)>i{transition-delay:.08s}
-.reveal-lines .line:nth-child(3)>i{transition-delay:.16s}
-.rule{height:1px;background:var(--rule);transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--ease)}
-.rule.is-in{transform:scaleX(1)}
-.section--paper .rule{background:var(--rule-dark)}
-.soft{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:.18s}
-.soft.is-in{opacity:1;transform:translateY(0)}
-.clip-reveal{position:relative;overflow:hidden}
-.clip-reveal img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.5s var(--ease)}
-.clip-reveal.is-in img{transform:scale(1)}
-
-/* Intro */
-.intro-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,88px);align-items:start}
-.intro-body{padding-top:20px}
-.intro-visual{position:relative;margin-top:56px}
-.intro-visual .clip-reveal{height:clamp(380px,62vh,660px)}
-.intro-coord{position:absolute;left:0;top:-30px;font:9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
-.intro-badge{position:absolute;right:-14px;bottom:-14px;background:var(--ink);color:var(--paper);padding:22px 26px;text-align:center;font:22px var(--serif)}
-.intro-badge small{display:block;font:8.5px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--accent-soft);margin-top:9px}
-.intro-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;padding-top:32px;border-top:1px solid var(--rule-dark)}
-.intro-stat strong{display:block;font:500 clamp(28px,3.4vw,42px) var(--serif);line-height:1}
-.intro-stat span{display:block;margin-top:10px;font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2)}
-
-/* Services */
-.svc-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:56px}
-.svc-list{border-top:1px solid var(--rule)}
-.svc-row{display:grid;grid-template-columns:70px minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,44px);align-items:start;padding:30px 0;border-bottom:1px solid var(--rule);position:relative;transition:padding-left .55s var(--ease)}
-.svc-row::before{content:'';position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,rgba(184,149,106,.09),transparent 72%);transition:width .65s;pointer-events:none}
-.svc-row:hover{padding-left:16px}
-.svc-row:hover::before{width:100%}
-.svc-idx{font:11px var(--mono);letter-spacing:.14em;color:var(--accent);padding-top:7px}
-.svc-title{font:500 clamp(21px,2.6vw,32px)/1.2 var(--serif);color:var(--paper);display:inline-block;transition:color .4s}
-.svc-row:hover .svc-title{color:var(--accent-soft)}
-.svc-meta{font:9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#5F6B77;margin-top:12px}
-.svc-scope{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s}
-.svc-row:hover .svc-scope,.svc-row:focus-within .svc-scope{grid-template-rows:1fr}
-.svc-scope-inner{overflow:hidden}
-.svc-scope ul{list-style:none;padding-top:4px}
-.svc-scope li{font-size:12.5px;line-height:2;color:#8D99A5;padding-left:18px;position:relative}
-.svc-scope li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--accent)}
-
-/* Founder */
-.founder{background:var(--paper-2);color:var(--ink)}
-.founder-inner{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,80px);align-items:center}
-.founder-mark{position:relative;padding:clamp(34px,5vw,60px);background:var(--paper);border:1px solid rgba(14,20,25,.09)}
-.founder-mark::before{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:var(--accent)}
-.founder-mark .display{font-size:clamp(36px,5.2vw,64px)}
-.founder-quote{font:italic clamp(17px,1.9vw,21px)/1.75 var(--serif);color:#3A4652;margin-top:24px}
-.founder-name{font:26px var(--serif);margin-top:32px}
-.founder-role{font:9.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#8E6F3E;margin-top:9px}
-.founder-sig{margin-top:28px;padding-top:18px;border-top:1px solid rgba(14,20,25,.12);font:9px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#8B9298}
-.founder-figure .clip-reveal{height:clamp(360px,58vh,600px)}
-
-/* Team */
-.team{height:100vh;min-height:640px;overflow:hidden;position:relative;background:var(--ink)}
-.team-inner{height:100%;display:flex;flex-direction:column;justify-content:center}
-.team-head{padding:0 var(--gutter);margin-bottom:clamp(28px,5vh,52px)}
-.team-head .display{max-width:14ch}
-.team-track{display:flex;gap:clamp(18px,2vw,28px);padding:0 var(--gutter);will-change:transform}
-.team-item{flex:0 0 auto;width:clamp(320px,34vw,480px);height:clamp(340px,54vh,520px);position:relative;overflow:hidden;background:var(--ink-3);border:1px solid var(--rule)}
-.team-item img{width:100%;height:100%;object-fit:cover;filter:saturate(.84);transition:transform 1.2s var(--ease),filter .6s}
-.team-item:hover img{transform:scale(1.05);filter:saturate(1)}
-.team-item::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(6,12,18,.9));pointer-events:none}
-.team-cap{position:absolute;left:24px;right:24px;bottom:24px;z-index:1}
-.team-cap span{display:block;font:8.5px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:9px}
-.team-cap h3{font:500 clamp(17px,2vw,24px)/1.25 var(--serif)}
-.team-note{flex:0 0 auto;width:clamp(300px,32vw,440px);height:clamp(340px,54vh,520px);display:flex;flex-direction:column;justify-content:space-between;padding:34px;border:1px solid var(--rule);background:linear-gradient(150deg,rgba(184,149,106,.08),transparent 62%)}
-.team-note .display{font-size:clamp(24px,3vw,36px)}
-.team-note p{font-size:12.5px;line-height:1.95;color:#8D99A5;margin-top:18px;max-width:34ch}
-
-/* Process */
-.timeline{position:relative;margin-top:60px}
-.timeline-rail{height:1px;background:var(--rule-dark);transform:scaleX(0);transform-origin:left;transition:transform 1.7s var(--ease)}
-.timeline-rail.is-in{transform:scaleX(1)}
-.timeline-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,44px);margin-top:44px}
-.step{position:relative}
-.step::before{content:'';position:absolute;left:0;top:-51px;width:9px;height:9px;background:var(--paper);border:1px solid var(--accent);transform:rotate(45deg)}
-.step span{font:9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.step h3{font:500 clamp(19px,2.2vw,27px) var(--serif);margin:16px 0 12px}
-.step p{font-size:12.5px;line-height:1.95;color:var(--muted-2)}
-
-/* Contact */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);margin-top:56px;align-items:start}
-.contact-rows{border-top:1px solid var(--rule)}
-.contact-row{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.contact-row dt{font:9.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.contact-row dd{font-size:13.5px;line-height:1.9;color:#B4BEC8;overflow-wrap:anywhere}
-.contact-row dd a:hover{color:var(--accent-soft)}
-.map-frame{width:100%;height:clamp(300px,44vh,420px);border:0;filter:grayscale(45%) contrast(1.05);display:block}
-.map-actions{margin-top:26px}
-
-/* CTA */
-.cta{position:relative;padding:clamp(100px,17vh,190px) 0;overflow:hidden;background:var(--ink-2);text-align:center}
-.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(184,149,106,.12),transparent 68%);pointer-events:none}
-.cta-inner{position:relative;z-index:1}
-.cta .display{max-width:16ch;margin-inline:auto}
-.cta .lede{margin:26px auto 0;text-align:center;max-width:52ch}
-.cta .kicker{justify-content:center}
-.cta-btn-row{margin-top:38px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
-
-/* Footer */
-.footer{background:#070B0F;color:#8B96A2;padding:72px 0 26px;border-top:1px solid rgba(255,255,255,.06)}
-.footer-top{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:clamp(24px,4vw,56px);padding-bottom:52px;border-bottom:1px solid rgba(255,255,255,.07)}
-.footer-logo img{width:170px;height:50px;object-fit:contain}
-.footer-brand p{font-size:12.5px;line-height:2;margin-top:20px;max-width:32ch;color:#7E8A96}
-.footer-col h4{font:9.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
-.footer-col a,.footer-col p{display:block;font-size:12px;line-height:2.1;color:#8B96A2;overflow-wrap:anywhere;transition:color .3s}
-.footer-col a:hover{color:var(--accent-soft)}
-.footer-bottom{padding-top:24px;display:flex;justify-content:space-between;gap:16px;font:9px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#5D6874}
-
-/* WhatsApp */
-.wa{position:fixed;right:24px;bottom:24px;z-index:880;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s,background .3s}
-.wa:hover{transform:translateY(-4px) scale(1.04);background:#1FBE5A}
-.wa svg{width:27px;height:27px;fill:#fff}
-
-/* Responsive */
-@media(max-width:1080px){
-  .intro-grid{grid-template-columns:1fr;gap:52px}
-  .intro-visual{margin-top:0;order:-1}
-  .founder-inner{grid-template-columns:1fr;gap:44px}
-  .founder-figure{order:-1}
-  .contact-grid{grid-template-columns:1fr;gap:44px}
-  .footer-top{grid-template-columns:1fr 1fr;gap:36px 28px}
-}
-@media(max-width:900px){
-  .hero{min-height:600px}
-  .hero-title{font-size:clamp(42px,11vw,64px)}
-  .hero-foot .mono:first-child{display:none}
-  .svc-head{grid-template-columns:1fr;gap:24px}
-  .svc-row{grid-template-columns:52px 1fr;gap:14px;padding:26px 0}
-  .svc-scope{grid-column:1/-1;grid-template-rows:1fr}
-  .svc-meta{grid-column:1/-1;margin-top:14px}
-  .svc-row:hover{padding-left:0}
-  .team{height:auto;min-height:0;overflow:visible;padding:clamp(84px,12vh,140px) 0}
-  .team-inner{height:auto}
-  .team-track{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:16px;transform:none!important}
-  .team-item,.team-note{scroll-snap-align:start;width:78vw;height:400px}
-  .timeline-steps{grid-template-columns:1fr 1fr;gap:38px 24px}
-  .timeline-rail{display:none}
-  .step{border-top:1px solid var(--rule-dark);padding-top:24px}
-  .step::before{display:none}
-}
-@media(max-width:760px){
-  .topbar-right{display:none}
-  .topbar-inner{justify-content:center}
-  .nav-inner{height:70px}
-  .logo-emblem{width:38px;height:38px}
-  .logo-wordmark{width:154px;height:36px}
-  .menu-toggle{display:block;position:relative;z-index:960;padding:10px}
-  .nav-links{
-    position:fixed;inset:0;background:var(--ink);
-    padding:120px var(--gutter) 48px;
-    flex-direction:column;align-items:flex-start;gap:26px;
-    transform:translateY(-100%);transition:transform .6s var(--ease);
-    z-index:950;overflow-y:auto;visibility:hidden;
-  }
-  .nav-links.active{transform:translateY(0);visibility:visible}
-  .nav-links>a{font-size:15px;letter-spacing:.1em}
-  .nav-dropdown{width:100%}
-  .nav-dropdown-trigger{font-size:15px;letter-spacing:.1em}
-  .mega-menu{position:static;width:100%;margin-top:16px;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none}
-  .nav-dropdown.open .mega-menu{display:block}
-  .mega-menu a{font-size:13px;padding:12px 10px}
-  .hero{min-height:0;height:auto}
-  .hero-media{position:relative;height:62vh;min-height:420px;inset:auto}
-  .hero-media::after{background:linear-gradient(0deg,rgba(8,12,17,.94),transparent 55%)}
-  .hero-content{position:relative;padding:36px 0 64px}
-  .hero-foot{display:none}
-  .hero-title{font-size:clamp(40px,12vw,56px)}
-  .hero-actions{flex-direction:column;align-items:stretch;gap:18px}
-  .btn{width:100%}
-  .hero-actions .link{align-self:center}
-  .intro-stats{grid-template-columns:1fr;gap:22px}
-  .contact-row{grid-template-columns:1fr;gap:8px}
-  .footer-top{grid-template-columns:1fr}
-  .footer-bottom{flex-direction:column;gap:8px}
-  .cta-btn-row{flex-direction:column;align-items:stretch}
-  .wa{right:14px;bottom:14px;width:48px;height:48px}
-  .wa svg{width:24px;height:24px}
-}
-@media(max-width:420px){
-  .display{font-size:clamp(28px,9vw,40px)}
-  .timeline-steps{grid-template-columns:1fr}
-  .svc-row{grid-template-columns:40px 1fr}
-  .team-item,.team-note{width:86vw;height:360px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .reveal-lines .line>i{transform:none}
-  .soft{opacity:1;transform:none}
-  .rule,.timeline-rail{transform:scaleX(1)}
-  .clip-reveal img{transform:none}
-  .team{height:auto;min-height:0;overflow:visible}
-  .team-inner{height:auto}
-  .team-track{overflow-x:auto}
-}
-
-/* ARCHBUILD TEMPLATE APPLICATION — STUDIO EDIT x VELLARQ editorial architecture direction */
-:root{
-  --ink:#171a17;--ink-2:#20251f;--ink-3:#2a3028;
-  --paper:#f1efe8;--paper-2:#e6e2d8;
-  --accent:#a58b63;--accent-soft:#d1bd98;
-  --muted:#a7aaa0;--muted-2:#73786f;
-  --serif:'Playfair Display',Georgia,serif;
-  --sans:'DM Sans',system-ui,sans-serif;
-  --mono:'JetBrains Mono',monospace;
-  --rule:rgba(255,255,255,.14);--rule-dark:rgba(23,26,23,.16);
-}
-body{background:var(--ink);color:var(--paper)}
-::selection{background:#bca47b;color:#171a17}
-.topbar{background:#111410;color:#b9b7ad;border-color:rgba(255,255,255,.08)}
-.navbar{background:rgba(23,26,23,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.12)}
-.nav-links>a,.nav-dropdown-trigger{font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:#e2e0d8}
-.nav-links>a:hover,.nav-dropdown-trigger:hover{color:var(--accent-soft)}
-.logo-emblem{border-radius:0}
-.mega-menu{background:#20251f;border-color:rgba(209,189,152,.22);border-radius:2px}
-.hero{min-height:min(900px,100svh);height:100svh;background:#171a17}
-.hero-media img{filter:saturate(.58) contrast(1.08);transform:scale(1.025)}
-.hero-media::after{background:linear-gradient(90deg,rgba(12,15,12,.83),rgba(12,15,12,.42) 48%,rgba(12,15,12,.08)),linear-gradient(0deg,rgba(12,15,12,.66),transparent 52%)}
-.hero-content{padding-bottom:clamp(100px,15vh,170px)}
-.hero-eyebrow,.kicker{font-family:var(--mono);letter-spacing:.22em;color:var(--accent-soft)}
-.hero-title{font-family:var(--serif);font-size:clamp(56px,9vw,132px);line-height:.94;letter-spacing:-.045em;max-width:10ch}
-.hero-title em,.display em{color:var(--accent-soft)}
-.hero-lede{max-width:43ch;color:rgba(241,239,232,.76);font-size:15px}
-.btn{font-family:var(--sans);font-size:10px;letter-spacing:.13em;border-radius:999px;padding:16px 27px;transition:transform .4s cubic-bezier(.16,1,.3,1),background .35s,color .35s,border-color .35s}
-.btn-light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.btn-light:hover{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--ink);transform:translateY(-3px)}
-.link{font-family:var(--sans);font-size:11px;letter-spacing:.1em}
-.hero-foot{color:rgba(241,239,232,.6);font-family:var(--sans);letter-spacing:.13em}
-.marquee{background:#222720;border-block-color:rgba(255,255,255,.1)}
-.marquee-track span{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:#b9bdb2}
-.marquee-track span::after{background:var(--accent-soft)}
-.section{padding:clamp(90px,12vw,170px) 0}
-.section--paper{background:var(--paper);color:var(--ink)}
-.section--ink2{background:#20251f}
-.section--ink3{background:#2a3028}
-.display{font-size:clamp(42px,6.3vw,88px);line-height:1.02;letter-spacing:-.04em}
-.lede{font-size:14px;line-height:2;color:#777b71}
-.kicker{font-size:9px;letter-spacing:.24em}
-.intro-grid{grid-template-columns:1.05fr .95fr;gap:clamp(38px,8vw,130px);align-items:center}
-.intro-visual{margin-top:35px}
-.intro-visual .clip-reveal{height:clamp(430px,68vh,760px)}
-.intro-coord{font-size:9px;letter-spacing:.15em;color:#7d8076}
-.intro-badge{right:-22px;bottom:28px;background:#20251f;color:var(--paper);padding:24px 30px;box-shadow:0 20px 50px rgba(0,0,0,.16)}
-.intro-badge small{color:var(--accent-soft)}
-.intro-stats{border-color:rgba(23,26,23,.17)}
-.intro-stat strong{font-family:var(--serif);font-weight:400}
-.intro-stat span{font-family:var(--sans);letter-spacing:.12em;color:#777b71}
-.svc-head{margin-bottom:70px}
-.svc-list{border-color:rgba(255,255,255,.16)}
-.svc-row{grid-template-columns:58px minmax(0,1fr) minmax(220px,.75fr);padding:34px 0;border-color:rgba(255,255,255,.16);transition:padding .5s cubic-bezier(.16,1,.3,1),background .4s}
-.svc-row:hover{padding-left:18px;background:linear-gradient(90deg,rgba(209,189,152,.08),transparent 70%)}
-.svc-idx{font-family:var(--mono);color:var(--accent-soft)}
-.svc-title{font-family:var(--serif);font-weight:400;font-size:clamp(25px,3vw,39px);letter-spacing:-.025em}
-.svc-meta{font-family:var(--sans);letter-spacing:.12em;color:#a5aa9f}
-.svc-scope{color:#c4c6bc;font-size:12px;line-height:2}
-.founder{background:var(--paper);color:var(--ink)}
-.founder-inner{max-width:1320px}
-.founder-quote{font-family:var(--serif);font-size:clamp(32px,5vw,66px);line-height:1.13;letter-spacing:-.03em}
-.founder-name{font-family:var(--serif)}
-.founder-role{font-family:var(--sans);letter-spacing:.13em}
-.team{background:#171a17}
-.team-head{max-width:900px}
-.team-track{gap:24px}
-.team-note{background:#252b24;border-color:rgba(209,189,152,.2)}
-.team-item{border:1px solid rgba(255,255,255,.13);background:#20251f}
-.team-item img{filter:saturate(.72)}
-.team-cap{background:linear-gradient(0deg,rgba(12,15,12,.9),transparent)}
-.team-cap h3{font-family:var(--serif);font-weight:400}
-.section#process{background:var(--paper);color:var(--ink)}
-.timeline-steps{gap:0}
-.step{border-top:1px solid rgba(23,26,23,.2)}
-.step h3{font-family:var(--serif);font-weight:400}
-.contact-grid{background:#20251f}
-.contact-row{border-color:rgba(255,255,255,.15)}
-.cta{background:#a58b63;color:#171a17}
-.cta .btn-light{background:#171a17;color:#f1efe8;border-color:#171a17}
-.cta .btn-light:hover{background:#f1efe8;color:#171a17;border-color:#f1efe8}
-.footer{background:#111410}
-.footer-col a,.footer-brand p{color:#a6aa9f}
-.footer-bottom{border-color:rgba(255,255,255,.12);color:#858a80}
-.wa{box-shadow:0 12px 35px rgba(0,0,0,.25)}
-@media(max-width:900px){
- .intro-grid{grid-template-columns:1fr;gap:50px}
- .intro-visual{margin:35px 0 0}
- .intro-visual .clip-reveal{height:56vw;min-height:320px}
- .svc-row{grid-template-columns:38px 1fr;gap:14px}
- .svc-scope{grid-column:2}
-}
-@media(max-width:600px){
- .hero{height:88svh;min-height:680px}
- .hero-title{font-size:clamp(52px,14vw,82px)}
- .hero-foot{font-size:8px;letter-spacing:.1em}
- .hero-foot span:first-child{display:none}
- .section{padding:82px 0}
- .intro-badge{right:0;bottom:18px}
- .svc-head{grid-template-columns:1fr;gap:20px}
- .svc-row{padding:25px 0}
- .team-track{gap:14px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-
-</style>
-  <link rel="stylesheet" href="studio-template.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./ns-credit-template.css?v=1">
 </head>
-
 <body>
-
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-word">
-    <span>A</span><span>R</span><span>C</span><span>H</span><span>B</span><span>U</span><span>I</span><span>L</span><span>D</span>
-  </div>
-  <div class="loader-bar"><i></i></div>
-  <div class="loader-sub">Faiz &amp; Associates · Ranchi</div>
-</div>
-
-<div class="topbar">
-  <div class="wrap topbar-inner">
-    <div>Architecture · Planning · Construction · Interiors</div>
-    <div class="topbar-right"><span>Ranchi, Jharkhand</span><span>+91 94715 37238</span></div>
-  </div>
-</div>
-
-<nav class="navbar" aria-label="Main navigation">
-  <div class="wrap nav-inner">
-    <a href="index.html" class="logo" aria-label="ARCHBUILD by Faiz and Associates">
-      <img class="logo-emblem" src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/1797506074628.jpg" alt="ARCHBUILD emblem">
-      <img class="logo-wordmark" src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/IMG_20261217_171604.png" alt="ARCHBUILD by Faiz &amp; Associates">
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="./index.html" aria-label="ARCHBUILD home">
+      <span class="brand-mark">A</span>
+      <span><span class="brand-name">ARCH<span>BUILD</span></span><small>BY FAIZ & ASSOCIATES</small></span>
     </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./services.html">Services</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./planning.html">Planning</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">☾</button>
+      <a class="nav-cta" href="https://wa.me/919471537238">Let's Talk</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
-
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-
-      <div class="nav-dropdown" id="serviceDropdown">
-        <button class="nav-dropdown-trigger" id="serviceTrigger" aria-expanded="false" aria-controls="serviceMenu">Services ▾</button>
-        <div class="mega-menu" id="serviceMenu">
-          <a href="services.html">All Services</a>
-          <a href="planning.html">RMC &amp; RRDA Map Passing</a>
-          <a href="architecture.html">Architecture &amp; Design</a>
-          <a href="construction.html">Building Execution</a>
-          <a href="interior.html">Interior Design</a>
-        </div>
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <div class="eyebrow">ARCHITECTURE · INTERIORS · CONSTRUCTION</div>
+      <h1>Spaces made for <em>living.</em></h1>
+      <p class="hero-desc">Thoughtful architecture, considered interiors and dependable construction — bringing your ideas together with clarity, care and craft.</p>
+      <div class="hero-actions">
+        <a class="btn" href="./projects.html">Explore Our Work <span>↗</span></a>
+        <a class="btn-outline" href="./contact.html">Start a Conversation</a>
       </div>
-
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
+      <div class="hero-trust"><i></i> Turning Dreams into Reality.</div>
+      <div class="hero-bottom-note"><b>↘</b> Scroll to explore ARCHBUILD</div>
     </div>
-  </div>
-</nav>
-
-<section class="hero" id="hero">
-  <div class="hero-media">
-    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=88" alt="Contemporary architecture at dusk" fetchpriority="high">
-  </div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">Faiz &amp; Associates · Ranchi</div>
-    <h1 class="hero-title reveal-lines" id="heroTitle">
-      <span class="line"><i>Turning Dreams</i></span>
-      <span class="line"><i>into <em>Reality.</em></i></span>
-    </h1>
-    <p class="hero-lede soft">Thoughtful architecture, refined spaces and carefully planned construction solutions — bringing your vision to life with creativity, clarity and attention to detail.</p>
-    <div class="hero-actions soft">
-      <a href="services.html" class="btn btn-light">Explore Services</a>
-      <a href="contact.html" class="link link-light">Discuss Your Project</a>
+    <div class="hero-visual reveal">
+      <div class="hero-photo">
+        <img src="./src/1797506074882.jpg" alt="Architectural design visual by ARCHBUILD">
+        <div class="photo-caption"><small>DESIGN · DETAIL · PURPOSE</small><h3>Built around your vision.</h3></div>
+      </div>
+      <div class="hero-stamp">ARCHBUILD<br>RANCHI · INDIA</div>
+      <div class="hero-badge">
+        <div class="hero-badge-icon">⌂</div>
+        <div><strong>Thoughtful by design</strong><small>From concept to completion</small></div>
+      </div>
+      <div class="hero-side-note">BY FAIZ & ASSOCIATES</div>
     </div>
-  </div>
-  <div class="hero-foot">
-    <span>23.3441° N · 85.3096° E</span>
-    <span class="hero-scroll"><i></i> Scroll</span>
-    <span>Est. 2016</span>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
+<div class="marquee" aria-label="Our services">
   <div class="marquee-track">
-    <span>Architecture</span><span>Map Passing</span><span>3D Visualisation</span><span>Construction</span><span>Interiors</span><span>Space Planning</span>
-    <span>Architecture</span><span>Map Passing</span><span>3D Visualisation</span><span>Construction</span><span>Interiors</span><span>Space Planning</span>
+    <span>ARCHITECTURE <b>✳</b></span><span>INTERIOR DESIGN <b>✳</b></span><span>PLANNING & APPROVALS <b>✳</b></span><span>CONSTRUCTION <b>✳</b></span>
+    <span>ARCHITECTURE <b>✳</b></span><span>INTERIOR DESIGN <b>✳</b></span><span>PLANNING & APPROVALS <b>✳</b></span><span>CONSTRUCTION <b>✳</b></span>
   </div>
 </div>
 
-<section class="section section--paper" id="about">
-  <div class="wrap intro-grid">
-    <div class="intro-visual">
-      <div class="intro-coord">23.3441° N · 85.3096° E — RANCHI</div>
-      <div class="clip-reveal"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Contemporary architectural interior" loading="lazy"></div>
-      <div class="intro-badge">F&amp;A<small>Est. with Vision</small></div>
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><strong>01</strong><p>ARCHITECTURAL DESIGN</p></div>
+    <div class="stat"><strong>02</strong><p>INTERIOR DESIGN</p></div>
+    <div class="stat"><strong>03</strong><p>PLANNING & CONSTRUCTION</p></div>
+  </div>
+</section>
+
+<section class="features" id="services-overview">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <div class="eyebrow">WHAT WE DO</div>
+      <h2 class="title">A considered approach to every space.</h2>
+      <p class="copy">From the first sketch to the finer details, we bring design and execution into one clear process.</p>
     </div>
-    <div class="intro-body">
-      <div class="kicker">Welcome to ARCHBUILD</div>
-      <h2 class="display reveal-lines"><span class="line"><i>Spaces Designed</i></span><span class="line"><i>with <em>Purpose.</em></i></span></h2>
-      <div class="rule" style="margin:30px 0"></div>
-      <p class="lede soft">ARCHBUILD by Faiz &amp; Associates brings together architectural thinking, practical planning and design-focused solutions. Every project begins with understanding the client's vision and translating it into a thoughtful plan.</p>
-      <p class="lede soft" style="margin-top:18px">From initial drawings and visual concepts to construction coordination, our approach focuses on functionality, aesthetics and attention to detail.</p>
-      <div class="intro-stats soft">
-        <div class="intro-stat"><strong>06</strong><span>Service Disciplines</span></div>
-        <div class="intro-stat"><strong>360°</strong><span>Design to Execution</span></div>
-        <div class="intro-stat"><strong>RMC</strong><span>&amp; RRDA Map Support</span></div>
-      </div>
+    <div class="feature-grid">
+      <article class="feature reveal"><div class="feature-icon">⌂</div><h3>Architecture</h3><p>Distinctive spaces shaped around the site, your needs and the way you live.</p></article>
+      <article class="feature reveal"><div class="feature-icon">◇</div><h3>Interior Design</h3><p>Balanced interiors with thoughtful layouts, materials, light and detail.</p></article>
+      <article class="feature reveal"><div class="feature-icon">▤</div><h3>Planning</h3><p>Practical drawings and planning support to help move your project forward.</p></article>
+      <article class="feature reveal"><div class="feature-icon">▧</div><h3>Construction</h3><p>Coordinated construction work with attention to quality and finish.</p></article>
     </div>
   </div>
 </section>
 
-<section class="section section--ink2" id="services">
+<section class="loan-section">
   <div class="wrap">
-    <div class="svc-head">
-      <div><div class="kicker">What We Do</div><h2 class="display reveal-lines"><span class="line"><i>Our <em>Expertise.</em></i></span></h2></div>
-      <a href="services.html" class="link link-light soft">View All Services</a>
-    </div>
-
-    <div class="svc-list">
-      <a href="planning.html" class="svc-row">
-        <div class="svc-idx">01</div><div><h3 class="svc-title">RMC &amp; RRDA Map Passing</h3><div class="svc-meta">Planning · Documentation</div></div>
-        <div class="svc-scope"><div class="svc-scope-inner"><ul><li>Building plan drawings</li><li>Document preparation guidance</li><li>Submission coordination</li><li>Approval process guidance</li></ul></div></div>
-      </a>
-      <a href="architecture.html" class="svc-row">
-        <div class="svc-idx">02</div><div><h3 class="svc-title">Architecture &amp; Design</h3><div class="svc-meta">2D Planning · Space Design</div></div>
-        <div class="svc-scope"><div class="svc-scope-inner"><ul><li>Floor plan development</li><li>2D architectural drawings</li><li>Building elevation concepts</li><li>Space planning and layouts</li></ul></div></div>
-      </a>
-      <a href="architecture.html" class="svc-row">
-        <div class="svc-idx">03</div><div><h3 class="svc-title">3D View &amp; Visualization</h3><div class="svc-meta">Visualisation · Material Studies</div></div>
-        <div class="svc-scope"><div class="svc-scope-inner"><ul><li>3D exterior elevation views</li><li>Architectural visualization</li><li>Material and colour previews</li><li>Interior 3D concepts</li></ul></div></div>
-      </a>
-      <a href="construction.html" class="svc-row">
-        <div class="svc-idx">04</div><div><h3 class="svc-title">Building Execution</h3><div class="svc-meta">Site Supervision · Coordination</div></div>
-        <div class="svc-scope"><div class="svc-scope-inner"><ul><li>Site supervision</li><li>Work-stage coordination</li><li>Progress monitoring</li><li>Execution planning</li></ul></div></div>
-      </a>
-      <a href="construction.html" class="svc-row">
-        <div class="svc-idx">05</div><div><h3 class="svc-title">Construction</h3><div class="svc-meta">Civil · Structural · Residential</div></div>
-        <div class="svc-scope"><div class="svc-scope-inner"><ul><li>Residential building work</li><li>Civil and structural work</li><li>Material coordination</li><li>Construction progress planning</li></ul></div></div>
-      </a>
-      <a href="interior.html" class="svc-row">
-        <div class="svc-idx">06</div><div><h3 class="svc-title">Interior Design</h3><div class="svc-meta">Layouts · Finishes · Lighting</div></div>
-        <div class="svc-scope"><div class="svc-scope-inner"><ul><li>Interior space planning</li><li>False ceiling and lighting concepts</li><li>Furniture layout planning</li><li>Material and finish selection</li></ul></div></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-
-<section class="section" id="design-focus" style="padding:clamp(90px,11vw,150px) 0;background:#08090a">
-  <div class="wrap">
-    <div class="svc-head" style="display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px">
-      <div><div class="kicker">Design in Focus · Visual References</div>
-        <h2 class="display"><span class="line"><i>Spaces. Form.</i></span><span class="line"><i><em>Atmosphere.</em></i></span></h2>
+    <div class="loan-panel reveal">
+      <div class="loan-content">
+        <div class="eyebrow">THE ARCHBUILD APPROACH</div>
+        <h2 class="title">Good spaces begin with good questions.</h2>
+        <p class="copy">Every project starts by understanding the people, the place and the purpose. From there, we develop a clear design direction and a practical way to bring it to life.</p>
+        <ul class="arch-list">
+          <li><b>✓</b><span>Understand your brief, priorities and site requirements.</span></li>
+          <li><b>✓</b><span>Develop the design, drawings and material direction.</span></li>
+          <li><b>✓</b><span>Coordinate planning and construction stages.</span></li>
+        </ul>
+        <a class="btn" href="./process.html">Understand Our Process <span>↗</span></a>
       </div>
-      <p class="lede" style="max-width:330px">A visual language shaped by proportion, material, light and the way people experience a space.</p>
-    </div>
-    <div class="design-focus-grid" style="display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch">
-      <article class="design-focus-card" style="position:relative;min-height:520px;overflow:hidden;background:#101113">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1500&q=88" alt="Contemporary residential architecture visual reference" loading="lazy" style="width:100%;height:100%;min-height:520px;object-fit:cover;filter:saturate(.65)">
-        <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,4,.86),transparent 58%)"></div>
-        <div style="position:absolute;left:28px;right:28px;bottom:28px">
-          <div class="kicker">01 / Residential</div><h3 style="font:500 clamp(28px,4vw,46px) var(--ab-display);margin:10px 0">Architecture &amp; Form</h3>
+      <div class="loan-visual">
+        <div class="loan-visual-top"><small>PROJECT JOURNEY</small><span class="live-indicator"><i></i> DESIGN TO DELIVERY</span></div>
+        <h3>From idea to built space.</h3>
+        <p class="subtext">A clear sequence, shaped around your project.</p>
+        <div class="loan-mini-grid">
+          <div class="loan-mini"><span>01 · DISCOVER</span><strong>Brief</strong></div>
+          <div class="loan-mini"><span>02 · DEVELOP</span><strong>Design</strong></div>
+          <div class="loan-mini"><span>03 · PREPARE</span><strong>Plan</strong></div>
+          <div class="loan-mini"><span>04 · DELIVER</span><strong>Build</strong></div>
         </div>
-      </article>
-      <div style="display:grid;grid-template-rows:1fr 1fr;gap:18px">
-        <article class="design-focus-card" style="position:relative;min-height:245px;overflow:hidden;background:#101113">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85" alt="Contemporary interior design visual reference" loading="lazy" style="width:100%;height:100%;min-height:245px;object-fit:cover;filter:saturate(.6)">
-          <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,4,.86),transparent 70%)"></div>
-          <div style="position:absolute;left:24px;bottom:22px"><div class="kicker">02 / Interior</div><h3 style="font:500 25px var(--ab-display);margin-top:8px">Material &amp; Light</h3></div>
-        </article>
-        <article class="design-focus-card" style="position:relative;min-height:245px;overflow:hidden;background:#101113">
-          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85" alt="Architectural spatial composition visual reference" loading="lazy" style="width:100%;height:100%;min-height:245px;object-fit:cover;filter:saturate(.6)">
-          <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,4,.86),transparent 70%)"></div>
-          <div style="position:absolute;left:24px;bottom:22px"><div class="kicker">03 / Spatial Design</div><h3 style="font:500 25px var(--ab-display);margin-top:8px">Structure &amp; Detail</h3></div>
-        </article>
+        <div class="loan-meter"><div class="loan-meter-head"><span>One connected process</span><b>ARCHBUILD</b></div><div class="loan-meter-track"><div class="loan-meter-fill"></div></div></div>
+        <div class="loan-visual-foot"><span>Architecture · Interiors · Construction</span><b>RANCHI, INDIA</b></div>
       </div>
     </div>
-    <p style="font:10px var(--ab-body);letter-spacing:.1em;color:#777b80;margin-top:18px">IMAGE NOTE · These are illustrative visual references, not representations of completed ARCHBUILD projects.</p>
   </div>
 </section>
 
-<section class="section founder" id="founder">
-  <div class="wrap founder-inner">
-    <div class="founder-mark">
-      <div class="kicker">Leadership · Faiz &amp; Associates</div>
-      <h2 class="display reveal-lines"><span class="line"><i>A Vision Built</i></span><span class="line"><i>on <em>Experience.</em></i></span></h2>
-      <div class="rule" style="margin:28px 0"></div>
-      <p class="founder-quote soft">"Every project is approached with a commitment to thoughtful planning, practical design and responsible execution — balancing what is designed with what is actually buildable."</p>
-      <div class="founder-name">Er. Faiz</div>
-      <div class="founder-role">Founder &amp; Director · Civil Engineer</div>
-      <div class="founder-sig">Faiz &amp; Associates · ARCHBUILD</div>
-    </div>
-    <div class="founder-figure">
-      <div class="clip-reveal"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85" alt="Contemporary residential architecture" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<section class="team" id="team">
-  <div class="team-inner">
-    <div class="team-head">
-      <div class="kicker">The People Behind the Work</div>
-      <h2 class="display reveal-lines"><span class="line"><i>Good Work Is Built</i></span><span class="line"><i>by a <em>Strong Team.</em></i></span></h2>
-    </div>
-    <div class="team-track" id="teamTrack">
-      <article class="team-note">
-        <div><div class="mono" style="color:var(--accent)">01 — Studio</div><p>From the first conversation to the details on site, ARCHBUILD is powered by people who work together to move every project forward.</p></div>
-        <div class="mono" style="color:#5F6B77">Ranchi · Jharkhand</div>
-      </article>
-      <figure class="team-item">
-        <img src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/src/IMG-20261217-WA0003.jpg" alt="Er. Faiz with ARCHBUILD team at the office inauguration" loading="lazy">
-        <figcaption class="team-cap"><span>One Team · One Vision</span><h3>Introducing the ARCHBUILD team</h3></figcaption>
-      </figure>
-      <figure class="team-item">
-        <img src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/src/IMG-20261217-WA0004.jpg" alt="Er. Faiz and ARCHBUILD team together at the office" loading="lazy">
-        <figcaption class="team-cap"><span>At the Studio</span><h3>Working together, every day</h3></figcaption>
-      </figure>
-      <figure class="team-item">
-        <img src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/src/IMG-20261217-WA0005.jpg" alt="ARCHBUILD team celebrating together with Er. Faiz" loading="lazy">
-        <figcaption class="team-cap"><span>Team Moments</span><h3>The people behind ARCHBUILD</h3></figcaption>
-      </figure>
-      <article class="team-note">
-        <div><div class="mono" style="color:var(--accent)">04 — Collaboration</div><p>Er. Faiz works alongside the ARCHBUILD team across planning, drafting, visualisation and on-site coordination.</p></div>
-        <div class="mono" style="color:#5F6B77">Faiz &amp; Associates</div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section--paper" id="process">
+<section class="services" id="services">
   <div class="wrap">
-    <div class="kicker">Our Approach</div>
-    <h2 class="display reveal-lines"><span class="line"><i>From Vision</i></span><span class="line"><i>to <em>Reality.</em></i></span></h2>
-    <p class="lede soft" style="margin-top:24px">A thoughtful process helps turn project ideas into clear, actionable plans — one stage at a time.</p>
-    <div class="timeline">
-      <div class="timeline-rail" id="timelineRail"></div>
-      <div class="timeline-steps">
-        <div class="step"><span>01 / Discover</span><h3>Understand</h3><p>We begin by understanding your vision, requirements, preferences and project objectives.</p></div>
-        <div class="step"><span>02 / Plan</span><h3>Design</h3><p>Develop suitable layouts, architectural concepts and planning solutions for your project.</p></div>
-        <div class="step"><span>03 / Develop</span><h3>Coordinate</h3><p>Refine the proposed direction and coordinate the requirements for the next stages.</p></div>
-        <div class="step"><span>04 / Deliver</span><h3>Execute</h3><p>Move towards execution with attention to agreed specifications and project requirements.</p></div>
-      </div>
+    <div class="section-head reveal">
+      <div><div class="eyebrow">OUR SERVICES</div><h2 class="title">The right expertise<br>for every stage.</h2></div>
+      <p class="copy">A connected range of services for residential and commercial spaces — tailored to the scale and needs of each project.</p>
+    </div>
+    <div class="service-grid">
+      <a class="service reveal" href="./architecture.html"><span class="step-no">01 / DESIGN</span><h3>Architecture & Design</h3><p>Planning spaces, shaping forms and developing architectural drawings around your brief.</p><span class="service-arrow">Explore service ↗</span></a>
+      <a class="service reveal" href="./interior.html"><span class="step-no">02 / INTERIORS</span><h3>Interior Design</h3><p>Interior layouts, material palettes and details that make a space feel complete.</p><span class="service-arrow">Explore service ↗</span></a>
+      <a class="service reveal" href="./construction.html"><span class="step-no">03 / EXECUTION</span><h3>Construction</h3><p>Construction coordination and execution support from groundwork to finishing.</p><span class="service-arrow">Explore service ↗</span></a>
     </div>
   </div>
 </section>
 
-<section class="section" id="contact">
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-art reveal">
+      <img class="arch-image" src="./src/1797506074628.jpg" alt="Architectural project visual">
+      <div class="about-tag">ARCHBUILD<br>BY FAIZ & ASSOCIATES</div>
+    </div>
+    <div class="about-copy reveal">
+      <div class="eyebrow">ABOUT ARCHBUILD</div>
+      <h2 class="title">Design with purpose.<br><span class="gold">Build with care.</span></h2>
+      <p class="copy">ARCHBUILD — by Faiz & Associates is an architecture and construction practice based in Ranchi, Jharkhand. The work brings together architectural design, interior planning and construction services with a focus on practical, well-considered spaces.</p>
+      <p class="copy">Led by Er. Faiz, Founder & Director, the practice works to understand each brief and guide the project through its key stages.</p>
+      <div class="about-points">
+        <div><b>✓</b> Architecture & planning</div><div><b>✓</b> Interior design</div>
+        <div><b>✓</b> Construction services</div><div><b>✓</b> Project-focused approach</div>
+      </div>
+      <a class="btn-outline" href="./about.html">More About ARCHBUILD <span>↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
   <div class="wrap">
-    <div class="kicker">Connect With Us</div>
-    <h2 class="display reveal-lines"><span class="line"><i>Let's Start a</i></span><span class="line"><i><em>Conversation.</em></i></span></h2>
-    <p class="lede soft" style="margin-top:24px">Have a project in mind? Reach out to discuss your requirements and explore the next steps.</p>
-    <div class="contact-grid">
-      <dl class="contact-rows">
-        <div class="contact-row"><dt>Mobile</dt><dd><a href="tel:+919471537238">+91 94715 37238</a></dd></div>
-        <div class="contact-row"><dt>Office</dt><dd><a href="tel:+919386991602">+91 93869 91602</a></dd></div>
-        <div class="contact-row"><dt>Email</dt><dd><a href="mailto:faizassociates.rnc@gmail.com">faizassociates.rnc@gmail.com</a></dd></div>
-        <div class="contact-row"><dt>Instagram</dt><dd><a href="https://www.instagram.com/archbuild2016/" target="_blank" rel="noopener">@archbuild2016</a></dd></div>
-        <div class="contact-row"><dt>Address</dt><dd>G-8, Coral Tower, Beside Mall De-Core,<br>Lalpur Chowk, Ranchi – 834001, Jharkhand.</dd></div>
-      </dl>
-      <div>
-        <iframe class="map-frame" src="https://maps.google.com/maps?q=G-8%20Coral%20Tower%20Beside%20Mall%20De-Core%20Lalpur%20Chowk%20Ranchi%20834001&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Faiz and Associates office location"></iframe>
-        <div class="map-actions"><a href="https://www.google.com/maps/search/?api=1&query=G-8+Coral+Tower+Beside+Mall+De-Core+Lalpur+Chowk+Ranchi+834001" target="_blank" rel="noopener" class="link link-light">Get Directions</a></div>
-      </div>
+    <div class="center-head reveal"><div class="eyebrow">HOW WE WORK</div><h2 class="title">Your project, step by step.</h2><p class="copy">A straightforward process that keeps the brief, design and execution connected.</p></div>
+    <div class="steps">
+      <article class="step reveal"><span class="step-no">01</span><h3>Discuss</h3><p>We understand your requirements, site, priorities and expectations.</p></article>
+      <article class="step reveal"><span class="step-no">02</span><h3>Design</h3><p>We develop the concept, layout, drawings and design direction.</p></article>
+      <article class="step reveal"><span class="step-no">03</span><h3>Plan</h3><p>We align the details, planning requirements and execution approach.</p></article>
+      <article class="step reveal"><span class="step-no">04</span><h3>Build</h3><p>The project moves into construction and finishing coordination.</p></article>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap cta-inner">
-    <div class="kicker">Have a Project in Mind?</div>
-    <h2 class="display reveal-lines" style="text-align:center"><span class="line"><i>Let's Build Something</i></span><span class="line"><i><em>Meaningful Together.</em></i></span></h2>
-    <p class="lede soft">Whether you're planning a new home, exploring a design concept or looking for construction-related support, let's discuss your next project.</p>
-    <div class="cta-btn-row"><a href="contact.html" class="btn btn-light">Start Your Project</a></div>
-  </div>
-</section>
-
-<footer class="footer">
+<section class="results" id="design-focus">
   <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="footer-logo"><img src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/IMG_20261217_171604.png" alt="ARCHBUILD by Faiz &amp; Associates" loading="lazy"></div>
-        <p>By Faiz &amp; Associates. Thoughtful architecture, planning and design-focused building solutions in Ranchi, Jharkhand.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Quick Links</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Our Services</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Our Services</h4><a href="planning.html">Map Passing</a><a href="architecture.html">Architecture</a><a href="architecture.html">3D Visualization</a><a href="construction.html">Construction</a><a href="interior.html">Interior Design</a>
-      </div>
-      <div class="footer-col">
-        <h4>Get in Touch</h4><a href="tel:+919471537238">+91 94715 37238</a><a href="tel:+919386991602">+91 93869 91602</a><a href="mailto:faizassociates.rnc@gmail.com">faizassociates.rnc@gmail.com</a><a href="https://www.instagram.com/archbuild2016/" target="_blank" rel="noopener">Instagram @archbuild2016</a>
-      </div>
+    <div class="section-head reveal"><div><div class="eyebrow">DESIGN PERSPECTIVES</div><h2 class="title">Form, material<br>and atmosphere.</h2></div><p class="copy">Explore the design elements that shape considered spaces. Images shown are visual references and concept material, not a claim of completed ARCHBUILD projects.</p></div>
+    <div class="result-grid">
+      <article class="result"><strong>01</strong><span>SPACE PLANNING<br>AND FLOW</span></article>
+      <article class="result"><strong>02</strong><span>LIGHT, MATERIAL<br>AND TEXTURE</span></article>
+      <article class="result"><strong>03</strong><span>STRUCTURE<br>AND DETAIL</span></article>
+      <article class="result"><strong>04</strong><span>INTERIORS<br>AND FINISHES</span></article>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="currentYear"></span> ARCHBUILD by Faiz &amp; Associates. All Rights Reserved.</span>
-      <span>Designed with Purpose · Built with Vision</span>
+  </div>
+</section>
+
+<section class="why" id="why-us">
+  <div class="wrap why-grid">
+    <div class="reveal"><div class="eyebrow">WHY ARCHBUILD</div><h2 class="title">A clear path from the first conversation to the finished space.</h2><p class="copy">The details matter — but so does the bigger picture. Our approach keeps design decisions connected to practical requirements and the intended use of each space.</p><a class="btn-outline" href="./contact.html">Talk About Your Project ↗</a></div>
+    <div class="why-list">
+      <div class="why-item reveal"><b>Clarity</b><p>Clear conversations and a shared understanding of the brief.</p></div>
+      <div class="why-item reveal"><b>Design</b><p>Thoughtful layouts, proportions, materials and details.</p></div>
+      <div class="why-item reveal"><b>Coordination</b><p>Design and execution considered as connected stages.</p></div>
+      <div class="why-item reveal"><b>Purpose</b><p>Spaces shaped around real needs and everyday use.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="location-section" id="location">
+  <div class="wrap">
+    <div class="location-heading reveal"><div><div class="eyebrow">FIND US</div><h2 class="title">Visit ARCHBUILD<br>in Ranchi.</h2></div><p class="copy">Have a project in mind? Get in touch or visit our office to start a conversation.</p></div>
+    <div class="location-layout">
+      <div class="location-info reveal">
+        <div class="location-pin-icon">⌖</div><h3>Our Office</h3>
+        <p class="location-address">G-8, Coral Tower, Beside Mall De-Core, Lalpur Chowk, Ranchi – 834001, Jharkhand.</p>
+        <div class="location-meta">
+          <div><b>☎</b><span>+91 94715 37238<br>+91 93869 91602</span></div>
+          <div><b>✉</b><span>faizassociates.rnc@gmail.com</span></div>
+        </div>
+        <div class="location-actions"><a class="btn" href="https://wa.me/919471537238">WhatsApp Us</a><a class="btn-outline" href="tel:+919471537238">Call Office</a></div>
+      </div>
+      <div class="location-map-wrap reveal"><div class="map-label"><strong>ARCHBUILD — BY FAIZ & ASSOCIATES</strong><small>Lalpur Chowk, Ranchi</small></div><iframe title="ARCHBUILD office location" src="https://www.google.com/maps?q=Coral+Tower+Lalpur+Chowk+Ranchi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap"><div class="cta-panel reveal">
+    <div class="cta-copy"><div class="eyebrow">LET'S CREATE SOMETHING MEANINGFUL</div><h2>Have a space in mind?</h2><p>Tell us what you are planning. We’ll help you take the next step.</p></div>
+    <a class="btn" href="https://wa.me/919471537238">Start a Conversation ↗</a>
+  </div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about"><a class="brand" href="./index.html"><span class="brand-mark">A</span><span><span class="brand-name">ARCH<span>BUILD</span></span><small>BY FAIZ & ASSOCIATES</small></span></a><p>Architecture, interior design, planning and construction services in Ranchi, Jharkhand.</p><div class="footer-tagline">Turning Dreams into Reality.</div><div class="footer-socials"><a href="https://www.instagram.com/archbuild2016/" aria-label="Instagram">IG</a><a href="https://wa.me/919471537238" aria-label="WhatsApp">WA</a></div></div>
+      <div><h4>QUICK LINKS</h4><div class="footer-links"><a href="./about.html">About Us</a><a href="./services.html">Services</a><a href="./projects.html">Projects</a><a href="./contact.html">Contact</a></div></div>
+      <div><h4>OUR SERVICES</h4><div class="footer-links"><a href="./architecture.html">Architecture</a><a href="./interior.html">Interior Design</a><a href="./construction.html">Construction</a><a href="./planning.html">Planning & Approvals</a></div></div>
+      <div><h4>GET IN TOUCH</h4><div class="footer-links"><a href="tel:+919471537238">+91 94715 37238</a><a href="mailto:faizassociates.rnc@gmail.com">faizassociates.rnc@gmail.com</a><p>G-8, Coral Tower, Lalpur Chowk,<br>Ranchi – 834001, Jharkhand.</p></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 ARCHBUILD — by Faiz & Associates. All rights reserved.</span><span class="disclaimer">Website imagery may include illustrative design references. Project visuals are not represented as completed commissions unless stated.</span></div>
   </div>
 </footer>
-
-<a href="https://wa.me/919471537238" class="wa" target="_blank" rel="noopener" aria-label="Chat with ARCHBUILD on WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.86 3 3.03 8.82 3.03 15.98c0 2.29.6 4.53 1.75 6.51L3 29l6.68-1.75a12.98 12.98 0 0 0 6.33 1.61h.01c7.16 0 12.98-5.82 12.99-12.98A12.9 12.9 0 0 0 25.2 6.7 12.9 12.9 0 0 0 16.02 3zm0 23.67h-.01a10.8 10.8 0 0 1-5.5-1.5l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.72 10.72 0 0 1-1.65-5.74c0-5.92 4.82-10.74 10.75-10.74 2.87 0 5.56 1.12 7.59 3.15a10.67 10.67 0 0 1 3.14 7.6c0 5.92-4.82 10.74-10.75 10.74zm5.9-8.05c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.61-1.91-1.8-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/></svg>
-</a>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<a class="whatsapp-float" href="https://wa.me/919471537238" aria-label="Chat with ARCHBUILD on WhatsApp">WA</a>
 
 <script>
-document.addEventListener('DOMContentLoaded',function(){
-  'use strict';
-
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const loader=document.getElementById('loader');
-  const menuToggle=document.getElementById('menuToggle');
-  const navLinks=document.getElementById('navLinks');
-  const serviceDropdown=document.getElementById('serviceDropdown');
-  const serviceTrigger=document.getElementById('serviceTrigger');
-
-  /* Current year */
-  const yearEl=document.getElementById('currentYear');
-  if(yearEl) yearEl.textContent=new Date().getFullYear();
-
-  /* Mobile menu */
-  function closeMenu(){
-    if(!navLinks||!menuToggle)return;
-    navLinks.classList.remove('active');
-    menuToggle.textContent='☰';
-    menuToggle.setAttribute('aria-expanded','false');
-    menuToggle.setAttribute('aria-label','Open navigation');
-    document.body.classList.remove('menu-open');
-  }
-
-  if(menuToggle&&navLinks){
-    menuToggle.addEventListener('click',function(){
-      const open=!navLinks.classList.contains('active');
-      navLinks.classList.toggle('active',open);
-      menuToggle.textContent=open?'✕':'☰';
-      menuToggle.setAttribute('aria-expanded',String(open));
-      menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-      document.body.classList.toggle('menu-open',open);
-    });
-
-    navLinks.querySelectorAll('a').forEach(function(link){
-      link.addEventListener('click',closeMenu);
-    });
-
-    document.addEventListener('keydown',function(e){
-      if(e.key==='Escape'){
-        closeMenu();
-        if(serviceDropdown)serviceDropdown.classList.remove('open');
-        if(serviceTrigger)serviceTrigger.setAttribute('aria-expanded','false');
-      }
-    });
-
-    window.addEventListener('resize',function(){
-      if(window.innerWidth>760)closeMenu();
-    });
-  }
-
-  /* Services dropdown */
-  if(serviceDropdown&&serviceTrigger){
-    serviceTrigger.addEventListener('click',function(e){
-      e.stopPropagation();
-      const open=!serviceDropdown.classList.contains('open');
-      serviceDropdown.classList.toggle('open',open);
-      serviceTrigger.setAttribute('aria-expanded',String(open));
-    });
-
-    document.addEventListener('click',function(e){
-      if(!serviceDropdown.contains(e.target)){
-        serviceDropdown.classList.remove('open');
-        serviceTrigger.setAttribute('aria-expanded','false');
-      }
-    });
-  }
-
-  /* Reveal animations — one system only */
-  const revealEls=document.querySelectorAll('.reveal-lines,.rule,.soft,.timeline-rail,.clip-reveal');
-
-  if(reduced||!('IntersectionObserver' in window)){
-    revealEls.forEach(el=>el.classList.add('is-in'));
-  }else{
-    const observer=new IntersectionObserver(function(entries,obs){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('is-in');
-          obs.unobserve(entry.target);
-        }
-      });
-    },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
-
-    revealEls.forEach(el=>observer.observe(el));
-  }
-
-  /* Loader always exits, even if external resources fail */
-  function hideLoader(){
-    document.documentElement.classList.add('is-ready');
-    if(!loader)return;
-    loader.classList.add('is-out');
-    window.setTimeout(function(){
-      loader.style.display='none';
-    },950);
-  }
-
-  if(reduced){
-    if(loader)loader.style.display='none';
-  }else{
-    window.addEventListener('load',function(){
-      window.setTimeout(hideLoader,450);
-    },{once:true});
-
-    window.setTimeout(hideLoader,3500);
-  }
-
-  /* Smooth scroll + GSAP */
-  let lenis=null;
-  const hasGSAP=typeof window.gsap!=='undefined';
-  const hasScrollTrigger=hasGSAP&&typeof window.ScrollTrigger!=='undefined';
-
-  if(!reduced&&typeof window.Lenis!=='undefined'){
-    try{
-      lenis=new Lenis({lerp:.09,smoothWheel:true,wheelMultiplier:1,touchMultiplier:1.4});
-
-      if(hasScrollTrigger){
-        lenis.on('scroll',ScrollTrigger.update);
-      }
-
-      function raf(time){
-        if(lenis)lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-    }catch(error){
-      console.warn('Smooth scrolling unavailable:',error);
-      lenis=null;
-    }
-  }
-
-  /* GSAP effects */
-  if(hasScrollTrigger&&!reduced){
-    gsap.registerPlugin(ScrollTrigger);
-
-    const heroMedia=document.querySelector('.hero-media img');
-    const heroContent=document.querySelector('.hero-content');
-    const heroFoot=document.querySelector('.hero-foot');
-
-    if(heroMedia){
-      gsap.to(heroMedia,{
-        scale:1.12,ease:'none',
-        scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}
-      });
-    }
-
-    if(heroContent){
-      gsap.to(heroContent,{
-        y:-60,opacity:.2,ease:'none',
-        scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}
-      });
-    }
-
-    if(heroFoot){
-      gsap.to(heroFoot,{
-        opacity:0,ease:'none',
-        scrollTrigger:{trigger:'.hero',start:'top top',end:'40% top',scrub:true}
-      });
-    }
-
-    /* Team horizontal scroll on desktop */
-    const teamSection=document.getElementById('team');
-    const teamTrack=document.getElementById('teamTrack');
-
-    if(teamSection&&teamTrack){
-      const mm=gsap.matchMedia();
-
-      mm.add('(min-width: 901px)',function(){
-        const distance=()=>Math.max(0,teamTrack.scrollWidth-window.innerWidth+80);
-
-        const tween=gsap.to(teamTrack,{
-          x:()=>-distance(),
-          ease:'none',
-          scrollTrigger:{
-            trigger:teamSection,
-            start:'top top',
-            end:()=>'+='+distance(),
-            pin:true,
-            scrub:1,
-            invalidateOnRefresh:true
-          }
-        });
-
-        return function(){
-          if(tween.scrollTrigger)tween.scrollTrigger.kill();
-          tween.kill();
-          gsap.set(teamTrack,{clearProps:'transform'});
-        };
-      });
-    }
-
-    /* Refresh after lazy images load */
-    document.querySelectorAll('img').forEach(function(img){
-      if(!img.complete){
-        img.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
-        img.addEventListener('error',()=>ScrollTrigger.refresh(),{once:true});
-      }
-    });
-
-    window.addEventListener('load',function(){
-      ScrollTrigger.refresh();
-    },{once:true});
-  }
-
-  /* Anchor links */
-  document.querySelectorAll('a[href^="#"]').forEach(function(link){
-    link.addEventListener('click',function(e){
-      const selector=link.getAttribute('href');
-      if(!selector||selector==='#')return;
-      const target=document.querySelector(selector);
-      if(!target)return;
-
-      e.preventDefault();
-
-      if(lenis){
-        lenis.scrollTo(target,{offset:-80,duration:1.2});
-      }else{
-        target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
-      }
-    });
-  });
-
-});
+(() => {
+  const root=document.documentElement;
+  const toggle=document.getElementById("themeToggle");
+  const menu=document.getElementById("menuBtn");
+  const links=document.getElementById("navLinks");
+  const header=document.getElementById("header");
+  const saved=localStorage.getItem("archbuild-theme");
+  const setTheme=(theme)=>{root.setAttribute("data-theme",theme);toggle.textContent=theme==="night"?"☀":"☾";localStorage.setItem("archbuild-theme",theme)};
+  setTheme(saved==="night"?"night":"day");
+  toggle.addEventListener("click",()=>setTheme(root.getAttribute("data-theme")==="day"?"night":"day"));
+  menu.addEventListener("click",()=>{links.classList.toggle("open");menu.textContent=links.classList.contains("open")?"×":"☰"});
+  links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");menu.textContent="☰"}));
+  window.addEventListener("scroll",()=>header.classList.toggle("scrolled",window.scrollY>35),{passive:true});
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("show");observer.unobserve(entry.target)}}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+})();
 </script>
-
 </body>
 </html>
-```
