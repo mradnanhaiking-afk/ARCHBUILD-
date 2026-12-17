@@ -11,6 +11,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./ns-credit-template.css?v=2">
+<style>
+.building-gallery-three{grid-template-columns:1.25fr .75fr;grid-template-rows:1fr 1fr;height:490px}
+.building-gallery-three .building-gallery-main{grid-row:1 / span 2;height:auto}
+.building-gallery-three .building-gallery-secondary,.building-gallery-three .building-gallery-tertiary{height:auto;min-height:0}
+@media(max-width:760px){.building-gallery-three{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.building-gallery-three .building-gallery-main{grid-row:auto;height:360px}.building-gallery-three .building-gallery-secondary,.building-gallery-three .building-gallery-tertiary{height:290px}}
+@media(max-width:440px){.building-gallery-three .building-gallery-main{height:290px}.building-gallery-three .building-gallery-secondary,.building-gallery-three .building-gallery-tertiary{height:250px}}
+</style>
 <link rel="icon" type="image/jpeg" href="./src/1797506074628.jpg">
 <link rel="apple-touch-icon" href="./src/1797506074628.jpg">
 </head>
@@ -80,7 +87,7 @@
       </div>
       <p class="copy">A closer look at building forms, facades and architectural details.</p>
     </div>
-    <div class="building-gallery">
+    <div class="building-gallery building-gallery-three">
       <figure class="building-gallery-main reveal">
         <img src="./src/src/src/IMG-20261217-WA0007.jpg" alt="Building exterior photograph">
         <figcaption><span>01</span> BUILDING FORM & FACADE</figcaption>
@@ -88,6 +95,10 @@
       <figure class="building-gallery-secondary reveal">
         <img src="./src/src/src/IMG-20261217-WA0009.jpg" alt="Architectural building photograph">
         <figcaption><span>02</span> ARCHITECTURAL DETAIL</figcaption>
+      </figure>
+      <figure class="building-gallery-tertiary reveal">
+        <img src="./src/src/src/IMG-20261217-WA0006.jpg" alt="Building and architectural photography">
+        <figcaption><span>03</span> BUILT ENVIRONMENT</figcaption>
       </figure>
     </div>
   </div>
