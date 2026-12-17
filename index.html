@@ -243,6 +243,32 @@ img{max-width:100%;display:block}
 .founder-role{font-size:10px;letter-spacing:2px;color:#9a7b48;text-transform:uppercase;margin-top:8px}
 .founder-signature{margin-top:35px;padding-top:20px;border-top:1px solid #ded5c5;color:#8b9298;font-size:10px;letter-spacing:2px;text-transform:uppercase}
 
+
+/* TEAM */
+.team-section{background:#0b1725;color:#fff;position:relative;overflow:hidden}
+.team-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 12%,rgba(199,166,106,.13),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.025),transparent 45%);pointer-events:none}
+.team-section .container{position:relative;z-index:1}
+.team-section .section-title{color:#fff;max-width:700px}
+.team-section .section-description{color:#aeb9c4;max-width:600px}
+.team-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:48px}
+.team-lead{flex:0 0 260px;padding:20px 23px;border:1px solid rgba(199,166,106,.35);background:rgba(255,255,255,.035);backdrop-filter:blur(12px)}
+.team-lead span{display:block;color:var(--gold-light);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.team-lead strong{display:block;font-family:var(--serif);font-size:25px;font-weight:500;color:#fff}
+.team-lead small{display:block;color:#aeb9c4;font-size:10px;letter-spacing:1px;margin-top:7px}
+.team-gallery{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:15px;align-items:stretch}
+.team-photo{position:relative;min-width:0;height:390px;overflow:hidden;background:#17283b;border:1px solid rgba(255,255,255,.12)}
+.team-photo:nth-child(2){margin-top:34px;height:356px}
+.team-photo:nth-child(3){margin-top:68px;height:322px}
+.team-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(.82)}
+.team-photo:hover img{transform:scale(1.055);filter:saturate(1)}
+.team-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(5,13,22,.88));pointer-events:none}
+.team-photo-caption{position:absolute;z-index:1;left:22px;right:22px;bottom:21px}
+.team-photo-caption span{display:block;color:var(--gold-light);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.team-photo-caption h3{font-family:var(--serif);font-size:21px;font-weight:500;color:#fff;line-height:1.25}
+.team-footnote{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);color:#8997a5;font-size:10px;letter-spacing:.5px;line-height:1.8}
+@media(max-width:900px){.team-gallery{grid-template-columns:1fr 1fr}.team-photo{height:350px}.team-photo:nth-child(2){margin-top:28px;height:322px}.team-photo:nth-child(3){grid-column:1/-1;margin-top:0;height:380px}}
+@media(max-width:700px){.team-heading{display:block}.team-lead{margin-top:28px;max-width:100%}.team-gallery{grid-template-columns:1fr;gap:16px}.team-photo,.team-photo:nth-child(2),.team-photo:nth-child(3){grid-column:auto;margin:0;height:340px}.team-photo:nth-child(3){height:360px}}
+
 /* DETAILS */
 .details-section{background:white}
 .details-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:45px}
@@ -674,6 +700,41 @@ img{max-width:100%;display:block}
         FAIZ & ASSOCIATES · ARCHBUILD
       </div>
     </div>
+  </div>
+</section>
+
+
+<!-- TEAM BEHIND ARCHBUILD -->
+<section class="section team-section">
+  <div class="container">
+    <div class="team-heading reveal">
+      <div>
+        <div class="section-label">The People Behind the Work</div>
+        <h2 class="section-title">Good Work Is Built<br>by a Strong Team.</h2>
+        <p class="section-description">From the first conversation to the details on site, ARCHBUILD is powered by people who work together to move every project forward.</p>
+      </div>
+      <div class="team-lead">
+        <span>Founder & Director</span>
+        <strong>Er. Faiz</strong>
+        <small>Civil Engineer · Faiz & Associates</small>
+      </div>
+    </div>
+
+    <div class="team-gallery">
+      <figure class="team-photo reveal">
+        <img src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/src/IMG-20261217-WA0003.jpg" alt="Er. Faiz with ARCHBUILD team at the office inauguration" loading="lazy">
+        <figcaption class="team-photo-caption"><span>One Team · One Vision</span><h3>Introducing the ARCHBUILD team</h3></figcaption>
+      </figure>
+      <figure class="team-photo reveal">
+        <img src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/src/IMG-20261217-WA0004.jpg" alt="Er. Faiz and ARCHBUILD team together at the office" loading="lazy">
+        <figcaption class="team-photo-caption"><span>At the Studio</span><h3>Working together, every day</h3></figcaption>
+      </figure>
+      <figure class="team-photo reveal">
+        <img src="https://mradnanhaiking-afk.github.io/ARCHBUILD-/src/src/IMG-20261217-WA0005.jpg" alt="ARCHBUILD team celebrating together with Er. Faiz" loading="lazy">
+        <figcaption class="team-photo-caption"><span>Team Moments</span><h3>The people behind ARCHBUILD</h3></figcaption>
+      </figure>
+    </div>
+    <p class="team-footnote">Er. Faiz is featured with the ARCHBUILD team. Individual team roles and designations are not listed because they have not been provided.</p>
   </div>
 </section>
 
