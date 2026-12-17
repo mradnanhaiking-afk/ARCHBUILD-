@@ -1158,3 +1158,26 @@ body.popup-open{overflow:hidden}
 .arch-contact a{color:var(--text);font-size:13px}
 .arch-contact a:hover{color:var(--accent)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{height:440px;max-width:620px;width:100%;margin:15px auto 0}.stats-grid{grid-template-columns:1fr 1fr}.stat{border-right:0;border-bottom:1px solid var(--line);padding:18px 10px}.stat:last-child{grid-column:1/-1}}
+
+/* Shared inner-page and project-gallery layout */
+.arch-page-hero{min-height:650px}
+.arch-page-hero .hero-grid{grid-template-columns:1.05fr .95fr}
+.arch-page-hero .hero-visual{height:460px}
+.arch-page-hero .hero-photo{inset:0 18px 18px 0}
+.arch-page-hero .hero-photo img{object-fit:cover}
+.arch-page-section{padding:95px 0}
+.arch-page-section.alt{background:var(--surface);border-block:1px solid var(--line)}
+.arch-page-copy{max-width:760px}
+.arch-page-copy .title{margin:18px 0 22px}
+.arch-page-copy>p{font-size:14px;line-height:1.95;color:var(--muted);margin:0 0 16px}
+.arch-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.arch-gallery-card{background:var(--card);border:1px solid var(--line);overflow:hidden}
+.arch-gallery-card img{width:100%;height:245px;object-fit:cover;display:block}
+.arch-gallery-card .gallery-copy{padding:22px}
+.arch-gallery-card h3{font:600 23px 'Playfair Display',serif;margin-bottom:9px}
+.arch-gallery-card p{font-size:12px;line-height:1.8;color:var(--muted)}
+.arch-gallery-card small{display:block;color:var(--accent);font-size:9px;font-weight:800;letter-spacing:1.4px;margin-bottom:10px}
+.arch-note{padding:17px 20px;background:var(--surface);border:1px solid var(--line);font-size:11px;line-height:1.8;color:var(--muted);margin-top:24px}
+.arch-page-cta{padding:0 0 95px}
+@media(max-width:900px){.arch-page-hero .hero-grid{grid-template-columns:1fr}.arch-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.arch-page-hero{min-height:0}.arch-page-hero .hero-visual{height:360px}.arch-page-section{padding:70px 0}.arch-gallery-grid{grid-template-columns:1fr}.arch-gallery-card img{height:230px}}
