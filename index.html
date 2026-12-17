@@ -92,9 +92,11 @@ img{max-width:100%;display:block}
   border-bottom:1px solid rgba(255,255,255,.08);
 }
 .nav-inner{height:82px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;flex-direction:column;line-height:1}
-.logo strong{font-family:var(--heading);font-size:26px;letter-spacing:5px;color:white}
-.logo span{font-size:8px;letter-spacing:3px;color:var(--gold);margin-top:8px}
+.logo{display:flex;align-items:center;gap:12px;line-height:1;text-decoration:none}
+.logo-mark{width:48px;height:48px;object-fit:contain;filter:invert(1) grayscale(1) contrast(1.25);mix-blend-mode:screen}
+.logo-copy{display:flex;flex-direction:column;gap:5px}
+.logo strong{font-family:var(--heading);font-size:23px;letter-spacing:3.5px;font-weight:800;color:#f4f0e8}
+.logo span{font-size:8px;letter-spacing:2.3px;color:var(--gold-light);font-weight:600}
 .nav-links{display:flex;align-items:center;gap:31px}
 .nav-links>a,.nav-dropdown-trigger{
   font-size:11px;
@@ -399,9 +401,12 @@ img{max-width:100%;display:block}
 
 <nav class="navbar">
   <div class="container nav-inner">
-    <a href="index.html" class="logo">
-      <strong>ARCHBUILD</strong>
-      <span>BY FAIZ & ASSOCIATES</span>
+    <a href="index.html" class="logo" aria-label="ARCHBUILD by Faiz and Associates">
+      <img class="logo-mark" src="src/1797506074628.jpg" alt="">
+      <span class="logo-copy">
+        <strong>ARCHBUILD</strong>
+        <span>BY FAIZ & ASSOCIATES</span>
+      </span>
     </a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
@@ -833,7 +838,7 @@ img{max-width:100%;display:block}
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo">ARCHBUILD</div>
+        <div class="footer-logo">ARCHBUILD <span style="color:#c7a66a;font-size:9px;letter-spacing:2px;display:block;margin-top:7px;">BY FAIZ & ASSOCIATES</span></div>
         <p>
           By Faiz & Associates. Thoughtful architecture,
           planning and design-focused building solutions
