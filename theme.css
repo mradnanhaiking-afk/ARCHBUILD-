@@ -285,3 +285,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ab-accent)!importan
  .hero:after{animation:none!important}
  .reveal{opacity:1!important;transform:none!important;clip-path:none!important}
 }
+
+
+/* ARCHBUILD — shared architecture-template visual language (STUDIO EDIT x VELLARQ inspired) */
+:root{
+ --navy:#171a17!important;--navy2:#20251f!important;
+ --gold:#a58b63!important;--gold2:#d1bd98!important;
+ --ivory:#f1efe8!important;--stone:#e6e2d8!important;
+ --muted:#a7aaa0!important;
+}
+body{font-family:'DM Sans',sans-serif!important}
+.ab-topbar{background:#111410!important;color:#c0bdb2!important}
+.ab-header{background:rgba(23,26,23,.88)!important;border-bottom:1px solid rgba(255,255,255,.12)!important;backdrop-filter:blur(22px)!important}
+.ab-nav>a,.ab-dropdown>button{font-family:'DM Sans',sans-serif!important;letter-spacing:.09em!important;color:#e7e4dc!important}
+.ab-nav>a:hover,.ab-dropdown>button:hover{color:#d1bd98!important}
+.ab-dropdown-menu{background:#20251f!important;border-color:rgba(209,189,152,.22)!important}
+.ab-dropdown-menu a:hover{background:rgba(209,189,152,.1)!important;color:#e4d5b9!important}
+.ab-nav>.ab-nav-cta{background:#a58b63!important;border:1px solid #a58b63!important;color:#171a17!important;border-radius:999px!important}
+.ab-nav>.ab-nav-cta:hover{background:#d1bd98!important;color:#171a17!important}
+button,.btn,.submit-btn,.button{border-radius:999px!important}
+.hero h1,.about-hero h1{letter-spacing:-.035em!important}
+.hero h1 em,.about-hero h1 em{color:#d1bd98!important}
+.eyebrow,.section-label,.label{color:#a58b63!important}
+.service-card{background:#20251f!important;border-color:rgba(165,139,99,.22)!important}
+.service-card:hover{border-color:#a58b63!important;background:#293027!important}
+.founder-panel{background:#f7f5ef!important;border-color:#d8d2c5!important}
+.detail-card{background:#e9e5db!important;border-color:#d8d2c5!important}
+.team-lead{border-color:rgba(165,139,99,.45)!important}
+.ab-footer,.footer{background:#111410!important}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
