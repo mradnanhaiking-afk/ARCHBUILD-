@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -263,6 +262,7 @@
       padding-block: 11rem 4.5rem;
       overflow: hidden;
       background: var(--paper);
+      isolation: isolate;
     }
     .page-hero::before {
       content: "";
@@ -276,6 +276,7 @@
     .page-hero-grid {
       position: absolute;
       inset: 0;
+      z-index: -1;
       background-image:
         linear-gradient(to right, rgba(14,14,14,0.05) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(14,14,14,0.05) 1px, transparent 1px);
@@ -322,6 +323,39 @@
       font-family: var(--font-head);
       font-weight: 600;
       font-size: 0.95rem;
+    }
+
+    /* ---------- Background text animation ---------- */
+    .hero-bg-text {
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(6rem, 22vw, 20rem);
+      letter-spacing: .06em;
+      line-height: 1;
+      color: var(--ink);
+      opacity: .035;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      animation: bgTextDrift 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgTextDrift {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: .035;
+        letter-spacing: .06em;
+      }
+      100% {
+        transform: translate(-50%, -54%) scale(1.06);
+        opacity: .06;
+        letter-spacing: .1em;
+      }
     }
 
     /* ---------- Section shell ---------- */
@@ -696,6 +730,10 @@
       .page-hero-meta { gap: 1.6rem; }
       .footer-grid { grid-template-columns: 1fr; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-text { animation: none; }
+    }
   </style>
 </head>
 
@@ -732,6 +770,8 @@
     <!-- ================= PAGE HERO ================= -->
     <section class="page-hero" aria-labelledby="about-title">
       <div class="page-hero-grid" aria-hidden="true"></div>
+      <div class="hero-bg-text" aria-hidden="true">ARCHBUILD</div>
+
       <div class="wrap">
         <span class="eyebrow reveal">About ARCHBUILD</span>
         <h1 class="page-title reveal" data-delay="1" id="about-title">
