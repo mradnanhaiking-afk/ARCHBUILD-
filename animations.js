@@ -36,10 +36,22 @@
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
+    // Low-contrast ARCHBUILD wordmark travels continuously across the background.
+    const drift = ((performance.now() * 0.012) % (width + 560)) - 280;
+    ctx.save();
+    ctx.translate(drift, height * 0.78);
+    ctx.rotate(-0.055);
+    ctx.font = "800 54px Manrope, sans-serif";
+    ctx.letterSpacing = "5px";
+    ctx.fillStyle = "rgba(32,200,120,.045)";
+    ctx.fillText("ARCHBUILD", 0, 0);
+    ctx.fillStyle = "rgba(239,68,68,.035)";
+    ctx.fillText("ARCHBUILD", -width - 560, -height * .34);
+    ctx.restore();
     ctx.save();
     ctx.lineWidth = 1;
     const spacing = 112;
-    ctx.strokeStyle = "rgba(198,168,117,.035)";
+    ctx.strokeStyle = "rgba(32,200,120,.045)";
     for (let x = 0; x < width; x += spacing) {
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
     }
@@ -57,13 +69,13 @@
         const q = points[j], dx = p.x - q.x, dy = p.y - q.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 148) {
-          ctx.strokeStyle = "rgba(198,168,117," + ((1 - dist / 148) * .105) + ")";
+          ctx.strokeStyle = "rgba(32,200,120," + ((1 - dist / 148) * .105) + ")";
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
       }
       const pulse = .65 + Math.sin(p.phase) * .25;
       ctx.beginPath();
-      ctx.fillStyle = "rgba(222,196,148," + (.42 * pulse) + ")";
+      ctx.fillStyle = "rgba(239,68,68," + (.42 * pulse) + ")";
       ctx.arc(p.x, p.y, p.r * pulse, 0, Math.PI * 2);
       ctx.fill();
     }
