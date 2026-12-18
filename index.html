@@ -128,242 +128,167 @@
     }
     .reveal-scale.is-in { opacity:1; transform:scale(1); }
 
-    /* ============ HERO LOOP ANIMATIONS ============ */
-    /* Animated mesh gradient blobs — continuous loop */
-    .hero-mesh {
+    /* ============ HERO — BLUEPRINT LINE ANIMATION ============ */
+    .hero-blueprint {
       position: absolute;
       inset: 0;
-      z-index: -3;
+      z-index: -1;
+      pointer-events: none;
       overflow: hidden;
-      pointer-events: none;
     }
-    .hero-mesh::before,
-    .hero-mesh::after {
-      content: "";
+    .hero-blueprint svg {
       position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      will-change: transform;
-    }
-    .hero-mesh::before {
-      width: 60vw;
-      height: 60vw;
-      max-width: 800px;
-      max-height: 800px;
-      background: radial-gradient(circle, rgba(176,141,87,0.35), transparent 70%);
-      top: -20%;
-      right: -10%;
-      animation: mesh1 16s ease-in-out infinite alternate;
-    }
-    .hero-mesh::after {
-      width: 50vw;
-      height: 50vw;
-      max-width: 700px;
-      max-height: 700px;
-      background: radial-gradient(circle, rgba(14,14,14,0.12), transparent 70%);
-      bottom: -15%;
-      left: -10%;
-      animation: mesh2 20s ease-in-out infinite alternate;
-    }
-    @keyframes mesh1 {
-      0%   { transform: translate(0,0) scale(1); }
-      50%  { transform: translate(-60px, 60px) scale(1.1); }
-      100% { transform: translate(-80px, 80px) scale(1.15); }
-    }
-    @keyframes mesh2 {
-      0%   { transform: translate(0,0) scale(1); }
-      50%  { transform: translate(60px, -40px) scale(1.05); }
-      100% { transform: translate(80px, -60px) scale(1.1); }
-    }
-
-    /* Orbiting dots — continuous loop */
-    .orbit {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .orbit-dot {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      opacity: 0.6;
-      box-shadow: 0 0 20px rgba(176,141,87,0.6);
-    }
-    .orbit-dot.d1 { animation: orbit1 14s linear infinite; }
-    .orbit-dot.d2 { animation: orbit1 18s linear infinite reverse; background: var(--accent-2); }
-    .orbit-dot.d3 { animation: orbit1 22s linear infinite; opacity: 0.4; }
-    @keyframes orbit1 {
-      0%   { transform: rotate(0deg) translateX(180px) rotate(0deg); }
-      100% { transform: rotate(360deg) translateX(180px) rotate(-360deg); }
-    }
-
-    /* Rotating ring — continuous loop */
-    .hero-ring {
-      position: absolute;
-      z-index: -1;
-      left: 50%;
-      top: 50%;
-      width: min(60vw, 640px);
-      height: min(60vw, 640px);
-      border: 1px dashed rgba(176,141,87,0.25);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      animation: ringSpin 60s linear infinite;
-    }
-    .hero-ring::before {
-      content: "";
-      position: absolute;
-      inset: 12%;
-      border: 1px solid rgba(176,141,87,0.15);
-      border-radius: 50%;
-    }
-    .hero-ring::after {
-      content: "";
-      position: absolute;
-      top: -4px;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 16px rgba(176,141,87,0.8);
-      transform: translateX(-50%);
-    }
-    @keyframes ringSpin {
-      0%   { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-
-    /* Scanning horizontal line — continuous loop */
-    .scan-line {
-      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
       left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      z-index: 0;
-      pointer-events: none;
-      animation: scan 6s ease-in-out infinite;
     }
-    @keyframes scan {
-      0%   { top: 10%; opacity: 0; }
-      20%  { opacity: 1; }
-      80%  { opacity: 1; }
-      100% { top: 90%; opacity: 0; }
+    .hero-blueprint .bp-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 0.6;
+      vector-effect: non-scaling-stroke;
+      opacity: 0.35;
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: drawLine 5s var(--ease-out) forwards;
+    }
+    .hero-blueprint .bp-line.bp-1 { animation-delay: 0.2s; }
+    .hero-blueprint .bp-line.bp-2 { animation-delay: 0.5s; }
+    .hero-blueprint .bp-line.bp-3 { animation-delay: 0.8s; }
+    .hero-blueprint .bp-line.bp-4 { animation-delay: 1.1s; }
+    .hero-blueprint .bp-line.bp-5 { animation-delay: 1.4s; }
+    .hero-blueprint .bp-line.bp-6 { animation-delay: 1.7s; }
+    .hero-blueprint .bp-line.bp-7 { animation-delay: 2s; }
+    .hero-blueprint .bp-line.bp-8 { animation-delay: 2.3s; }
+    .hero-blueprint .bp-line.bp-9 { animation-delay: 2.6s; }
+    .hero-blueprint .bp-line.bp-10 { animation-delay: 2.9s; }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
     }
 
-    /* Floating particles — continuous loop */
-    .particles {
+    /* Floating architectural symbols */
+    .hero-symbols {
       position: absolute;
       inset: 0;
-      z-index: 0;
+      z-index: -1;
       pointer-events: none;
       overflow: hidden;
     }
-    .particle {
+    .hero-symbol {
       position: absolute;
-      width: 4px;
-      height: 4px;
-      background: var(--accent);
-      border-radius: 50%;
-      opacity: 0;
-      animation: floatParticle 12s linear infinite;
+      color: var(--accent);
+      opacity: 0.18;
+      animation: symbolFloat 20s ease-in-out infinite alternate;
     }
-    .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
-    .particle:nth-child(2) { left: 25%; animation-delay: 2s; }
-    .particle:nth-child(3) { left: 40%; animation-delay: 4s; }
-    .particle:nth-child(4) { left: 55%; animation-delay: 6s; }
-    .particle:nth-child(5) { left: 70%; animation-delay: 8s; }
-    .particle:nth-child(6) { left: 85%; animation-delay: 10s; }
-    @keyframes floatParticle {
-      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
-      10%  { opacity: 0.8; }
-      90%  { opacity: 0.8; }
-      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    .hero-symbol svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .hero-symbol.sym-1 {
+      width: 100px; height: 100px;
+      top: 15%; left: 8%;
+      animation-delay: 0s;
+      animation-duration: 22s;
+    }
+    .hero-symbol.sym-2 {
+      width: 80px; height: 80px;
+      top: 25%; right: 12%;
+      animation-delay: 3s;
+      animation-duration: 26s;
+      animation-direction: alternate-reverse;
+    }
+    .hero-symbol.sym-3 {
+      width: 90px; height: 90px;
+      bottom: 30%; left: 15%;
+      animation-delay: 6s;
+      animation-duration: 24s;
+    }
+    .hero-symbol.sym-4 {
+      width: 70px; height: 70px;
+      top: 55%; right: 18%;
+      animation-delay: 9s;
+      animation-duration: 28s;
+      animation-direction: alternate-reverse;
+    }
+    .hero-symbol.sym-5 {
+      width: 60px; height: 60px;
+      bottom: 15%; right: 8%;
+      animation-delay: 12s;
+      animation-duration: 20s;
+    }
+    @keyframes symbolFloat {
+      0%   { transform: translate(0, 0) rotate(0deg); }
+      50%  { transform: translate(20px, -30px) rotate(8deg); }
+      100% { transform: translate(-10px, -60px) rotate(-6deg); }
     }
 
-    /* Floating blurred shapes — continuous loop */
-    .floating-shape {
+    /* Gradient sweep across hero */
+    .hero-sweep {
       position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
+      inset: 0;
       z-index: -1;
-      filter: blur(60px);
-      opacity: 0.35;
+      pointer-events: none;
+      background: linear-gradient(105deg,
+        transparent 30%,
+        rgba(176,141,87,0.12) 45%,
+        rgba(176,141,87,0.28) 50%,
+        rgba(176,141,87,0.12) 55%,
+        transparent 70%);
+      background-size: 250% 100%;
+      background-position: -100% 0;
+      animation: sweepMove 8s ease-in-out infinite;
     }
-    .floating-shape.shape-1 {
-      width: 400px;
-      height: 400px;
-      background: rgba(176, 141, 87, 0.25);
-      top: 10%;
-      right: 5%;
-      animation: floatShape1 18s ease-in-out infinite alternate;
-    }
-    .floating-shape.shape-2 {
-      width: 300px;
-      height: 300px;
-      background: rgba(14, 14, 14, 0.12);
-      bottom: 15%;
-      left: 5%;
-      animation: floatShape2 22s ease-in-out infinite alternate;
-    }
-    .floating-shape.shape-3 {
-      width: 250px;
-      height: 250px;
-      background: rgba(176, 141, 87, 0.15);
-      top: 40%;
-      left: 30%;
-      animation: floatShape3 26s ease-in-out infinite alternate;
-    }
-    @keyframes floatShape1 {
-      0%   { transform: translate(0, 0) scale(1); }
-      50%  { transform: translate(-30px, 40px) scale(1.1); }
-      100% { transform: translate(-40px, 60px) scale(1.15); }
-    }
-    @keyframes floatShape2 {
-      0%   { transform: translate(0, 0) scale(1); }
-      50%  { transform: translate(30px, -20px) scale(1.05); }
-      100% { transform: translate(50px, -40px) scale(1.1); }
-    }
-    @keyframes floatShape3 {
-      0%   { transform: translate(0, 0) scale(1); }
-      50%  { transform: translate(15px, 15px) scale(1.1); }
-      100% { transform: translate(30px, 30px) scale(1.2); }
+    @keyframes sweepMove {
+      0%   { background-position: -100% 0; }
+      100% { background-position: 200% 0; }
     }
 
-    /* Hero title letter animation — one-time entrance */
-    .hero-title-letters span {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(80px) rotateX(-90deg);
-      animation: letterIn 1s var(--ease-out) forwards;
+    /* Animated corner brackets (viewfinder) */
+    .hero-corners {
+      position: absolute;
+      inset: 2rem;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.5;
     }
-    .hero-title-letters span:nth-child(1) { animation-delay: 0.1s; }
-    .hero-title-letters span:nth-child(2) { animation-delay: 0.15s; }
-    .hero-title-letters span:nth-child(3) { animation-delay: 0.2s; }
-    .hero-title-letters span:nth-child(4) { animation-delay: 0.25s; }
-    .hero-title-letters span:nth-child(5) { animation-delay: 0.3s; }
-    .hero-title-letters span:nth-child(6) { animation-delay: 0.35s; }
-    .hero-title-letters span:nth-child(7) { animation-delay: 0.4s; }
-    .hero-title-letters span:nth-child(8) { animation-delay: 0.45s; }
-    .hero-title-letters span:nth-child(9) { animation-delay: 0.5s; }
-    .hero-title-letters span:nth-child(10) { animation-delay: 0.55s; }
-    .hero-title-letters span:nth-child(11) { animation-delay: 0.6s; }
-    .hero-title-letters span:nth-child(12) { animation-delay: 0.65s; }
-    .hero-title-letters span:nth-child(13) { animation-delay: 0.7s; }
-    .hero-title-letters span:nth-child(14) { animation-delay: 0.75s; }
-    @keyframes letterIn {
-      to {
-        opacity: 1;
-        transform: translateY(0) rotateX(0deg);
-      }
+    .hero-corner {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: var(--accent);
+      border-style: solid;
+      border-width: 0;
+      animation: cornerPulse 4s ease-in-out infinite alternate;
+    }
+    .hero-corner.tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .hero-corner.tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .hero-corner.bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .hero-corner.br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+    @keyframes cornerPulse {
+      0%   { opacity: 0.3; }
+      100% { opacity: 0.7; }
+    }
+
+    /* Vertical grid lines */
+    .hero-vgrid {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: linear-gradient(to right, rgba(176,141,87,0.08) 1px, transparent 1px);
+      background-size: 25% 100%;
+      animation: vgridMove 20s linear infinite;
+    }
+    @keyframes vgridMove {
+      0%   { background-position: 0 0; }
+      100% { background-position: 25% 0; }
     }
 
     /* ============ SECTION ANIMATIONS ============ */
@@ -412,28 +337,6 @@
     .project-feature.reveal.is-in .project-image img { transform:scale(1); }
     .project-feature:hover .project-image img { transform:scale(1.04); }
 
-    /* ============ SHIMMER LINE ============ */
-    .shimmer-line {
-      position: relative;
-      height: 1px;
-      background: var(--line);
-      overflow: hidden;
-    }
-    .shimmer-line::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      animation: shimmer 3s ease-in-out infinite;
-    }
-    @keyframes shimmer {
-      0%   { left: -100%; }
-      100% { left: 100%; }
-    }
-
     /* ============ MARQUEE ============ */
     .marquee {
       overflow: hidden;
@@ -467,29 +370,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* ============ PULSE DOT ============ */
-    .pulse-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      position: relative;
-      margin-right: 0.5rem;
-    }
-    .pulse-dot::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulseDot 2s ease-out infinite;
-    }
-    @keyframes pulseDot {
-      0%   { transform: scale(1); opacity: 0.8; }
-      100% { transform: scale(3); opacity: 0; }
-    }
-
     @media(prefers-reduced-motion:reduce) {
       .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity:1; transform:none; transition:none; }
       html { scroll-behavior:auto; }
@@ -498,9 +378,8 @@
       .project-feature.reveal .project-image img { transform:none; transition:none; }
       .intro-visual.reveal .placeholder { opacity:1; transform:none; transition:none; }
       .service-item { transition:none; }
-      .floating-shape, .shimmer-line::after, .marquee-track, .pulse-dot::before,
-      .hero-mesh::before, .hero-mesh::after, .orbit-dot, .scan-line, .particle,
-      .hero-title-letters span, .hero-ring, .hero-ring::after { animation:none; opacity:1; transform:none; }
+      .hero-blueprint .bp-line, .hero-symbol, .hero-sweep,
+      .hero-corner, .hero-vgrid, .marquee-track { animation:none; opacity:1; stroke-dashoffset:0; }
     }
 
     /* HEADER */
@@ -1308,17 +1187,14 @@
       .visual-card img { min-height:260px; }
       .whatsapp-float { width:56px; height:56px; right:16px; bottom:16px; }
       .whatsapp-float svg { width:30px; height:30px; }
-      .floating-shape { display:none; }
-      .orbit-dot { display:none; }
+      .hero-symbol { display:none; }
     }
     @media(prefers-reduced-motion:reduce) {
       .hero-watermark,.scroll-cue .line,.hero-bg-text,
-      .hero-grid,.floating-shape,.marquee-track,
-      .shimmer-line::after,.pulse-dot::before,
+      .hero-grid,.marquee-track,
       .intro-visual .placeholder svg,
-      .hero-mesh::before,.hero-mesh::after,
-      .orbit-dot,.scan-line,.particle,
-      .hero-title-letters span,.hero-ring,.hero-ring::after { animation:none; }
+      .hero-blueprint .bp-line,.hero-symbol,.hero-sweep,
+      .hero-corner,.hero-vgrid { animation:none; }
       .visual-card img,.team-photo img,
       .project-image img,.brand-circle,
       .btn svg,.service-icon { transition:none; }
@@ -1359,36 +1235,77 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
 
-      <!-- Animated mesh gradient — continuous loop -->
-      <div class="hero-mesh" aria-hidden="true"></div>
+      <!-- Vertical grid lines -->
+      <div class="hero-vgrid" aria-hidden="true"></div>
 
-      <!-- Rotating ring — continuous loop -->
-      <div class="hero-ring" aria-hidden="true"></div>
-
-      <!-- Orbiting dots — continuous loop -->
-      <div class="orbit" aria-hidden="true">
-        <span class="orbit-dot d1"></span>
-        <span class="orbit-dot d2"></span>
-        <span class="orbit-dot d3"></span>
+      <!-- Blueprint SVG line drawing -->
+      <div class="hero-blueprint" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Building outline -->
+          <path class="bp-line bp-1" d="M900 700 L900 250 L1050 150 L1200 250 L1200 700 Z"/>
+          <!-- Roof detail -->
+          <path class="bp-line bp-2" d="M900 250 L1050 150 L1200 250"/>
+          <!-- Vertical divisions -->
+          <path class="bp-line bp-3" d="M975 700 L975 215"/>
+          <path class="bp-line bp-4" d="M1125 700 L1125 215"/>
+          <!-- Floor lines -->
+          <path class="bp-line bp-5" d="M900 400 L1200 400"/>
+          <path class="bp-line bp-6" d="M900 550 L1200 550"/>
+          <!-- Window grid -->
+          <path class="bp-line bp-7" d="M930 430 L930 480 M970 430 L970 480 M1010 430 L1010 480 M1050 430 L1050 480 M1090 430 L1090 480 M1130 430 L1130 480 M1170 430 L1170 480"/>
+          <!-- Ground line -->
+          <path class="bp-line bp-8" d="M820 700 L1280 700"/>
+          <!-- Dimension lines -->
+          <path class="bp-line bp-9" d="M840 250 L840 700 M840 250 L850 260 M840 250 L830 260 M840 700 L850 690 M840 700 L830 690"/>
+          <path class="bp-line bp-10" d="M900 720 L1200 720 M900 720 L910 730 M900 720 L910 710 M1200 720 L1190 730 M1200 720 L1190 710"/>
+        </svg>
       </div>
 
-      <!-- Scanning line — continuous loop -->
-      <div class="scan-line" aria-hidden="true"></div>
-
-      <!-- Floating particles — continuous loop -->
-      <div class="particles" aria-hidden="true">
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
+      <!-- Floating architectural symbols -->
+      <div class="hero-symbols" aria-hidden="true">
+        <!-- Compass / drafting tool -->
+        <div class="hero-symbol sym-1">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3v18M7 21l5-18 5 18M9 17h6"/>
+          </svg>
+        </div>
+        <!-- Ruler -->
+        <div class="hero-symbol sym-2">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="9" width="20" height="6" rx="1"/>
+            <path d="M6 9v3M10 9v3M14 9v3M18 9v3"/>
+          </svg>
+        </div>
+        <!-- T-square / grid -->
+        <div class="hero-symbol sym-3">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5h18M12 5v16M7 21h10"/>
+          </svg>
+        </div>
+        <!-- Set square / triangle -->
+        <div class="hero-symbol sym-4">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 21L21 21L3 3Z"/>
+          </svg>
+        </div>
+        <!-- Pencil -->
+        <div class="hero-symbol sym-5">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 20h9M16.5 3.5l4 4L7 21H3v-4L16.5 3.5z"/>
+          </svg>
+        </div>
       </div>
 
-      <!-- Floating blurred shapes — continuous loop -->
-      <div class="floating-shape shape-1" aria-hidden="true"></div>
-      <div class="floating-shape shape-2" aria-hidden="true"></div>
-      <div class="floating-shape shape-3" aria-hidden="true"></div>
+      <!-- Gradient sweep -->
+      <div class="hero-sweep" aria-hidden="true"></div>
+
+      <!-- Corner brackets -->
+      <div class="hero-corners" aria-hidden="true">
+        <div class="hero-corner tl"></div>
+        <div class="hero-corner tr"></div>
+        <div class="hero-corner bl"></div>
+        <div class="hero-corner br"></div>
+      </div>
 
       <img
         class="hero-watermark"
