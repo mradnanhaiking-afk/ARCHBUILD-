@@ -128,8 +128,8 @@
     }
     .reveal-scale.is-in { opacity:1; transform:scale(1); }
 
-    /* ============ HERO ENHANCED ANIMATIONS ============ */
-    /* Animated mesh gradient blobs */
+    /* ============ HERO LOOP ANIMATIONS ============ */
+    /* Animated mesh gradient blobs — continuous loop */
     .hero-mesh {
       position: absolute;
       inset: 0;
@@ -166,15 +166,17 @@
       animation: mesh2 20s ease-in-out infinite alternate;
     }
     @keyframes mesh1 {
-      0% { transform: translate(0,0) scale(1); }
+      0%   { transform: translate(0,0) scale(1); }
+      50%  { transform: translate(-60px, 60px) scale(1.1); }
       100% { transform: translate(-80px, 80px) scale(1.15); }
     }
     @keyframes mesh2 {
-      0% { transform: translate(0,0) scale(1); }
+      0%   { transform: translate(0,0) scale(1); }
+      50%  { transform: translate(60px, -40px) scale(1.05); }
       100% { transform: translate(80px, -60px) scale(1.1); }
     }
 
-    /* Orbiting dots */
+    /* Orbiting dots — continuous loop */
     .orbit {
       position: absolute;
       inset: 0;
@@ -201,7 +203,45 @@
       100% { transform: rotate(360deg) translateX(180px) rotate(-360deg); }
     }
 
-    /* Scanning horizontal line */
+    /* Rotating ring — continuous loop */
+    .hero-ring {
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 50%;
+      width: min(60vw, 640px);
+      height: min(60vw, 640px);
+      border: 1px dashed rgba(176,141,87,0.25);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: ringSpin 60s linear infinite;
+    }
+    .hero-ring::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 1px solid rgba(176,141,87,0.15);
+      border-radius: 50%;
+    }
+    .hero-ring::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 16px rgba(176,141,87,0.8);
+      transform: translateX(-50%);
+    }
+    @keyframes ringSpin {
+      0%   { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Scanning horizontal line — continuous loop */
     .scan-line {
       position: absolute;
       left: 0;
@@ -219,7 +259,7 @@
       100% { top: 90%; opacity: 0; }
     }
 
-    /* Floating particles */
+    /* Floating particles — continuous loop */
     .particles {
       position: absolute;
       inset: 0;
@@ -249,7 +289,56 @@
       100% { transform: translateY(-10vh) scale(1); opacity: 0; }
     }
 
-    /* Title letter animation */
+    /* Floating blurred shapes — continuous loop */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(60px);
+      opacity: 0.35;
+    }
+    .floating-shape.shape-1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(176, 141, 87, 0.25);
+      top: 10%;
+      right: 5%;
+      animation: floatShape1 18s ease-in-out infinite alternate;
+    }
+    .floating-shape.shape-2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(14, 14, 14, 0.12);
+      bottom: 15%;
+      left: 5%;
+      animation: floatShape2 22s ease-in-out infinite alternate;
+    }
+    .floating-shape.shape-3 {
+      width: 250px;
+      height: 250px;
+      background: rgba(176, 141, 87, 0.15);
+      top: 40%;
+      left: 30%;
+      animation: floatShape3 26s ease-in-out infinite alternate;
+    }
+    @keyframes floatShape1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(-30px, 40px) scale(1.1); }
+      100% { transform: translate(-40px, 60px) scale(1.15); }
+    }
+    @keyframes floatShape2 {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(30px, -20px) scale(1.05); }
+      100% { transform: translate(50px, -40px) scale(1.1); }
+    }
+    @keyframes floatShape3 {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(15px, 15px) scale(1.1); }
+      100% { transform: translate(30px, 30px) scale(1.2); }
+    }
+
+    /* Hero title letter animation — one-time entrance */
     .hero-title-letters span {
       display: inline-block;
       opacity: 0;
@@ -341,7 +430,7 @@
       animation: shimmer 3s ease-in-out infinite;
     }
     @keyframes shimmer {
-      0% { left: -100%; }
+      0%   { left: -100%; }
       100% { left: 100%; }
     }
 
@@ -374,54 +463,8 @@
       color: var(--accent);
     }
     @keyframes marquee {
-      0% { transform: translateX(0); }
+      0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
-    }
-
-    /* ============ FLOATING SHAPES ============ */
-    .floating-shape {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: -1;
-      filter: blur(60px);
-      opacity: 0.35;
-    }
-    .floating-shape.shape-1 {
-      width: 400px;
-      height: 400px;
-      background: rgba(176, 141, 87, 0.25);
-      top: 10%;
-      right: 5%;
-      animation: floatShape1 18s ease-in-out infinite alternate;
-    }
-    .floating-shape.shape-2 {
-      width: 300px;
-      height: 300px;
-      background: rgba(14, 14, 14, 0.12);
-      bottom: 15%;
-      left: 5%;
-      animation: floatShape2 22s ease-in-out infinite alternate;
-    }
-    .floating-shape.shape-3 {
-      width: 250px;
-      height: 250px;
-      background: rgba(176, 141, 87, 0.15);
-      top: 40%;
-      left: 30%;
-      animation: floatShape3 26s ease-in-out infinite alternate;
-    }
-    @keyframes floatShape1 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-40px, 60px) scale(1.15); }
-    }
-    @keyframes floatShape2 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(50px, -40px) scale(1.1); }
-    }
-    @keyframes floatShape3 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(30px, 30px) scale(1.2); }
     }
 
     /* ============ PULSE DOT ============ */
@@ -443,7 +486,7 @@
       animation: pulseDot 2s ease-out infinite;
     }
     @keyframes pulseDot {
-      0% { transform: scale(1); opacity: 0.8; }
+      0%   { transform: scale(1); opacity: 0.8; }
       100% { transform: scale(3); opacity: 0; }
     }
 
@@ -457,7 +500,7 @@
       .service-item { transition:none; }
       .floating-shape, .shimmer-line::after, .marquee-track, .pulse-dot::before,
       .hero-mesh::before, .hero-mesh::after, .orbit-dot, .scan-line, .particle,
-      .hero-title-letters span { animation:none; opacity:1; transform:none; }
+      .hero-title-letters span, .hero-ring, .hero-ring::after { animation:none; opacity:1; transform:none; }
     }
 
     /* HEADER */
@@ -596,7 +639,7 @@
       animation: gridShift 40s linear infinite;
     }
     @keyframes gridShift {
-      0% { background-position: 0 0, 0 0; }
+      0%   { background-position: 0 0, 0 0; }
       100% { background-position: 88px 88px, 88px 88px; }
     }
 
@@ -617,11 +660,10 @@
       animation:watermarkDrift 24s ease-in-out infinite alternate;
     }
     @keyframes watermarkDrift {
-      0% { transform:translate(-50%,0) scale(.96); opacity:.035; }
+      0%   { transform:translate(-50%,0) scale(.96); opacity:.035; }
       100% { transform:translate(-50%,-18px) scale(1.04); opacity:.075; }
     }
 
-    /* BACKGROUND TEXT ANIMATION */
     .hero-bg-text {
       position: absolute;
       z-index: 0;
@@ -640,9 +682,8 @@
       user-select: none;
       animation: bgTextDrift 22s ease-in-out infinite alternate;
     }
-
     @keyframes bgTextDrift {
-      0% { transform: translate(-50%, -50%) scale(1); opacity: .08; letter-spacing: .06em; }
+      0%   { transform: translate(-50%, -50%) scale(1); opacity: .08; letter-spacing: .06em; }
       100% { transform: translate(-50%, -54%) scale(1.06); opacity: .14; letter-spacing: .1em; }
     }
 
@@ -827,7 +868,7 @@
       animation: iconFloat 3s ease-in-out infinite alternate;
     }
     @keyframes iconFloat {
-      0% { transform: translateY(0); }
+      0%   { transform: translateY(0); }
       100% { transform: translateY(-8px); }
     }
     .intro-visual .placeholder small {
@@ -1277,7 +1318,7 @@
       .intro-visual .placeholder svg,
       .hero-mesh::before,.hero-mesh::after,
       .orbit-dot,.scan-line,.particle,
-      .hero-title-letters span { animation:none; }
+      .hero-title-letters span,.hero-ring,.hero-ring::after { animation:none; }
       .visual-card img,.team-photo img,
       .project-image img,.brand-circle,
       .btn svg,.service-icon { transition:none; }
@@ -1318,20 +1359,23 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
 
-      <!-- Animated mesh gradient -->
+      <!-- Animated mesh gradient — continuous loop -->
       <div class="hero-mesh" aria-hidden="true"></div>
 
-      <!-- Orbiting dots -->
+      <!-- Rotating ring — continuous loop -->
+      <div class="hero-ring" aria-hidden="true"></div>
+
+      <!-- Orbiting dots — continuous loop -->
       <div class="orbit" aria-hidden="true">
         <span class="orbit-dot d1"></span>
         <span class="orbit-dot d2"></span>
         <span class="orbit-dot d3"></span>
       </div>
 
-      <!-- Scanning line -->
+      <!-- Scanning line — continuous loop -->
       <div class="scan-line" aria-hidden="true"></div>
 
-      <!-- Floating particles -->
+      <!-- Floating particles — continuous loop -->
       <div class="particles" aria-hidden="true">
         <span class="particle"></span>
         <span class="particle"></span>
@@ -1341,7 +1385,7 @@
         <span class="particle"></span>
       </div>
 
-      <!-- Floating blurred shapes -->
+      <!-- Floating blurred shapes — continuous loop -->
       <div class="floating-shape shape-1" aria-hidden="true"></div>
       <div class="floating-shape shape-2" aria-hidden="true"></div>
       <div class="floating-shape shape-3" aria-hidden="true"></div>
