@@ -1,44 +1,38 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interior Design — ARCHBUILD by Faiz &amp; Associates</title>
-  <meta name="description" content="Interior Design by ARCHBUILD by Faiz &amp; Associates — Interiors Designed Around Living. Residential interiors, living room design, bedroom design, kitchen planning, interior space planning, material and finish concepts. Ranchi, Jharkhand." />
+  <title>ARCHBUILD by Faiz & Associates — Turning Dreams into Reality</title>
+  <meta name="description" content="ARCHBUILD by Faiz & Associates — Architecture, Planning, Construction and Interior Design based in Ranchi, Jharkhand. Turning Dreams into Reality." />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ============================================================
-       ARCHBUILD — DESIGN TOKENS  (same as index.html)
-       ============================================================ */
     :root {
-      --ink:        #0e0e0e;
-      --ink-soft:   #1c1c1c;
-      --paper:      #f6f4ef;
-      --paper-2:    #efece4;
-      --line:       #d8d4c9;
-      --muted:      #6b6b66;
-      --accent:     #b08d57;
-      --accent-2:   #8a6d3f;
-      --white:      #ffffff;
-
-      --font-head:  'Manrope', system-ui, sans-serif;
-      --font-body:  'DM Sans', system-ui, sans-serif;
+      --ink: #0e0e0e;
+      --ink-soft: #1c1c1c;
+      --paper: #f6f4ef;
+      --paper-2: #efece4;
+      --line: #d8d4c9;
+      --muted: #6b6b66;
+      --accent: #b08d57;
+      --accent-2: #8a6d3f;
+      --white: #ffffff;
+      --font-head: 'Manrope', system-ui, sans-serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
       --font-serif: 'DM Serif Display', Georgia, serif;
-
-      --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-in-out:cubic-bezier(0.65, 0, 0.35, 1);
-      --dur-fast:   0.35s;
-      --dur-med:    0.7s;
-      --dur-slow:   1.1s;
-
-      --max:        1280px;
-      --gutter:     clamp(1.25rem, 5vw, 4rem);
-      --radius:     14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-fast: 0.35s;
+      --dur-med: 0.7s;
+      --dur-slow: 1.1s;
+      --max: 1280px;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+      --radius: 14px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -77,7 +71,6 @@
     }
     .serif { font-family: var(--font-serif); font-weight: 400; font-style: italic; }
 
-    /* ---------- Reveal motion (same as index) ---------- */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -90,15 +83,12 @@
     .reveal[data-delay="2"] { transition-delay: 0.16s; }
     .reveal[data-delay="3"] { transition-delay: 0.24s; }
     .reveal[data-delay="4"] { transition-delay: 0.32s; }
-    .reveal[data-delay="5"] { transition-delay: 0.40s; }
-    .reveal[data-delay="6"] { transition-delay: 0.48s; }
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
       html { scroll-behavior: auto; }
     }
 
-    /* ---------- Header / Nav (same as index) ---------- */
     .site-header {
       position: fixed;
       inset: 0 0 auto 0;
@@ -164,7 +154,6 @@
     }
     .nav-links a:hover::after,
     .nav-links a:focus-visible::after { transform: scaleX(1); }
-    .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
 
     .nav-cta {
       font-family: var(--font-head);
@@ -199,7 +188,64 @@
     .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-    /* ---------- Buttons (same as index) ---------- */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-block: 9rem 4rem;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(1200px 600px at 78% 12%, rgba(176,141,87,0.16), transparent 60%),
+        radial-gradient(900px 500px at 12% 88%, rgba(14,14,14,0.06), transparent 60%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(14,14,14,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14,14,14,0.05) 1px, transparent 1px);
+      background-size: 88px 88px;
+      mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 78%);
+    }
+    .hero-inner { position: relative; z-index: 1; width: 100%; }
+    .hero-brand { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 2.5rem; }
+    .hero-brand .brand-name {
+      font-size: clamp(2.4rem, 7vw, 5.4rem);
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      line-height: 0.95;
+    }
+    .hero-brand .brand-sub {
+      font-size: clamp(0.7rem, 1.4vw, 0.9rem);
+      letter-spacing: 0.42em;
+      color: var(--muted);
+    }
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 8vw, 6.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      margin: 0 0 1.6rem;
+      max-width: 16ch;
+    }
+    .hero-headline em { font-style: italic; color: var(--accent-2); }
+    .hero-sub {
+      max-width: 46ch;
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      color: var(--muted);
+      margin: 0 0 2.4rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -222,74 +268,53 @@
     .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
     .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
 
-    /* ---------- Page hero (same as about/services) ---------- */
-    .page-hero {
-      position: relative;
-      padding-block: 11rem 4.5rem;
-      overflow: hidden;
-      background: var(--paper);
-    }
-    .page-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(1100px 520px at 82% 8%, rgba(176,141,87,0.16), transparent 62%),
-        radial-gradient(800px 420px at 8% 96%, rgba(14,14,14,0.05), transparent 60%);
-      pointer-events: none;
-    }
-    .page-hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(14,14,14,0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(14,14,14,0.05) 1px, transparent 1px);
-      background-size: 88px 88px;
-      mask-image: radial-gradient(circle at 50% 30%, #000 25%, transparent 75%);
-      -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 25%, transparent 75%);
-      pointer-events: none;
-    }
-    .page-hero .wrap { position: relative; z-index: 1; }
-    .page-title {
-      font-family: var(--font-head);
-      font-weight: 700;
-      font-size: clamp(2.4rem, 6.4vw, 5rem);
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      margin: 1.1rem 0 1.2rem;
-      max-width: 16ch;
-    }
-    .page-title .serif { color: var(--accent-2); }
-    .page-lead {
-      max-width: 54ch;
-      font-size: clamp(1rem, 1.3vw, 1.12rem);
-      color: var(--muted);
-      margin: 0;
-    }
-    .page-hero-meta {
+    .hero-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 2.5rem;
-      margin-top: 3rem;
+      margin-top: 3.5rem;
       padding-top: 1.6rem;
       border-top: 1px solid var(--line);
     }
-    .page-hero-meta div { display: flex; flex-direction: column; gap: 0.2rem; }
-    .page-hero-meta dt {
+    .hero-meta div { display: flex; flex-direction: column; gap: 0.2rem; }
+    .hero-meta dt {
       font-family: var(--font-head);
       font-size: 0.65rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
     }
-    .page-hero-meta dd {
+    .hero-meta dd {
       margin: 0;
       font-family: var(--font-head);
       font-weight: 600;
       font-size: 0.95rem;
     }
+    .scroll-cue {
+      position: absolute;
+      right: var(--gutter);
+      bottom: 2.2rem;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+    .scroll-cue .line {
+      width: 1px; height: 46px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: cue 2.4s var(--ease-in-out) infinite;
+    }
+    @keyframes cue {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.35); opacity: 0.4; }
+    }
 
-    /* ---------- Section shell (same as index) ---------- */
     section { position: relative; }
     .section { padding-block: clamp(5rem, 11vw, 9.5rem); }
     .section-head {
@@ -309,35 +334,100 @@
     }
     .section-title .serif { color: var(--accent-2); }
 
-    /* ---------- Overview (two-column) ---------- */
-    .overview { background: var(--paper); }
-    .overview-grid {
+    .intro { background: var(--paper); }
+    .intro-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1fr 1fr;
       gap: clamp(2rem, 6vw, 5rem);
       align-items: start;
     }
-    .overview-copy .lead {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-      line-height: 1.3;
-      color: var(--ink);
-      max-width: 30ch;
-      margin: 0 0 1.8rem;
-    }
-    .overview-copy p {
-      margin: 0 0 1.25rem;
+    .intro-copy p {
+      margin: 0 0 1.2rem;
       font-size: clamp(1rem, 1.25vw, 1.1rem);
       color: var(--ink-soft);
-      max-width: 56ch;
+      max-width: 52ch;
     }
-    .overview-copy p:last-child { margin-bottom: 0; }
+    .intro-copy p:last-child { margin-bottom: 0; }
+    .intro-visual {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      aspect-ratio: 4 / 5;
+      display: grid;
+      place-items: center;
+    }
+    .intro-visual .placeholder { text-align: center; color: var(--muted); padding: 2rem; }
+    .intro-visual .placeholder svg { width: 56px; height: 56px; margin: 0 auto 1rem; opacity: 0.6; }
+    .intro-visual .placeholder small {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+    }
+    .intro-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, transparent 55%, rgba(14,14,14,0.06));
+      pointer-events: none;
+    }
 
-    .overview-visual {
+    .services { background: var(--ink); color: var(--paper); }
+    .services .eyebrow { color: var(--accent); }
+    .services .section-title { color: var(--paper); }
+    .services .section-title .serif { color: var(--accent); }
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(246,244,239,0.14);
+    }
+    .service-item {
+      position: relative;
+      padding: 2.4rem 1.6rem 2.4rem 0;
+      border-bottom: 1px solid rgba(246,244,239,0.14);
+      transition: background var(--dur-fast) var(--ease-out),
+                  padding var(--dur-fast) var(--ease-out);
+    }
+    .service-item + .service-item { border-left: 1px solid rgba(246,244,239,0.14); padding-left: 1.6rem; }
+    .service-item:hover { background: rgba(246,244,239,0.04); }
+    .service-num {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 1.4rem;
+    }
+    .service-icon { width: 34px; height: 34px; margin-bottom: 1.4rem; color: var(--accent); }
+    .service-item h3 {
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.2;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .service-item p { margin: 0; font-size: 0.92rem; color: rgba(246,244,239,0.62); line-height: 1.5; }
+    .services-cta { margin-top: 2.8rem; }
+    .services .btn-ghost { color: var(--paper); border-color: rgba(246,244,239,0.3); }
+    .services .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .founder { background: var(--paper-2); }
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .founder-visual {
       aspect-ratio: 4 / 5;
       border-radius: var(--radius);
-      background: var(--paper-2);
+      background: var(--paper);
       border: 1px solid var(--line);
       display: grid;
       place-items: center;
@@ -345,163 +435,70 @@
       position: relative;
       overflow: hidden;
     }
-    .overview-visual::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(160deg, transparent 55%, rgba(14,14,14,0.06));
-      pointer-events: none;
-    }
-    .overview-visual .placeholder { text-align: center; padding: 2rem; }
-    .overview-visual svg { width: 56px; height: 56px; margin: 0 auto 0.9rem; opacity: 0.55; }
-    .overview-visual small {
+    .founder-visual svg { width: 64px; height: 64px; opacity: 0.5; }
+    .founder-visual small {
       display: block;
+      margin-top: 0.9rem;
       font-family: var(--font-head);
       font-size: 0.65rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
+    }
+    .founder-copy .name {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.05;
+      margin: 1rem 0 0.3rem;
+    }
+    .founder-copy .role {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 1.6rem;
+    }
+    .founder-copy .role span {
+      color: var(--muted);
+      display: block;
       margin-top: 0.35rem;
+      letter-spacing: 0.06em;
+      text-transform: none;
+      font-size: 0.85rem;
     }
+    .founder-copy p { max-width: 52ch; color: var(--ink-soft); font-size: 1.02rem; }
 
-    /* ---------- What's included (dark band) ---------- */
-    .included { background: var(--ink); color: var(--paper); }
-    .included .eyebrow { color: var(--accent); }
-    .included .section-title { color: var(--paper); }
-    .included .section-title .serif { color: var(--accent); }
-
-    .included-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border-top: 1px solid rgba(246,244,239,0.14);
-    }
-    .included-item {
-      padding: 2.2rem 1.6rem 2.2rem 0;
-      border-bottom: 1px solid rgba(246,244,239,0.14);
-    }
-    .included-item + .included-item {
-      border-left: 1px solid rgba(246,244,239,0.14);
-      padding-left: 1.6rem;
-    }
-    .included-item:nth-child(3n+1) { border-left: 0; padding-left: 0; }
-    .included-item .num {
-      font-family: var(--font-head);
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 1.2rem;
-    }
-    .included-item .icon {
-      width: 30px; height: 30px;
-      color: var(--accent);
-      margin-bottom: 1.1rem;
-    }
-    .included-item h3 {
-      font-family: var(--font-head);
-      font-weight: 600;
-      font-size: 1.02rem;
-      line-height: 1.25;
-      margin: 0 0 0.4rem;
-      letter-spacing: -0.01em;
-    }
-    .included-item p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: rgba(246,244,239,0.62);
-      line-height: 1.5;
-    }
-
-    /* ---------- Related services ---------- */
-    .related { background: var(--paper-2); }
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(1.2rem, 2.4vw, 2rem);
-    }
-    .related-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--paper);
-      padding: 1.5rem 1.5rem 1.6rem;
-      transition: transform var(--dur-fast) var(--ease-out),
-                  border-color var(--dur-fast) var(--ease-out),
-                  box-shadow var(--dur-fast) var(--ease-out);
-    }
-    .related-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow: 0 18px 40px -24px rgba(14,14,14,0.35);
-    }
-    .related-card .kicker {
-      font-family: var(--font-head);
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .related-card h3 {
-      font-family: var(--font-head);
-      font-weight: 600;
-      font-size: 1.08rem;
-      line-height: 1.25;
-      margin: 0;
-      letter-spacing: -0.01em;
-    }
-    .related-card p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .related-card .arrow {
-      margin-top: 0.8rem;
-      width: 18px; height: 18px;
-      color: var(--muted);
-      transition: transform var(--dur-fast) var(--ease-out),
-                  color var(--dur-fast) var(--ease-out);
-    }
-    .related-card:hover .arrow { transform: translateX(4px); color: var(--accent-2); }
-
-    /* ---------- CTA band (same as about/services) ---------- */
-    .cta-band {
-      background: var(--paper-2);
+    .contact-cta {
+      background: var(--ink);
+      color: var(--paper);
       text-align: center;
-      padding-block: clamp(4.5rem, 10vw, 7.5rem);
-      position: relative;
+      padding-block: clamp(5rem, 12vw, 9rem);
       overflow: hidden;
     }
-    .cta-band::before {
+    .contact-cta::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(700px 300px at 50% 0%, rgba(176,141,87,0.16), transparent 70%);
+      background: radial-gradient(700px 340px at 50% 0%, rgba(176,141,87,0.18), transparent 70%);
       pointer-events: none;
     }
-    .cta-band .wrap { position: relative; z-index: 1; }
-    .cta-band .eyebrow { justify-content: center; }
-    .cta-band .eyebrow::before { display: none; }
-    .cta-band h2 {
+    .contact-cta .wrap { position: relative; z-index: 1; }
+    .contact-cta .eyebrow { color: var(--accent); justify-content: center; }
+    .contact-cta .eyebrow::before { display: none; }
+    .contact-cta h2 {
       font-family: var(--font-head);
       font-weight: 700;
-      font-size: clamp(2rem, 5.2vw, 3.6rem);
-      line-height: 1.05;
+      font-size: clamp(2.1rem, 5.6vw, 4.2rem);
+      line-height: 1.04;
       letter-spacing: -0.02em;
-      margin: 1.1rem auto 1.3rem;
+      margin: 1.2rem auto 1.4rem;
       max-width: 18ch;
     }
-    .cta-band h2 .serif { color: var(--accent-2); }
-    .cta-band p {
-      max-width: 48ch;
-      margin: 0 auto 2.2rem;
-      color: var(--muted);
-      font-size: 1.03rem;
-    }
+    .contact-cta h2 .serif { color: var(--accent); }
+    .contact-cta p { max-width: 50ch; margin: 0 auto 2.4rem; color: rgba(246,244,239,0.68); font-size: 1.05rem; }
+    .contact-cta .btn-primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .contact-cta .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
 
-    /* ---------- Footer (same as index) ---------- */
     .site-footer {
       background: var(--paper);
       border-top: 1px solid var(--line);
@@ -529,11 +526,7 @@
       text-transform: uppercase;
       color: var(--muted);
     }
-    .footer-brand .loc {
-      margin-top: 0.5rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .footer-brand .loc { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); }
     .footer-col h4 {
       font-family: var(--font-head);
       font-size: 0.68rem;
@@ -544,11 +537,7 @@
       font-weight: 600;
     }
     .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
-    .footer-col a, .footer-col span {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      transition: color var(--dur-fast) var(--ease-out);
-    }
+    .footer-col a, .footer-col span { font-size: 0.92rem; color: var(--ink-soft); transition: color var(--dur-fast) var(--ease-out); }
     .footer-col a:hover { color: var(--accent-2); }
     .footer-bottom {
       display: flex;
@@ -562,18 +551,13 @@
       letter-spacing: 0.04em;
     }
 
-    /* ---------- Responsive ---------- */
     @media (max-width: 1024px) {
-      .included-grid { grid-template-columns: repeat(2, 1fr); }
-      .included-item:nth-child(3n+1) { border-left: 1px solid rgba(246,244,239,0.14); padding-left: 1.6rem; }
-      .included-item:nth-child(odd) { border-left: 0; padding-left: 0; }
-      .related-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-list { grid-template-columns: repeat(2, 1fr); }
+      .service-item:nth-child(3) { border-left: 0; padding-left: 0; }
+      .service-item:nth-child(odd) { padding-left: 0; }
+      .service-item:nth-child(even) { border-left: 1px solid rgba(246,244,239,0.14); padding-left: 1.6rem; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .footer-brand { grid-column: 1 / -1; }
-    }
-    @media (max-width: 900px) {
-      .overview-grid { grid-template-columns: 1fr; }
-      .overview-visual { max-width: 420px; }
     }
     @media (max-width: 820px) {
       .nav-links { display: none; }
@@ -598,14 +582,15 @@
         width: 100%;
       }
       .nav-links.is-open a::after { display: none; }
-    }
-    @media (max-width: 700px) {
-      .included-grid { grid-template-columns: 1fr; }
-      .included-item { padding-left: 0 !important; border-left: 0 !important; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .founder-grid { grid-template-columns: 1fr; }
+      .founder-visual { max-width: 380px; }
+      .scroll-cue { display: none; }
     }
     @media (max-width: 560px) {
-      .related-grid { grid-template-columns: 1fr; }
-      .page-hero-meta { gap: 1.6rem; }
+      .service-list { grid-template-columns: 1fr; }
+      .service-item { padding-left: 0 !important; border-left: 0 !important; }
+      .hero-meta { gap: 1.6rem; }
       .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -613,7 +598,6 @@
 
 <body>
 
-  <!-- ================= HEADER ================= -->
   <header class="site-header" id="siteHeader">
     <div class="wrap nav">
       <a href="index.html" class="brand" aria-label="ARCHBUILD by Faiz & Associates — Home">
@@ -623,9 +607,10 @@
 
       <nav aria-label="Primary">
         <ul class="nav-links" id="navLinks">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
+          <li><a href="founder.html">Founder</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -639,169 +624,126 @@
     </div>
   </header>
 
-  <main>
+  <main id="top">
 
-    <!-- ================= PAGE HERO ================= -->
-    <section class="page-hero" aria-labelledby="interior-title">
-      <div class="page-hero-grid" aria-hidden="true"></div>
-      <div class="wrap">
-        <span class="eyebrow reveal">Service 02 — Interior Design</span>
-        <h1 class="page-title reveal" data-delay="1" id="interior-title">
-          Interiors Designed Around <span class="serif">Living.</span>
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-brand reveal">
+          <span class="brand-name">ARCHBUILD</span>
+          <span class="brand-sub">BY FAIZ &amp; ASSOCIATES</span>
+        </div>
+
+        <h1 class="hero-headline reveal" data-delay="1">
+          Turning Dreams into <em>Reality.</em>
         </h1>
-        <p class="page-lead reveal" data-delay="2">
-          Interior design is about making spaces functional, comfortable and visually balanced.
+
+        <p class="hero-sub reveal" data-delay="2">
+          Architecture, planning, construction and interior design — bringing ideas to life through thoughtful design and professional expertise.
         </p>
 
-        <dl class="page-hero-meta reveal" data-delay="3">
-          <div>
-            <dt>Practice</dt>
-            <dd>Interior Design</dd>
-          </div>
-          <div>
-            <dt>Focus</dt>
-            <dd>Planning &amp; Character</dd>
-          </div>
-          <div>
-            <dt>Based In</dt>
-            <dd>Ranchi, Jharkhand</dd>
-          </div>
+        <div class="hero-actions reveal" data-delay="3">
+          <a href="#services" class="btn btn-primary">
+            Explore Our Services
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        </div>
+
+        <dl class="hero-meta reveal" data-delay="4">
+          <div><dt>Based In</dt><dd>Ranchi, Jharkhand</dd></div>
+          <div><dt>Practice</dt><dd>Architecture &amp; Design</dd></div>
+          <div><dt>Founded By</dt><dd>Er. Faiz</dd></div>
         </dl>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span><span class="line"></span>
       </div>
     </section>
 
-    <!-- ================= OVERVIEW ================= -->
-    <section class="section overview" aria-labelledby="overview-heading">
+    <section class="section intro" id="about" aria-labelledby="intro-heading">
       <div class="wrap">
-        <div class="overview-grid">
-          <div class="overview-copy reveal">
-            <p class="lead">Spaces that reflect the purpose and character of each interior.</p>
-            <p>
-              Interior design is about making spaces functional, comfortable and visually balanced.
-            </p>
-            <p>
-              We focus on interior planning and design ideas that reflect the purpose and character of each space.
-            </p>
-            <p>
-              From residential interiors to material and finish concepts — our approach revolves around functionality, aesthetics and the client's requirements.
-            </p>
+        <div class="section-head reveal">
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="section-title" id="intro-heading">
+            Designing Spaces. <span class="serif">Building Possibilities.</span>
+          </h2>
+        </div>
+
+        <div class="intro-grid">
+          <div class="intro-copy reveal" data-delay="1">
+            <p>Every space begins with an idea. At ARCHBUILD, we focus on understanding that idea and translating it into a thoughtful architectural and design solution.</p>
+            <p>From planning and design to construction and interiors, our approach revolves around functionality, aesthetics and the client's requirements.</p>
+            <p>ARCHBUILD by Faiz &amp; Associates is an architecture and design-focused practice based in Ranchi, Jharkhand — transforming ideas into functional and thoughtfully designed spaces.</p>
           </div>
 
-          <figure class="overview-visual reveal" data-delay="1" aria-label="Interior design visual reference">
+          <figure class="intro-visual reveal" data-delay="2" aria-label="Architectural visual reference">
             <div class="placeholder">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6M9 10h.01M15 10h.01"/>
+                <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>
               </svg>
-              <span>Interior Visual</span>
-              <small>Concept Placeholder</small>
+              <span>Architectural Visual</span>
+              <small>Image Placeholder</small>
             </div>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- ================= WHAT'S INCLUDED ================= -->
-    <section class="section included" aria-labelledby="included-heading">
+    <section class="section services" id="services" aria-labelledby="services-heading">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">What's Included</span>
-          <h2 class="section-title" id="included-heading">
-            Service <span class="serif">Details.</span>
-          </h2>
+          <span class="eyebrow">Our Expertise</span>
+          <h2 class="section-title" id="services-heading">What We <span class="serif">Do.</span></h2>
         </div>
 
-        <div class="included-grid">
-          <article class="included-item reveal" data-delay="1">
-            <span class="num">01</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>
+        <div class="service-list">
+          <article class="service-item reveal" data-delay="1">
+            <span class="service-num">01</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 11h.01M15 11h.01"/>
             </svg>
-            <h3>Residential Interiors</h3>
-            <p>Interior design ideas for homes, shaped around living requirements.</p>
-          </article>
-
-          <article class="included-item reveal" data-delay="2">
-            <span class="num">02</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6M2 18h20M6 18v2M18 18v2M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>
-            </svg>
-            <h3>Living Room Design</h3>
-            <p>Design ideas for living spaces that balance comfort and character.</p>
-          </article>
-
-          <article class="included-item reveal" data-delay="3">
-            <span class="num">03</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 18v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4M3 18h18M6 12V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/>
-            </svg>
-            <h3>Bedroom Design</h3>
-            <p>Interior planning for bedrooms — calm, functional and balanced.</p>
-          </article>
-
-          <article class="included-item reveal" data-delay="4">
-            <span class="num">04</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 20V8h16v12M4 20h16M8 8V4h8v4M9 14h6M9 17h6"/>
-            </svg>
-            <h3>Kitchen Planning</h3>
-            <p>Planning ideas for kitchen layouts and functional arrangements.</p>
-          </article>
-
-          <article class="included-item reveal" data-delay="5">
-            <span class="num">05</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 20V4h16v16H4zM4 9h16M9 4v16"/>
-            </svg>
-            <h3>Interior Space Planning</h3>
-            <p>Functional arrangement of interior spaces based on purpose and use.</p>
-          </article>
-
-          <article class="included-item reveal" data-delay="6">
-            <span class="num">06</span>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 3z"/>
-            </svg>
-            <h3>Material &amp; Finish Concepts</h3>
-            <p>Ideas for materials and finishes that shape the character of a space.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= RELATED SERVICES ================= -->
-    <section class="section related" aria-labelledby="related-heading">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Explore More</span>
-          <h2 class="section-title" id="related-heading">
-            Related <span class="serif">Services.</span>
-          </h2>
-        </div>
-
-        <div class="related-grid">
-          <a href="architecture.html" class="related-card reveal" data-delay="1">
-            <span class="kicker">Service 01</span>
             <h3>Architectural Design</h3>
-            <p>Architecture That Begins With Your Vision — concepts, layouts and space planning.</p>
-            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6"/>
-            </svg>
-          </a>
+            <p>Concepts, layouts and space planning shaped around your vision and site.</p>
+          </article>
 
-          <a href="construction.html" class="related-card reveal" data-delay="2">
-            <span class="kicker">Service 03</span>
+          <article class="service-item reveal" data-delay="2">
+            <span class="service-num">02</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6M9 10h.01M15 10h.01"/>
+            </svg>
+            <h3>Interior Design</h3>
+            <p>Functional, comfortable and visually balanced interiors for every space.</p>
+          </article>
+
+          <article class="service-item reveal" data-delay="3">
+            <span class="service-num">03</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18M6 21V10l6-4 6 4v11M10 21v-4h4v4M4 7l8-5 8 5"/>
+            </svg>
             <h3>Construction</h3>
-            <p>Turning Design Into Reality — translating planned spaces into physical structures.</p>
-            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6"/>
-            </svg>
-          </a>
+            <p>Translating planned spaces and design requirements into physical structures.</p>
+          </article>
 
-          <a href="planning.html" class="related-card reveal" data-delay="3">
-            <span class="kicker">Service 04</span>
+          <article class="service-item reveal" data-delay="4">
+            <span class="service-num">04</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6l1 4H8l1-4zM4 21h16M6 21V9h12v12M9 13h6M9 17h6"/>
+            </svg>
             <h3>Planning &amp; Approval</h3>
-            <p>A Thoughtful Start to Every Project — planning-related requirements and approval assistance.</p>
-            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <p>Building and layout planning with approval-related assistance.</p>
+          </article>
+        </div>
+
+        <div class="services-cta reveal">
+          <a href="services.html" class="btn btn-ghost">
+            Discover Our Services
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
           </a>
@@ -809,16 +751,34 @@
       </div>
     </section>
 
-    <!-- ================= CTA BAND ================= -->
-    <section class="cta-band" aria-labelledby="cta-heading">
+    <section class="section founder" id="founder" aria-labelledby="founder-heading">
+      <div class="wrap">
+        <div class="founder-grid">
+          <figure class="founder-visual reveal" aria-label="Founder portrait placeholder">
+            <div style="text-align:center">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+              </svg>
+              <small>Portrait Placeholder</small>
+            </div>
+          </figure>
+
+          <div class="founder-copy reveal" data-delay="1">
+            <span class="eyebrow">Leadership</span>
+            <h2 class="name" id="founder-heading">Er. Faiz</h2>
+            <p class="role">Founder &amp; Director<span>Civil Engineer</span></p>
+            <p>Er. Faiz leads ARCHBUILD by Faiz &amp; Associates, bringing a civil engineering perspective to architecture, planning and construction-related work.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-cta" id="contact" aria-labelledby="contact-heading">
       <div class="wrap">
         <span class="eyebrow reveal">Let's Talk</span>
-        <h2 id="cta-heading" class="reveal" data-delay="1">
-          Discuss Your <span class="serif">Interior Design.</span>
-        </h2>
-        <p class="reveal" data-delay="2">
-          Have a space you want to transform? Get in touch with ARCHBUILD to discuss your interior design requirements.
-        </p>
+        <h2 id="contact-heading" class="reveal" data-delay="1">Let's Discuss Your <span class="serif">Project.</span></h2>
+        <p class="reveal" data-delay="2">Have an idea, a project requirement or a space you want to transform? Get in touch with ARCHBUILD to discuss your requirements.</p>
         <div class="reveal" data-delay="3">
           <a href="contact.html" class="btn btn-primary">
             Contact ARCHBUILD
@@ -832,7 +792,6 @@
 
   </main>
 
-  <!-- ================= FOOTER ================= -->
   <footer class="site-footer" aria-label="Site footer">
     <div class="wrap">
       <div class="footer-grid">
@@ -850,6 +809,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
+            <li><a href="founder.html">Founder</a></li>
             <li><a href="projects.html">Projects</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
@@ -861,12 +821,8 @@
             <li><a href="tel:+919471537238">+91 94715 37238</a></li>
             <li><a href="tel:+919386991602">+91 93869 91602</a></li>
             <li><a href="mailto:faizassociates.rnc@gmail.com">faizassociates.rnc@gmail.com</a></li>
-            <li>
-              <a href="https://www.instagram.com/archbuild2016/" target="_blank" rel="noopener noreferrer">Instagram: @archbuild2016</a>
-            </li>
-            <li>
-              <span>G-8, Coral Tower, Beside Mall De-Core, Lalpur Chowk, Ranchi – 834001, Jharkhand.</span>
-            </li>
+            <li><a href="https://www.instagram.com/archbuild2016/" target="_blank" rel="noopener noreferrer">Instagram: @archbuild2016</a></li>
+            <li><span>G-8, Coral Tower, Beside Mall De-Core, Lalpur Chowk, Ranchi – 834001, Jharkhand.</span></li>
           </ul>
         </div>
       </div>
@@ -878,17 +834,20 @@
     </div>
   </footer>
 
-  <!-- ================= SCRIPTS (same as index) ================= -->
   <script>
     const header = document.getElementById('siteHeader');
+    let lastY = window.scrollY;
+
     function onScroll() {
-      header.classList.toggle('is-stuck', window.scrollY > 12);
+      const y = window.scrollY;
+      header.classList.toggle('is-stuck', y > 12);
+      lastY = y;
     }
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
     const navToggle = document.getElementById('navToggle');
-    const navLinks  = document.getElementById('navLinks');
+    const navLinks = document.getElementById('navLinks');
 
     navToggle.addEventListener('click', () => {
       const open = navToggle.getAttribute('aria-expanded') === 'true';
@@ -904,6 +863,7 @@
     });
 
     const reveals = document.querySelectorAll('.reveal');
+
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -912,13 +872,18 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+      }, {
+        threshold: 0.14,
+        rootMargin: '0px 0px -8% 0px'
+      });
+
       reveals.forEach(el => io.observe(el));
     } else {
       reveals.forEach(el => el.classList.add('is-in'));
     }
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
       reveals.forEach(el => el.classList.add('is-in'));
     }
   </script>
