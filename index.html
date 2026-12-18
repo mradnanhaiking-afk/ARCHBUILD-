@@ -1,1191 +1,1044 @@
-
 <!DOCTYPE html>
-<html lang="en" data-theme="night">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070908">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCHBUILD by Faiz & Associates — Turning Dreams into Reality</title>
+  <meta name="description" content="ARCHBUILD by Faiz & Associates — Architecture, Planning, Construction and Interior Design based in Ranchi, Jharkhand. Turning Dreams into Reality." />
 
-<title>ARCHBUILD — by Faiz & Associates | Architecture & Construction, Ranchi</title>
-<meta name="description" content="ARCHBUILD by Faiz & Associates — architecture, interior design, planning and construction in Ranchi, Jharkhand.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* ============================================================
+       ARCHBUILD — DESIGN TOKENS
+       ============================================================ */
+    :root {
+      /* Palette — premium editorial, restrained accent */
+      --ink:        #0e0e0e;
+      --ink-soft:   #1c1c1c;
+      --paper:      #f6f4ef;
+      --paper-2:    #efece4;
+      --line:       #d8d4c9;
+      --muted:      #6b6b66;
+      --accent:     #b08d57;   /* restrained brass/bronze */
+      --accent-2:   #8a6d3f;
+      --white:      #ffffff;
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+      /* Type */
+      --font-head:  'Manrope', system-ui, sans-serif;
+      --font-body:  'DM Sans', system-ui, sans-serif;
+      --font-serif: 'DM Serif Display', Georgia, serif;
 
-<link rel="stylesheet" href="./archbuild.css?v=4">
-<link rel="icon" type="image/jpeg" href="./src/1797506074628.jpg">
+      /* Motion — 60fps style easing */
+      --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out:cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-fast:   0.35s;
+      --dur-med:    0.7s;
+      --dur-slow:   1.1s;
 
-<style>
-/* INDEX PAGE REFINEMENTS */
+      /* Layout */
+      --max:        1280px;
+      --gutter:     clamp(1.25rem, 5vw, 4rem);
+      --radius:     14px;
+    }
 
-.hero-copy{max-width:720px}
-.hero h1{max-width:760px}
-.hero-visual{isolation:isolate}
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    ::selection { background: var(--accent); color: var(--white); }
 
-.hero-photo{
-  overflow:hidden;
-  border-radius:3px;
-}
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+    .eyebrow {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px; height: 1px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .serif { font-family: var(--font-serif); font-weight: 400; font-style: italic; }
 
-.hero-photo>img{
-  transition:transform 1.2s cubic-bezier(.19,1,.22,1);
-}
+    /* ============================================================
+       MOTION — reveal system (60fps-style)
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity var(--dur-med) var(--ease-out),
+                  transform var(--dur-med) var(--ease-out);
+      will-change: opacity, transform;
+    }
+    .reveal.is-in { opacity: 1; transform: translateY(0); }
+    .reveal[data-delay="1"] { transition-delay: 0.08s; }
+    .reveal[data-delay="2"] { transition-delay: 0.16s; }
+    .reveal[data-delay="3"] { transition-delay: 0.24s; }
+    .reveal[data-delay="4"] { transition-delay: 0.32s; }
 
-.hero-visual:hover .hero-photo>img{
-  transform:scale(1.055);
-}
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
 
-.hero-photo:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:2;
-  pointer-events:none;
-  border:1px solid rgba(255,255,255,.14);
-}
+    /* ============================================================
+       HEADER / NAV
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      transition: background var(--dur-fast) var(--ease-out),
+                  backdrop-filter var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.is-stuck {
+      background: rgba(246, 244, 239, 0.85);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      border-bottom-color: var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .brand-name {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+    }
+    .brand-sub {
+      font-family: var(--font-head);
+      font-size: 0.58rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+      margin: 0; padding: 0;
+    }
+    .nav-links a {
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after { transform: scaleX(1); }
 
-.hero-archbuild-frame{z-index:6}
+    .nav-cta {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.72rem 1.25rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      transition: background var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out);
+    }
+    .nav-cta:hover { background: var(--ink); color: var(--paper); }
 
-.editorial-note{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  margin-top:25px;
-}
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      width: 42px; height: 42px;
+      padding: 0;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--ink);
+      margin: 5px auto;
+      transition: transform var(--dur-fast) var(--ease-out),
+                  opacity var(--dur-fast) var(--ease-out);
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-.editorial-note:before{
-  content:"";
-  width:35px;
-  height:1px;
-  background:var(--accent);
-}
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-block: 9rem 4rem;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(1200px 600px at 78% 12%, rgba(176,141,87,0.16), transparent 60%),
+        radial-gradient(900px 500px at 12% 88%, rgba(14,14,14,0.06), transparent 60%);
+    }
+    /* subtle architectural line grid */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(14,14,14,0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14,14,14,0.05) 1px, transparent 1px);
+      background-size: 88px 88px;
+      mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 78%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+    .hero-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 2.5rem;
+    }
+    .hero-brand .brand-name {
+      font-size: clamp(2.4rem, 7vw, 5.4rem);
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      line-height: 0.95;
+    }
+    .hero-brand .brand-sub {
+      font-size: clamp(0.7rem, 1.4vw, 0.9rem);
+      letter-spacing: 0.42em;
+      color: var(--muted);
+    }
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 8vw, 6.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      margin: 0 0 1.6rem;
+      max-width: 16ch;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent-2);
+    }
+    .hero-sub {
+      max-width: 46ch;
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      color: var(--muted);
+      margin: 0 0 2.4rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 1.7rem;
+      border-radius: 999px;
+      transition: transform var(--dur-fast) var(--ease-out),
+                  background var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
+    }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-primary { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
 
-.building-gallery-three{
-  display:grid;
-  grid-template-columns:1.25fr .75fr;
-  grid-template-rows:1fr 1fr;
-  gap:15px;
-  height:520px;
-}
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--line);
+    }
+    .hero-meta div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .hero-meta dt {
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero-meta dd {
+      margin: 0;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
 
-.building-gallery-three .building-gallery-main{
-  grid-row:1 / span 2;
-  height:auto;
-}
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute;
+      right: var(--gutter);
+      bottom: 2.2rem;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+    .scroll-cue .line {
+      width: 1px; height: 46px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: cue 2.4s var(--ease-in-out) infinite;
+    }
+    @keyframes cue {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50%      { transform: scaleY(0.35); opacity: 0.4; }
+    }
 
-.building-gallery-three figure{
-  min-height:0;
-  height:auto;
-  overflow:hidden;
-}
+    /* ============================================================
+       SECTION SHELL
+       ============================================================ */
+    section { position: relative; }
+    .section {
+      padding-block: clamp(5rem, 11vw, 9.5rem);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      margin-bottom: clamp(2.6rem, 6vw, 4.5rem);
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0;
+      max-width: 20ch;
+    }
+    .section-title .serif { color: var(--accent-2); }
 
-.building-gallery-three img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
+    /* ============================================================
+       INTRO
+       ============================================================ */
+    .intro { background: var(--paper); }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: start;
+    }
+    .intro-copy p {
+      margin: 0 0 1.2rem;
+      font-size: clamp(1rem, 1.25vw, 1.1rem);
+      color: var(--ink-soft);
+      max-width: 52ch;
+    }
+    .intro-copy p:last-child { margin-bottom: 0; }
+    .intro-visual {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      aspect-ratio: 4 / 5;
+      display: grid;
+      place-items: center;
+    }
+    .intro-visual .placeholder {
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem;
+    }
+    .intro-visual .placeholder svg {
+      width: 56px; height: 56px;
+      margin: 0 auto 1rem;
+      opacity: 0.6;
+    }
+    .intro-visual .placeholder small {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+    }
+    .intro-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, transparent 55%, rgba(14,14,14,0.06));
+      pointer-events: none;
+    }
 
-.team-gallery{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
+    /* ============================================================
+       SERVICES PREVIEW
+       ============================================================ */
+    .services { background: var(--ink); color: var(--paper); }
+    .services .eyebrow { color: var(--accent); }
+    .services .section-title { color: var(--paper); }
+    .services .section-title .serif { color: var(--accent); }
 
-.team-photo{
-  height:370px;
-  overflow:hidden;
-}
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(246,244,239,0.14);
+    }
+    .service-item {
+      position: relative;
+      padding: 2.4rem 1.6rem 2.4rem 0;
+      border-bottom: 1px solid rgba(246,244,239,0.14);
+      transition: background var(--dur-fast) var(--ease-out),
+                  padding var(--dur-fast) var(--ease-out);
+    }
+    .service-item + .service-item {
+      border-left: 1px solid rgba(246,244,239,0.14);
+      padding-left: 1.6rem;
+    }
+    .service-item:hover { background: rgba(246,244,239,0.04); }
+    .service-num {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 1.4rem;
+    }
+    .service-icon {
+      width: 34px; height: 34px;
+      margin-bottom: 1.4rem;
+      color: var(--accent);
+    }
+    .service-item h3 {
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.2;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .service-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(246,244,239,0.62);
+      line-height: 1.5;
+    }
+    .services-cta { margin-top: 2.8rem; }
+    .services .btn-ghost { color: var(--paper); border-color: rgba(246,244,239,0.3); }
+    .services .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-.team-photo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
+    /* ============================================================
+       FOUNDER
+       ============================================================ */
+    .founder { background: var(--paper-2); }
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .founder-visual {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+    .founder-visual svg { width: 64px; height: 64px; opacity: 0.5; }
+    .founder-visual small {
+      display: block;
+      margin-top: 0.9rem;
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .founder-copy .name {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.05;
+      margin: 1rem 0 0.3rem;
+    }
+    .founder-copy .role {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 1.6rem;
+    }
+    .founder-copy .role span { color: var(--muted); display: block; margin-top: 0.35rem; letter-spacing: 0.06em; text-transform: none; font-size: 0.85rem; }
+    .founder-copy p {
+      max-width: 52ch;
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+    }
 
-.arch-list{
-  list-style:none;
-  display:grid;
-  gap:15px;
-  margin:28px 0;
-}
+    /* ============================================================
+       CONTACT CTA
+       ============================================================ */
+    .contact-cta {
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      padding-block: clamp(5rem, 12vw, 9rem);
+      overflow: hidden;
+    }
+    .contact-cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(700px 340px at 50% 0%, rgba(176,141,87,0.18), transparent 70%);
+      pointer-events: none;
+    }
+    .contact-cta .wrap { position: relative; z-index: 1; }
+    .contact-cta .eyebrow { color: var(--accent); justify-content: center; }
+    .contact-cta .eyebrow::before { display: none; }
+    .contact-cta h2 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 5.6vw, 4.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin: 1.2rem auto 1.4rem;
+      max-width: 18ch;
+    }
+    .contact-cta h2 .serif { color: var(--accent); }
+    .contact-cta p {
+      max-width: 50ch;
+      margin: 0 auto 2.4rem;
+      color: rgba(246,244,239,0.68);
+      font-size: 1.05rem;
+    }
+    .contact-cta .btn-primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .contact-cta .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
 
-.arch-list li{
-  display:flex;
-  align-items:flex-start;
-  gap:13px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-}
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .site-footer {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-brand .brand-name { font-size: 1.3rem; }
+    .footer-brand .tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--accent-2);
+      margin: 1.2rem 0 0.6rem;
+    }
+    .footer-brand .services-line {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-brand .loc {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-col h4 {
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1.1rem;
+      font-weight: 600;
+    }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+    .footer-col a, .footer-col span {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .footer-col a:hover { color: var(--accent-2); }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-top: 1.8rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: var(--font-head);
+      letter-spacing: 0.04em;
+    }
 
-.arch-list b{
-  color:var(--accent);
-  font-size:16px;
-}
-
-@media(max-width:760px){
-  .building-gallery-three{
-    grid-template-columns:1fr;
-    grid-template-rows:auto;
-    height:auto;
-  }
-
-  .building-gallery-three .building-gallery-main{
-    grid-row:auto;
-    height:350px;
-  }
-
-  .building-gallery-three figure{
-    height:270px;
-  }
-
-  .team-gallery{
-    grid-template-columns:1fr;
-  }
-
-  .team-photo{
-    height:340px;
-  }
-}
-
-@media(max-width:440px){
-  .building-gallery-three .building-gallery-main{
-    height:280px;
-  }
-
-  .building-gallery-three figure{
-    height:245px;
-  }
-
-  .team-photo{
-    height:290px;
-  }
-}
-</style>
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .service-list { grid-template-columns: repeat(2, 1fr); }
+      .service-item:nth-child(3) { border-left: 0; padding-left: 0; }
+      .service-item:nth-child(odd) { padding-left: 0; }
+      .service-item:nth-child(even) { border-left: 1px solid rgba(246,244,239,0.14); padding-left: 1.6rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.is-open {
+        display: flex;
+        position: absolute;
+        top: 78px; left: 0; right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 0.5rem var(--gutter) 1.5rem;
+      }
+      .nav-links.is-open li { width: 100%; }
+      .nav-links.is-open a {
+        display: block;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--line);
+        width: 100%;
+      }
+      .nav-links.is-open a::after { display: none; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .founder-grid { grid-template-columns: 1fr; }
+      .founder-visual { max-width: 380px; }
+      .scroll-cue { display: none; }
+    }
+    @media (max-width: 560px) {
+      .service-list { grid-template-columns: 1fr; }
+      .service-item { padding-left: 0 !important; border-left: 0 !important; }
+      .hero-meta { gap: 1.6rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 
 <body>
 
-<header id="header">
-  <div class="wrap nav">
-
-    <a class="brand" href="./index.html" aria-label="ARCHBUILD home">
-      <img class="brand-wordmark"
-           src="./src/IMG_20261217_171604.png"
-           alt="ARCHBUILD — by Faiz & Associates">
-    </a>
-
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="./index.html" aria-current="page">Home</a>
-      <a href="./about.html">About</a>
-      <a href="./services.html">Services</a>
-      <a href="./projects.html">Projects</a>
-      <a href="./planning.html">Planning</a>
-      <a href="./contact.html">Contact</a>
-    </nav>
-
-    <div class="nav-actions">
-      <a class="nav-cta" href="https://wa.me/919471537238">
-        Let's Talk <i data-lucide="arrow-up-right"></i>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav">
+      <a href="#top" class="brand" aria-label="ARCHBUILD by Faiz & Associates — Home">
+        <span class="brand-name">ARCHBUILD</span>
+        <span class="brand-sub">by Faiz &amp; Associates</span>
       </a>
 
-      <button class="menu-btn" id="menuBtn"
-              aria-label="Open menu"
-              aria-expanded="false">
-        <i data-lucide="menu"></i>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#founder">Founder</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contact" class="nav-cta">Get in Touch</a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
       </button>
     </div>
+  </header>
 
-  </div>
-</header>
+  <main id="top">
 
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
 
-<main>
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-  <div class="wrap hero-grid">
-
-    <div class="hero-copy reveal">
-
-      <div class="eyebrow">
-        ARCHITECTURE · INTERIORS · CONSTRUCTION
-      </div>
-
-      <h1>
-        Spaces made for
-        <em>living.</em>
-      </h1>
-
-      <p class="hero-desc">
-        Thoughtful architecture, considered interiors and dependable
-        construction — bringing your ideas together with clarity,
-        care and craft.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn" href="./projects.html">
-          Explore Our Work
-          <i data-lucide="arrow-up-right"></i>
-        </a>
-
-        <a class="btn-outline" href="#team">
-          Meet the Team
-        </a>
-      </div>
-
-      <div class="hero-trust">
-        <i></i>
-        Turning Dreams into Reality.
-      </div>
-
-      <div class="editorial-note">
-        Scroll to explore ARCHBUILD
-      </div>
-
-    </div>
-
-
-    <div class="hero-visual reveal">
-
-      <div class="hero-photo">
-
-        <div class="hero-archbuild-frame">
-          <img src="./src/IMG_20261217_171604.png"
-               alt="ARCHBUILD">
+      <div class="wrap hero-inner">
+        <div class="hero-brand reveal">
+          <span class="brand-name">ARCHBUILD</span>
+          <span class="brand-sub">BY FAIZ &amp; ASSOCIATES</span>
         </div>
 
-        <img src="./src/1797506074882.jpg"
-             alt="Architectural design visual">
+        <h1 class="hero-headline reveal" data-delay="1">
+          Turning Dreams into <em>Reality.</em>
+        </h1>
 
-        <div class="photo-caption">
-          <small>DESIGN · DETAIL · PURPOSE</small>
-          <h3>Built around your vision.</h3>
-        </div>
-
-      </div>
-
-      <div class="hero-stamp">
-        ARCHBUILD<br>
-        RANCHI · INDIA
-      </div>
-
-      <div class="hero-badge">
-        <div class="hero-badge-icon">
-          <i data-lucide="house"></i>
-        </div>
-
-        <div>
-          <strong>Thoughtful by design</strong>
-          <small>From concept to completion</small>
-        </div>
-      </div>
-
-      <div class="hero-side-note">
-        BY FAIZ & ASSOCIATES
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- MOVING SERVICE STRIP -->
-
-<div class="marquee" aria-label="Our services">
-  <div class="marquee-track">
-    <span>ARCHITECTURE <b>✳</b></span>
-    <span>INTERIOR DESIGN <b>✳</b></span>
-    <span>PLANNING & APPROVALS <b>✳</b></span>
-    <span>CONSTRUCTION <b>✳</b></span>
-
-    <span>ARCHITECTURE <b>✳</b></span>
-    <span>INTERIOR DESIGN <b>✳</b></span>
-    <span>PLANNING & APPROVALS <b>✳</b></span>
-    <span>CONSTRUCTION <b>✳</b></span>
-  </div>
-</div>
-
-
-<!-- PROJECT GALLERY -->
-
-<section class="building-gallery-section" id="building-gallery">
-  <div class="wrap">
-
-    <div class="building-gallery-heading reveal">
-      <div>
-        <div class="eyebrow">PROJECT GALLERY</div>
-        <h2 class="title">Built work. Real spaces.</h2>
-      </div>
-
-      <p class="copy">
-        A closer look at building forms, architectural details
-        and project visuals.
-      </p>
-    </div>
-
-    <div class="building-gallery building-gallery-three">
-
-      <figure class="building-gallery-main reveal">
-        <img src="./src/src/src/IMG-20261217-WA0008%20-%20Copy.jpg"
-             alt="Featured architectural project view">
-
-        <figcaption>
-          <span>01</span>
-          FEATURED PROJECT VIEW
-        </figcaption>
-      </figure>
-
-      <figure class="building-gallery-secondary reveal">
-        <img src="./src/src/src/IMG-20261217-WA0007.jpg"
-             alt="Building exterior and facade">
-
-        <figcaption>
-          <span>02</span>
-          BUILDING FORM & FACADE
-        </figcaption>
-      </figure>
-
-      <figure class="building-gallery-tertiary reveal">
-        <img src="./src/src/src/IMG-20261217-WA0009.jpg"
-             alt="Architectural building detail">
-
-        <figcaption>
-          <span>03</span>
-          ARCHITECTURAL DETAIL
-        </figcaption>
-      </figure>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- TEAM -->
-
-<section class="team-section" id="team">
-  <div class="wrap">
-
-    <div class="team-heading reveal">
-      <div>
-        <div class="eyebrow">THE PEOPLE BEHIND ARCHBUILD</div>
-        <h2 class="title">The People Behind the Vision.</h2>
-      </div>
-
-      <p class="copy">
-        A shared commitment to thoughtful design,
-        attention to detail and quality execution.
-      </p>
-    </div>
-
-    <div class="team-gallery">
-
-      <figure class="team-photo reveal">
-        <img src="./src/src/IMG-20261217-WA0003.jpg"
-             alt="ARCHBUILD team">
-      </figure>
-
-      <figure class="team-photo reveal">
-        <img src="./src/src/IMG-20261217-WA0004.jpg"
-             alt="ARCHBUILD team">
-      </figure>
-
-      <figure class="team-photo reveal">
-        <img src="./src/src/IMG-20261217-WA0005.jpg"
-             alt="ARCHBUILD team">
-      </figure>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- APPROACH -->
-
-<section class="loan-section" id="approach">
-  <div class="wrap">
-
-    <div class="loan-panel reveal">
-
-      <div class="loan-content">
-
-        <div class="eyebrow">THE ARCHBUILD APPROACH</div>
-
-        <h2 class="title">
-          Good spaces begin with good questions.
-        </h2>
-
-        <p class="copy">
-          Every project starts by understanding the people,
-          the place and the purpose. From there, we develop
-          a clear design direction and a practical way
-          to bring it to life.
+        <p class="hero-sub reveal" data-delay="2">
+          Architecture, planning, construction and interior design — bringing ideas to life through thoughtful design and professional expertise.
         </p>
 
-        <ul class="arch-list">
-          <li>
-            <b>01</b>
-            <span>Understand your brief, priorities and site requirements.</span>
-          </li>
-
-          <li>
-            <b>02</b>
-            <span>Develop the design, drawings and material direction.</span>
-          </li>
-
-          <li>
-            <b>03</b>
-            <span>Coordinate planning and construction stages.</span>
-          </li>
-        </ul>
-
-        <a class="btn" href="#process">
-          Understand Our Process
-          <i data-lucide="arrow-up-right"></i>
-        </a>
-
-      </div>
-
-
-      <div class="loan-visual">
-
-        <div class="loan-visual-top">
-          <small>PROJECT JOURNEY</small>
-
-          <span class="live-indicator">
-            <i></i>
-            DESIGN TO DELIVERY
-          </span>
+        <div class="hero-actions reveal" data-delay="3">
+          <a href="#services" class="btn btn-primary">
+            Explore Our Services
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
         </div>
 
-        <h3>From idea to built space.</h3>
-
-        <p class="subtext">
-          A clear sequence, shaped around your project.
-        </p>
-
-        <div class="loan-mini-grid">
-
-          <div class="loan-mini">
-            <span>01 · DISCOVER</span>
-            <strong>Brief</strong>
-          </div>
-
-          <div class="loan-mini">
-            <span>02 · DEVELOP</span>
-            <strong>Design</strong>
-          </div>
-
-          <div class="loan-mini">
-            <span>03 · PREPARE</span>
-            <strong>Plan</strong>
-          </div>
-
-          <div class="loan-mini">
-            <span>04 · DELIVER</span>
-            <strong>Build</strong>
-          </div>
-
-        </div>
-
-        <div class="loan-meter">
-          <div class="loan-meter-head">
-            <span>One connected process</span>
-            <b>ARCHBUILD</b>
-          </div>
-
-          <div class="loan-meter-track">
-            <div class="loan-meter-fill"></div>
-          </div>
-        </div>
-
-        <div class="loan-visual-foot">
-          <span>Architecture · Interiors · Construction</span>
-          <b>RANCHI, INDIA</b>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- SERVICES -->
-
-<section class="services" id="services">
-  <div class="wrap">
-
-    <div class="section-head reveal">
-
-      <div>
-        <div class="eyebrow">OUR SERVICES</div>
-        <h2 class="title">
-          The right expertise<br>
-          for every stage.
-        </h2>
-      </div>
-
-      <p class="copy">
-        A connected range of services for residential
-        and commercial spaces — tailored to the scale
-        and needs of each project.
-      </p>
-
-    </div>
-
-
-    <div class="service-grid">
-
-      <a class="service reveal" href="./architecture.html">
-        <div class="service-icon">
-          <i data-lucide="drafting-compass"></i>
-        </div>
-
-        <span class="step-no">01 / DESIGN</span>
-
-        <h3>Architecture & Design</h3>
-
-        <p>
-          Planning spaces, shaping forms and developing
-          architectural drawings around your brief.
-        </p>
-
-        <span class="service-arrow">
-          Explore service ↗
-        </span>
-      </a>
-
-
-      <a class="service reveal" href="./interior.html">
-        <div class="service-icon">
-          <i data-lucide="layers"></i>
-        </div>
-
-        <span class="step-no">02 / INTERIORS</span>
-
-        <h3>Interior Design</h3>
-
-        <p>
-          Interior layouts, material palettes and details
-          that make a space feel complete.
-        </p>
-
-        <span class="service-arrow">
-          Explore service ↗
-        </span>
-      </a>
-
-
-      <a class="service reveal" href="./construction.html">
-        <div class="service-icon">
-          <i data-lucide="hard-hat"></i>
-        </div>
-
-        <span class="step-no">03 / EXECUTION</span>
-
-        <h3>Construction</h3>
-
-        <p>
-          Construction coordination and execution support
-          from groundwork to finishing.
-        </p>
-
-        <span class="service-arrow">
-          Explore service ↗
-        </span>
-      </a>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ABOUT -->
-
-<section class="about" id="about">
-  <div class="wrap about-grid">
-
-    <div class="about-art reveal">
-      <img class="arch-image"
-           src="./src/1797506074628.jpg"
-           alt="ARCHBUILD architectural visual">
-
-      <div class="about-tag">
-        ARCHBUILD<br>
-        BY FAIZ & ASSOCIATES
-      </div>
-    </div>
-
-
-    <div class="about-copy reveal">
-
-      <div class="eyebrow">ABOUT ARCHBUILD</div>
-
-      <h2 class="title">
-        Design with purpose.<br>
-        <span class="gold">Build with care.</span>
-      </h2>
-
-      <p class="copy">
-        ARCHBUILD — by Faiz & Associates is an architecture
-        and construction practice based in Ranchi, Jharkhand.
-        The work brings together architectural design,
-        interior planning and construction services with
-        a focus on practical, well-considered spaces.
-      </p>
-
-      <p class="copy">
-        Led by Er. Faiz, Founder & Director, the practice
-        works to understand each brief and guide the
-        project through its key stages.
-      </p>
-
-      <div class="about-points">
-        <div><b>✓</b> Architecture & planning</div>
-        <div><b>✓</b> Interior design</div>
-        <div><b>✓</b> Construction services</div>
-        <div><b>✓</b> Project-focused approach</div>
-      </div>
-
-      <a class="btn-outline" href="./about.html">
-        More About ARCHBUILD
-        <i data-lucide="arrow-up-right"></i>
-      </a>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- PROCESS -->
-
-<section class="process" id="process">
-  <div class="wrap">
-
-    <div class="center-head reveal">
-
-      <div class="eyebrow">HOW WE WORK</div>
-
-      <h2 class="title">
-        Your project, step by step.
-      </h2>
-
-      <p class="copy">
-        A straightforward process that keeps the brief,
-        design and execution connected.
-      </p>
-
-    </div>
-
-
-    <div class="steps">
-
-      <article class="step reveal">
-        <span class="step-no">01</span>
-        <div class="feature-icon">
-          <i data-lucide="messages-square"></i>
-        </div>
-        <h3>Discuss</h3>
-        <p>
-          We understand your requirements, site,
-          priorities and expectations.
-        </p>
-      </article>
-
-      <article class="step reveal">
-        <span class="step-no">02</span>
-        <div class="feature-icon">
-          <i data-lucide="pencil-ruler"></i>
-        </div>
-        <h3>Design</h3>
-        <p>
-          We develop the concept, layout, drawings
-          and design direction.
-        </p>
-      </article>
-
-      <article class="step reveal">
-        <span class="step-no">03</span>
-        <div class="feature-icon">
-          <i data-lucide="clipboard-list"></i>
-        </div>
-        <h3>Plan</h3>
-        <p>
-          We align the details, planning requirements
-          and execution approach.
-        </p>
-      </article>
-
-      <article class="step reveal">
-        <span class="step-no">04</span>
-        <div class="feature-icon">
-          <i data-lucide="building-2"></i>
-        </div>
-        <h3>Build</h3>
-        <p>
-          The project moves into construction
-          and finishing coordination.
-        </p>
-      </article>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- DESIGN PERSPECTIVES -->
-
-<section class="results" id="design-focus">
-  <div class="wrap">
-
-    <div class="section-head reveal">
-
-      <div>
-        <div class="eyebrow">DESIGN PERSPECTIVES</div>
-
-        <h2 class="title">
-          Form, material<br>
-          and atmosphere.
-        </h2>
-      </div>
-
-      <p class="copy">
-        Explore the design elements that shape
-        considered spaces. Images shown are visual
-        references and concept material, not a claim
-        of completed ARCHBUILD projects.
-      </p>
-
-    </div>
-
-
-    <div class="result-grid">
-
-      <article class="result">
-        <strong>01</strong>
-        <span>SPACE PLANNING<br>AND FLOW</span>
-      </article>
-
-      <article class="result">
-        <strong>02</strong>
-        <span>LIGHT, MATERIAL<br>AND TEXTURE</span>
-      </article>
-
-      <article class="result">
-        <strong>03</strong>
-        <span>STRUCTURE<br>AND DETAIL</span>
-      </article>
-
-      <article class="result">
-        <strong>04</strong>
-        <span>INTERIORS<br>AND FINISHES</span>
-      </article>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- WHY ARCHBUILD -->
-
-<section class="why" id="why-us">
-  <div class="wrap why-grid">
-
-    <div class="reveal">
-
-      <div class="eyebrow">WHY ARCHBUILD</div>
-
-      <h2 class="title">
-        A clear path from the first conversation
-        to the finished space.
-      </h2>
-
-      <p class="copy">
-        The details matter — but so does the bigger
-        picture. Our approach keeps design decisions
-        connected to practical requirements and the
-        intended use of each space.
-      </p>
-
-      <a class="btn-outline" href="./contact.html">
-        Talk About Your Project
-        <i data-lucide="arrow-up-right"></i>
-      </a>
-
-    </div>
-
-
-    <div class="why-list">
-
-      <div class="why-item reveal">
-        <b>Clarity</b>
-        <p>Clear conversations and a shared understanding of the brief.</p>
-      </div>
-
-      <div class="why-item reveal">
-        <b>Design</b>
-        <p>Thoughtful layouts, proportions, materials and details.</p>
-      </div>
-
-      <div class="why-item reveal">
-        <b>Coordination</b>
-        <p>Design and execution considered as connected stages.</p>
-      </div>
-
-      <div class="why-item reveal">
-        <b>Purpose</b>
-        <p>Spaces shaped around real needs and everyday use.</p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- LOCATION -->
-
-<section class="location-section" id="location">
-  <div class="wrap">
-
-    <div class="location-heading reveal">
-
-      <div>
-        <div class="eyebrow">FIND US</div>
-
-        <h2 class="title">
-          Visit ARCHBUILD<br>
-          in Ranchi.
-        </h2>
-      </div>
-
-      <p class="copy">
-        Have a project in mind? Get in touch or visit
-        our office to start a conversation.
-      </p>
-
-    </div>
-
-
-    <div class="location-layout">
-
-      <div class="location-info reveal">
-
-        <div class="location-pin-icon">
-          <i data-lucide="map-pin"></i>
-        </div>
-
-        <h3>Our Office</h3>
-
-        <p class="location-address">
-          G-8, Coral Tower, Beside Mall De-Core,
-          Lalpur Chowk, Ranchi – 834001, Jharkhand.
-        </p>
-
-        <div class="location-meta">
-
+        <dl class="hero-meta reveal" data-delay="4">
           <div>
-            <b><i data-lucide="phone"></i></b>
-            <span>
-              +91 94715 37238<br>
-              +91 93869 91602
-            </span>
+            <dt>Based In</dt>
+            <dd>Ranchi, Jharkhand</dd>
           </div>
-
           <div>
-            <b><i data-lucide="mail"></i></b>
-            <span>faizassociates.rnc@gmail.com</span>
+            <dt>Practice</dt>
+            <dd>Architecture &amp; Design</dd>
+          </div>
+          <div>
+            <dt>Founded By</dt>
+            <dd>Er. Faiz</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="line"></span>
+      </div>
+    </section>
+
+    <!-- ================= INTRO / ABOUT ================= -->
+    <section class="section intro" id="about" aria-labelledby="intro-heading">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="section-title" id="intro-heading">
+            Designing Spaces. <span class="serif">Building Possibilities.</span>
+          </h2>
+        </div>
+
+        <div class="intro-grid">
+          <div class="intro-copy reveal" data-delay="1">
+            <p>
+              Every space begins with an idea. At ARCHBUILD, we focus on understanding that idea and translating it into a thoughtful architectural and design solution.
+            </p>
+            <p>
+              From planning and design to construction and interiors, our approach revolves around functionality, aesthetics and the client's requirements.
+            </p>
+            <p>
+              ARCHBUILD by Faiz &amp; Associates is an architecture and design-focused practice based in Ranchi, Jharkhand — transforming ideas into functional and thoughtfully designed spaces.
+            </p>
           </div>
 
+          <figure class="intro-visual reveal" data-delay="2" aria-label="Architectural visual reference">
+            <div class="placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>
+              </svg>
+              <span>Architectural Visual</span>
+              <small>Image Placeholder</small>
+            </div>
+          </figure>
         </div>
-
-        <div class="location-actions">
-          <a class="btn" href="https://wa.me/919471537238">
-            WhatsApp Us
-          </a>
-
-          <a class="btn-outline" href="tel:+919471537238">
-            Call Office
-          </a>
-        </div>
-
       </div>
+    </section>
 
-
-      <div class="location-map-wrap reveal">
-
-        <div class="map-label">
-          <strong>ARCHBUILD — BY FAIZ & ASSOCIATES</strong>
-          <small>Lalpur Chowk, Ranchi</small>
+    <!-- ================= SERVICES PREVIEW ================= -->
+    <section class="section services" id="services" aria-labelledby="services-heading">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our Expertise</span>
+          <h2 class="section-title" id="services-heading">
+            What We <span class="serif">Do.</span>
+          </h2>
         </div>
 
-        <iframe
-          title="ARCHBUILD office location"
-          src="https://www.google.com/maps?q=Coral+Tower+Lalpur+Chowk+Ranchi&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        <div class="service-list">
+          <!-- 01 -->
+          <article class="service-item reveal" data-delay="1">
+            <span class="service-num">01</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 11h.01M15 11h.01"/>
+            </svg>
+            <h3>Architectural Design</h3>
+            <p>Concepts, layouts and space planning shaped around your vision and site.</p>
+          </article>
 
+          <!-- 02 -->
+          <article class="service-item reveal" data-delay="2">
+            <span class="service-num">02</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6M9 10h.01M15 10h.01"/>
+            </svg>
+            <h3>Interior Design</h3>
+            <p>Functional, comfortable and visually balanced interiors for every space.</p>
+          </article>
+
+          <!-- 03 -->
+          <article class="service-item reveal" data-delay="3">
+            <span class="service-num">03</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21h18M6 21V10l6-4 6 4v11M10 21v-4h4v4M4 7l8-5 8 5"/>
+            </svg>
+            <h3>Construction</h3>
+            <p>Translating planned spaces and design requirements into physical structures.</p>
+          </article>
+
+          <!-- 04 -->
+          <article class="service-item reveal" data-delay="4">
+            <span class="service-num">04</span>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6l1 4H8l1-4zM4 21h16M6 21V9h12v12M9 13h6M9 17h6"/>
+            </svg>
+            <h3>Planning &amp; Approval</h3>
+            <p>Building and layout planning with approval-related assistance.</p>
+          </article>
+        </div>
+
+        <div class="services-cta reveal">
+          <a href="#contact" class="btn btn-ghost">
+            Discover Our Services
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
       </div>
+    </section>
 
-    </div>
+    <!-- ================= FOUNDER ================= -->
+    <section class="section founder" id="founder" aria-labelledby="founder-heading">
+      <div class="wrap">
+        <div class="founder-grid">
+          <figure class="founder-visual reveal" aria-label="Founder portrait placeholder">
+            <div style="text-align:center">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+              </svg>
+              <small>Portrait Placeholder</small>
+            </div>
+          </figure>
 
-  </div>
-</section>
-
-
-<!-- CONTACT CTA -->
-
-<section class="cta" id="contact">
-  <div class="wrap">
-
-    <div class="cta-panel reveal">
-
-      <div class="cta-copy">
-
-        <div class="eyebrow">
-          LET'S CREATE SOMETHING MEANINGFUL
+          <div class="founder-copy reveal" data-delay="1">
+            <span class="eyebrow">Leadership</span>
+            <h2 class="name" id="founder-heading">Er. Faiz</h2>
+            <p class="role">
+              Founder &amp; Director
+              <span>Civil Engineer</span>
+            </p>
+            <p>
+              Er. Faiz leads ARCHBUILD by Faiz &amp; Associates, bringing a civil engineering perspective to architecture, planning and construction-related work.
+            </p>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <h2>Have a space in mind?</h2>
-
-        <p>
-          Tell us what you are planning.
-          We’ll help you take the next step.
+    <!-- ================= CONTACT CTA ================= -->
+    <section class="contact-cta" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <span class="eyebrow reveal">Let's Talk</span>
+        <h2 id="contact-heading" class="reveal" data-delay="1">
+          Let's Discuss Your <span class="serif">Project.</span>
+        </h2>
+        <p class="reveal" data-delay="2">
+          Have an idea, a project requirement or a space you want to transform? Get in touch with ARCHBUILD to discuss your requirements.
         </p>
-
-      </div>
-
-      <a class="btn" href="https://wa.me/919471537238">
-        Start a Conversation
-        <i data-lucide="arrow-up-right"></i>
-      </a>
-
-    </div>
-
-  </div>
-</section>
-
-</main>
-
-
-<!-- FOOTER -->
-
-<footer>
-  <div class="wrap">
-
-    <div class="footer-grid">
-
-      <div class="footer-about">
-
-        <a class="brand" href="./index.html" aria-label="ARCHBUILD home">
-
-          <img class="brand-wordmark"
-               src="./src/IMG_20261217_171604.png"
-               alt="ARCHBUILD">
-
-        </a>
-
-        <p>
-          Architecture, interior design, planning and
-          construction services in Ranchi, Jharkhand.
-        </p>
-
-        <div class="footer-tagline">
-          Turning Dreams into Reality.
-        </div>
-
-        <div class="footer-socials">
-
-          <a href="https://www.instagram.com/archbuild2016/"
-             aria-label="Instagram">
-            <i data-lucide="instagram"></i>
+        <div class="reveal" data-delay="3">
+          <a href="mailto:faizassociates.rnc@gmail.com" class="btn btn-primary">
+            Contact ARCHBUILD
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
           </a>
-
-          <a href="https://wa.me/919471537238"
-             aria-label="WhatsApp">
-            <i data-lucide="message-circle"></i>
-          </a>
-
-        </div>
-
-      </div>
-
-
-      <div>
-        <h4>QUICK LINKS</h4>
-
-        <div class="footer-links">
-          <a href="./about.html">About Us</a>
-          <a href="./services.html">Services</a>
-          <a href="./projects.html">Projects</a>
-          <a href="./contact.html">Contact</a>
         </div>
       </div>
+    </section>
 
+  </main>
 
-      <div>
-        <h4>OUR SERVICES</h4>
-
-        <div class="footer-links">
-          <a href="./architecture.html">Architecture</a>
-          <a href="./interior.html">Interior Design</a>
-          <a href="./construction.html">Construction</a>
-          <a href="./planning.html">Planning & Approvals</a>
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">ARCHBUILD</span>
+          <span class="brand-sub">by Faiz &amp; Associates</span>
+          <p class="tagline">Turning Dreams into Reality.</p>
+          <p class="services-line">Architecture | Interior Design | Construction | Planning</p>
+          <p class="loc">Ranchi, Jharkhand, India.</p>
         </div>
-      </div>
 
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#founder">Founder</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
 
-      <div>
-        <h4>GET IN TOUCH</h4>
-
-        <div class="footer-links">
-          <a href="tel:+919471537238">+91 94715 37238</a>
-          <a href="mailto:faizassociates.rnc@gmail.com">
-            faizassociates.rnc@gmail.com
-          </a>
-
-          <p>
-            G-8, Coral Tower, Lalpur Chowk,<br>
-            Ranchi – 834001, Jharkhand.
-          </p>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+919471537238">+91 94715 37238</a></li>
+            <li><a href="tel:+919386991602">+91 93869 91602</a></li>
+            <li><a href="mailto:faizassociates.rnc@gmail.com">faizassociates.rnc@gmail.com</a></li>
+            <li>
+              <a href="https://www.instagram.com/archbuild2016/" target="_blank" rel="noopener noreferrer">Instagram: @archbuild2016</a>
+            </li>
+            <li>
+              <span>G-8, Coral Tower, Beside Mall De-Core, Lalpur Chowk, Ranchi – 834001, Jharkhand.</span>
+            </li>
+          </ul>
         </div>
       </div>
 
+      <div class="footer-bottom">
+        <span>© 2026 ARCHBUILD by Faiz &amp; Associates. All Rights Reserved.</span>
+        <span>Turning Dreams into Reality.</span>
+      </div>
     </div>
+  </footer>
 
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    /* ---------- Sticky header ---------- */
+    const header = document.getElementById('siteHeader');
+    let lastY = window.scrollY;
 
-    <div class="footer-bottom">
-
-      <span>
-        © 2026 ARCHBUILD — by Faiz & Associates.
-        All rights reserved.
-      </span>
-
-      <span class="disclaimer">
-        Website imagery may include illustrative design
-        references. Project visuals are not represented
-        as completed commissions unless stated.
-      </span>
-
-    </div>
-
-  </div>
-</footer>
-
-
-<!-- FLOATING WHATSAPP -->
-
-<a class="whatsapp-float"
-   href="https://wa.me/919471537238"
-   aria-label="Chat with ARCHBUILD on WhatsApp">
-
-  <i data-lucide="message-circle"></i>
-
-</a>
-
-
-<!-- MOBILE NAVIGATION -->
-
-<script>
-(() => {
-
-  const menu = document.getElementById("menuBtn");
-  const links = document.getElementById("navLinks");
-  const header = document.getElementById("header");
-
-  const drawIcon = (open) => {
-
-    if (!menu) return;
-
-    menu.innerHTML = open
-      ? '<i data-lucide="x"></i>'
-      : '<i data-lucide="menu"></i>';
-
-    if (window.lucide) {
-      window.lucide.createIcons();
+    function onScroll() {
+      const y = window.scrollY;
+      header.classList.toggle('is-stuck', y > 12);
+      lastY = y;
     }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-  };
+    /* ---------- Mobile nav ---------- */
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
 
-  if (menu && links) {
-
-    menu.addEventListener("click", () => {
-
-      const open = links.classList.toggle("open");
-
-      menu.setAttribute("aria-expanded", String(open));
-
-      menu.setAttribute(
-        "aria-label",
-        open ? "Close menu" : "Open menu"
-      );
-
-      drawIcon(open);
-
+    navToggle.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      navLinks.classList.toggle('is-open', !open);
     });
 
-    links.querySelectorAll("a").forEach((link) => {
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('is-open');
+      });
+    });
 
-      link.addEventListener("click", () => {
+    /* ---------- Scroll reveal (IntersectionObserver) ---------- */
+    const reveals = document.querySelectorAll('.reveal');
 
-        links.classList.remove("open");
-
-        menu.setAttribute("aria-expanded", "false");
-
-        menu.setAttribute("aria-label", "Open menu");
-
-        drawIcon(false);
-
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: '0px 0px -8% 0px'
       });
 
-    });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('is-in'));
+    }
 
-  }
-
-
-  if (header) {
-
-    const updateHeader = () => {
-
-      header.classList.toggle(
-        "scrolled",
-        window.scrollY > 35
-      );
-
-    };
-
-    window.addEventListener(
-      "scroll",
-      updateHeader,
-      { passive: true }
-    );
-
-    updateHeader();
-
-  }
-
-})();
-</script>
-
-
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-<script src="./animations.js?v=2" defer></script>
+    /* ---------- Reduced motion guard ---------- */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      reveals.forEach(el => el.classList.add('is-in'));
+    }
+  </script>
 
 </body>
 </html>
