@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -320,6 +319,39 @@
       100% {
         transform:translate(-50%,-18px) scale(1.04);
         opacity:.075;
+      }
+    }
+
+    /* BACKGROUND TEXT ANIMATION */
+    .hero-bg-text {
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(6rem, 22vw, 20rem);
+      letter-spacing: .06em;
+      line-height: 1;
+      color: var(--ink);
+      opacity: .035;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      animation: bgTextDrift 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgTextDrift {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: .035;
+        letter-spacing: .06em;
+      }
+      100% {
+        transform: translate(-50%, -54%) scale(1.06);
+        opacity: .06;
+        letter-spacing: .1em;
       }
     }
 
@@ -992,7 +1024,7 @@
     }
 
     @media(prefers-reduced-motion:reduce) {
-      .hero-watermark,.scroll-cue .line { animation:none; }
+      .hero-watermark,.scroll-cue .line,.hero-bg-text { animation:none; }
       .visual-card img,.team-photo img { transition:none; }
     }
   </style>
@@ -1034,6 +1066,8 @@
         alt=""
         aria-hidden="true"
       >
+
+      <div class="hero-bg-text" aria-hidden="true">ARCHBUILD</div>
 
       <div class="wrap hero-inner">
         <div class="hero-brand reveal">
