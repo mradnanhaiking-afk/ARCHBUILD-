@@ -57,6 +57,18 @@
       padding-inline:var(--gutter);
     }
 
+    /* ============ SCROLL PROGRESS BAR ============ */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
     .eyebrow {
       font-family:var(--font-head);
       font-size:.72rem;
@@ -80,53 +92,86 @@
       font-style:italic;
     }
 
+    /* ============ REVEAL SYSTEM (enhanced) ============ */
     .reveal {
       opacity:0;
-      transform:translateY(28px);
-      transition:opacity var(--dur-med) var(--ease-out),transform var(--dur-med) var(--ease-out);
+      transform:translateY(40px) scale(0.98);
+      transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);
       will-change:opacity,transform;
     }
-    .reveal.is-in { opacity:1; transform:translateY(0); }
-    .reveal[data-delay="1"] { transition-delay:.08s; }
-    .reveal[data-delay="2"] { transition-delay:.16s; }
-    .reveal[data-delay="3"] { transition-delay:.24s; }
-    .reveal[data-delay="4"] { transition-delay:.32s; }
+    .reveal.is-in { opacity:1; transform:translateY(0) scale(1); }
 
-    /* ADDED ANIMATIONS ONLY */
+    /* Stagger delays */
+    .reveal[data-delay="1"] { transition-delay:.1s; }
+    .reveal[data-delay="2"] { transition-delay:.2s; }
+    .reveal[data-delay="3"] { transition-delay:.3s; }
+    .reveal[data-delay="4"] { transition-delay:.4s; }
+    .reveal[data-delay="5"] { transition-delay:.5s; }
+    .reveal[data-delay="6"] { transition-delay:.6s; }
+
+    /* Slide-in from left */
+    .reveal-left {
+      opacity:0;
+      transform:translateX(-50px);
+      transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);
+    }
+    .reveal-left.is-in { opacity:1; transform:translateX(0); }
+
+    /* Slide-in from right */
+    .reveal-right {
+      opacity:0;
+      transform:translateX(50px);
+      transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);
+    }
+    .reveal-right.is-in { opacity:1; transform:translateX(0); }
+
+    /* Scale-in */
+    .reveal-scale {
+      opacity:0;
+      transform:scale(0.92);
+      transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);
+    }
+    .reveal-scale.is-in { opacity:1; transform:scale(1); }
+
+    /* ============ ENHANCED SECTION ANIMATIONS ============ */
     .team-card.reveal .team-photo img {
-      transform:scale(1.045);
-      transition:transform 1.2s var(--ease-out);
+      transform:scale(1.08);
+      transition:transform 1.4s var(--ease-out);
     }
     .team-card.reveal.is-in .team-photo img {
       transform:scale(1);
     }
+    .team-card:hover .team-photo img { transform:scale(1.03); }
 
     .visual-card.reveal img {
-      transform:scale(1.07);
-      transition:transform 1.4s var(--ease-out);
+      transform:scale(1.1);
+      transition:transform 1.6s var(--ease-out);
     }
     .visual-card.reveal.is-in:not(:hover) img {
       transform:scale(1);
     }
     .visual-card.reveal:hover img {
-      transform:scale(1.035);
+      transform:scale(1.04);
     }
 
     .service-item {
       transition:
         background var(--dur-fast),
-        transform .55s var(--ease-out);
+        transform .6s var(--ease-out),
+        box-shadow .6s var(--ease-out);
     }
     .service-item:hover {
-      transform:translateY(-7px);
+      transform:translateY(-10px);
+      background:rgba(246,244,239,.06);
+      box-shadow:0 20px 40px -20px rgba(176,141,87,.3);
     }
 
     .intro-visual.reveal .placeholder {
       opacity:0;
-      transform:translateY(16px);
+      transform:translateY(20px);
       transition:
-        opacity .9s var(--ease-out) .2s,
-        transform .9s var(--ease-out) .2s;
+        opacity 1.1s var(--ease-out) .3s,
+        transform 1.1s var(--ease-out) .3s;
     }
     .intro-visual.reveal.is-in .placeholder {
       opacity:1;
@@ -134,15 +179,143 @@
     }
 
     .project-feature.reveal .project-image img {
-      transform:scale(1.06);
-      transition:transform 1.4s var(--ease-out);
+      transform:scale(1.08);
+      transition:transform 1.6s var(--ease-out);
     }
     .project-feature.reveal.is-in .project-image img {
       transform:scale(1);
     }
+    .project-feature:hover .project-image img {
+      transform:scale(1.04);
+    }
+
+    /* ============ FLOATING BACKGROUND SHAPES ============ */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(60px);
+      opacity: 0.35;
+    }
+    .floating-shape.shape-1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(176, 141, 87, 0.25);
+      top: 10%;
+      right: 5%;
+      animation: floatShape1 18s ease-in-out infinite alternate;
+    }
+    .floating-shape.shape-2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(14, 14, 14, 0.12);
+      bottom: 15%;
+      left: 5%;
+      animation: floatShape2 22s ease-in-out infinite alternate;
+    }
+    .floating-shape.shape-3 {
+      width: 250px;
+      height: 250px;
+      background: rgba(176, 141, 87, 0.15);
+      top: 40%;
+      left: 30%;
+      animation: floatShape3 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatShape1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-40px, 60px) scale(1.15); }
+    }
+    @keyframes floatShape2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, -40px) scale(1.1); }
+    }
+    @keyframes floatShape3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 30px) scale(1.2); }
+    }
+
+    /* ============ SHIMMER LINE ============ */
+    .shimmer-line {
+      position: relative;
+      height: 1px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .shimmer-line::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    /* ============ MARQUEE TEXT ============ */
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 1.5rem 0;
+      background: var(--paper-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-track span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--accent-2);
+      padding: 0 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .marquee-track span::after {
+      content: "✦";
+      font-size: 0.8em;
+      color: var(--accent);
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ============ PULSE DOT ============ */
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+      margin-right: 0.5rem;
+    }
+    .pulse-dot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulseDot 2s ease-out infinite;
+    }
+    @keyframes pulseDot {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(3); opacity: 0; }
+    }
 
     @media(prefers-reduced-motion:reduce) {
-      .reveal { opacity:1; transform:none; transition:none; }
+      .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity:1; transform:none; transition:none; }
       html { scroll-behavior:auto; }
       .team-card.reveal .team-photo img,
       .visual-card.reveal img,
@@ -156,6 +329,7 @@
         transition:none;
       }
       .service-item { transition:none; }
+      .floating-shape, .shimmer-line::after, .marquee-track, .pulse-dot::before { animation:none; }
     }
 
     /* HEADER */
@@ -185,7 +359,9 @@
       flex:0 0 42px;
       object-fit:contain;
       border-radius:50%;
+      transition: transform .5s var(--ease-out);
     }
+    .brand:hover .brand-circle { transform: rotate(360deg); }
     .brand-logo {
       width:170px;
       height:auto;
@@ -236,9 +412,9 @@
       padding:.72rem 1.25rem;
       border:1px solid var(--ink);
       border-radius:999px;
-      transition:background var(--dur-fast),color var(--dur-fast);
+      transition:background var(--dur-fast),color var(--dur-fast),transform var(--dur-fast);
     }
-    .nav-cta:hover { background:var(--ink); color:var(--paper); }
+    .nav-cta:hover { background:var(--ink); color:var(--paper); transform: translateY(-2px); }
 
     .nav-toggle {
       display:none;
@@ -293,6 +469,11 @@
       background-size:88px 88px;
       mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 78%);
       -webkit-mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 78%);
+      animation: gridShift 40s linear infinite;
+    }
+    @keyframes gridShift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 88px 88px, 88px 88px; }
     }
 
     .hero-watermark {
@@ -325,7 +506,7 @@
     /* BACKGROUND TEXT ANIMATION */
     .hero-bg-text {
       position: absolute;
-      z-index: -1;
+      z-index: 0;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
@@ -335,7 +516,7 @@
       letter-spacing: .06em;
       line-height: 1;
       color: var(--ink);
-      opacity: .035;
+      opacity: .08;
       white-space: nowrap;
       pointer-events: none;
       user-select: none;
@@ -345,17 +526,17 @@
     @keyframes bgTextDrift {
       0% {
         transform: translate(-50%, -50%) scale(1);
-        opacity: .035;
+        opacity: .08;
         letter-spacing: .06em;
       }
       100% {
         transform: translate(-50%, -54%) scale(1.06);
-        opacity: .06;
+        opacity: .14;
         letter-spacing: .1em;
       }
     }
 
-    .hero-inner { position:relative; z-index:1; width:100%; }
+    .hero-inner { position:relative; z-index:2; width:100%; }
     .hero-brand {
       display:flex;
       flex-direction:column;
@@ -403,9 +584,10 @@
       text-transform:uppercase;
       padding:1rem 1.7rem;
       border-radius:999px;
-      transition:transform var(--dur-fast),background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast);
+      transition:transform var(--dur-fast),background var(--dur-fast),color var(--dur-fast),border-color var(--dur-fast),box-shadow var(--dur-fast);
     }
-    .btn svg { width:16px; height:16px; }
+    .btn svg { width:16px; height:16px; transition: transform .4s var(--ease-out); }
+    .btn:hover svg { transform: translateX(4px); }
     .btn-primary {
       background:var(--ink);
       color:var(--paper);
@@ -414,7 +596,8 @@
     .btn-primary:hover {
       background:var(--accent);
       border-color:var(--accent);
-      transform:translateY(-2px);
+      transform:translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(176,141,87,.5);
     }
     .btn-ghost {
       background:transparent;
@@ -423,7 +606,8 @@
     }
     .btn-ghost:hover {
       border-color:var(--ink);
-      transform:translateY(-2px);
+      transform:translateY(-3px);
+      box-shadow: 0 12px 24px -12px rgba(14,14,14,.3);
     }
     .hero-meta {
       display:flex;
@@ -514,6 +698,11 @@
       aspect-ratio:4/5;
       display:grid;
       place-items:center;
+      transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
+    }
+    .intro-visual:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -24px rgba(14,14,14,.35);
     }
     .intro-visual .placeholder {
       text-align:center;
@@ -525,6 +714,11 @@
       height:56px;
       margin:0 auto 1rem;
       opacity:.6;
+      animation: iconFloat 3s ease-in-out infinite alternate;
+    }
+    @keyframes iconFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
     }
     .intro-visual .placeholder small {
       display:block;
@@ -576,7 +770,9 @@
       height:34px;
       margin-bottom:1.4rem;
       color:var(--accent);
+      transition: transform .5s var(--ease-out);
     }
+    .service-item:hover .service-icon { transform: scale(1.2) rotate(-5deg); }
     .service-item h3 {
       font-family:var(--font-head);
       font-weight:600;
@@ -685,6 +881,11 @@
       background:#22211e;
       border:1px solid rgba(246,244,239,.12);
       border-radius:12px;
+      transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
+    }
+    .visual-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -20px rgba(176,141,87,.35);
     }
     .visual-card:first-child { grid-row:span 2; }
     .visual-card-link { display:block; height:100%; }
@@ -733,6 +934,10 @@
       color:var(--paper);
       border-radius:14px;
       overflow:hidden;
+      transition: box-shadow .6s var(--ease-out);
+    }
+    .project-feature:hover {
+      box-shadow: 0 30px 60px -30px rgba(176,141,87,.4);
     }
     .project-image {
       position:relative;
@@ -892,9 +1097,9 @@
     .footer-col a,.footer-col span {
       font-size:.92rem;
       color:var(--ink-soft);
-      transition:color var(--dur-fast);
+      transition:color var(--dur-fast),transform var(--dur-fast);
     }
-    .footer-col a:hover { color:var(--accent-2); }
+    .footer-col a:hover { color:var(--accent-2); transform: translateX(4px); }
     .footer-bottom {
       display:flex;
       flex-wrap:wrap;
@@ -1021,16 +1226,25 @@
         bottom:16px;
       }
       .whatsapp-float svg { width:30px; height:30px; }
+      .floating-shape { display:none; }
     }
 
     @media(prefers-reduced-motion:reduce) {
-      .hero-watermark,.scroll-cue .line,.hero-bg-text { animation:none; }
-      .visual-card img,.team-photo img { transition:none; }
+      .hero-watermark,.scroll-cue .line,.hero-bg-text,
+      .hero-grid,.floating-shape,.marquee-track,
+      .shimmer-line::after,.pulse-dot::before,
+      .intro-visual .placeholder svg { animation:none; }
+      .visual-card img,.team-photo img,
+      .project-image img,.brand-circle,
+      .btn svg,.service-icon { transition:none; }
     }
   </style>
 </head>
 
 <body>
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <header class="site-header" id="siteHeader">
     <div class="wrap nav">
       <a href="index.html" class="brand" aria-label="ARCHBUILD by Faiz & Associates — Home">
@@ -1059,6 +1273,11 @@
     <section class="hero" aria-label="Introduction">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
+
+      <!-- Floating background shapes -->
+      <div class="floating-shape shape-1" aria-hidden="true"></div>
+      <div class="floating-shape shape-2" aria-hidden="true"></div>
+      <div class="floating-shape shape-3" aria-hidden="true"></div>
 
       <img
         class="hero-watermark"
@@ -1105,6 +1324,20 @@
       </div>
     </section>
 
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Architecture</span>
+        <span>Interior Design</span>
+        <span>Construction</span>
+        <span>Planning &amp; Approval</span>
+        <span>Architecture</span>
+        <span>Interior Design</span>
+        <span>Construction</span>
+        <span>Planning &amp; Approval</span>
+      </div>
+    </div>
+
     <section class="section intro" id="about" aria-labelledby="intro-title">
       <div class="wrap">
         <div class="section-head reveal">
@@ -1115,13 +1348,13 @@
         </div>
 
         <div class="intro-grid">
-          <div class="intro-copy reveal" data-delay="1">
+          <div class="intro-copy reveal-left" data-delay="1">
             <p>Every space begins with an idea. At ARCHBUILD, we focus on understanding that idea and translating it into a thoughtful architectural and design solution.</p>
             <p>ARCHBUILD by Faiz &amp; Associates is an architecture and design-focused practice based in Ranchi, Jharkhand — transforming ideas into functional and thoughtfully designed spaces.</p>
             <p>Our work brings together architectural thinking, interior design, construction and planning-related services under one practice.</p>
           </div>
 
-          <div class="intro-visual reveal" data-delay="2">
+          <div class="intro-visual reveal-right" data-delay="2">
             <div class="placeholder">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/>
@@ -1205,7 +1438,7 @@
         </div>
 
         <div class="team-grid">
-          <article class="team-card reveal">
+          <article class="team-card reveal-scale">
             <div class="team-photo">
               <img src="src/src/IMG-20261217-WA0003.jpg" alt="ARCHBUILD team member" loading="lazy">
             </div>
@@ -1215,7 +1448,7 @@
             </div>
           </article>
 
-          <article class="team-card reveal" data-delay="1">
+          <article class="team-card reveal-scale" data-delay="1">
             <div class="team-photo">
               <img src="src/src/IMG-20261217-WA0004.jpg" alt="ARCHBUILD team member" loading="lazy">
             </div>
@@ -1225,7 +1458,7 @@
             </div>
           </article>
 
-          <article class="team-card reveal" data-delay="2">
+          <article class="team-card reveal-scale" data-delay="2">
             <div class="team-photo">
               <img src="src/src/IMG-20261217-WA0005.jpg" alt="ARCHBUILD team member" loading="lazy">
             </div>
@@ -1252,7 +1485,7 @@
         </div>
 
         <div class="visual-grid">
-          <article class="visual-card reveal">
+          <article class="visual-card reveal-scale">
             <a class="visual-card-link" href="src/src/src/IMG-20261217-WA0006.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open architectural visualization image">
               <img src="src/src/src/IMG-20261217-WA0006.jpg" alt="ARCHBUILD architectural visualization 01" loading="lazy">
             </a>
@@ -1262,7 +1495,7 @@
             </div>
           </article>
 
-          <article class="visual-card reveal" data-delay="1">
+          <article class="visual-card reveal-scale" data-delay="1">
             <a class="visual-card-link" href="src/src/src/IMG-20261217-WA0007.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open building design image">
               <img src="src/src/src/IMG-20261217-WA0007.jpg" alt="ARCHBUILD architectural visualization 02" loading="lazy">
             </a>
@@ -1272,7 +1505,7 @@
             </div>
           </article>
 
-          <article class="visual-card reveal" data-delay="2">
+          <article class="visual-card reveal-scale" data-delay="2">
             <a class="visual-card-link" href="src/src/src/IMG-20261217-WA0009.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open architectural project image">
               <img src="src/src/src/IMG-20261217-WA0009.jpg" alt="ARCHBUILD architectural visualization 03" loading="lazy">
             </a>
@@ -1295,7 +1528,7 @@
           </h2>
         </div>
 
-        <article class="project-feature reveal">
+        <article class="project-feature reveal-scale">
           <div class="project-image">
             <img
               src="src/src/src/IMG-20261217-WA0008 - Copy.jpg"
@@ -1398,9 +1631,16 @@
 
   <script>
     const header = document.getElementById('siteHeader');
+    const scrollProgress = document.getElementById('scrollProgress');
 
     function onScroll() {
       header.classList.toggle('is-stuck', window.scrollY > 12);
+
+      // Scroll progress bar
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = progress + '%';
     }
 
     onScroll();
@@ -1422,7 +1662,8 @@
       });
     });
 
-    const reveals = document.querySelectorAll('.reveal');
+    // All reveal variants
+    const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
@@ -1432,7 +1673,7 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
       reveals.forEach(el => io.observe(el));
     } else {
