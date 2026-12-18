@@ -93,9 +93,70 @@
     .reveal[data-delay="3"] { transition-delay:.24s; }
     .reveal[data-delay="4"] { transition-delay:.32s; }
 
+    /* ADDED ANIMATIONS ONLY */
+    .team-card.reveal .team-photo img {
+      transform:scale(1.045);
+      transition:transform 1.2s var(--ease-out);
+    }
+    .team-card.reveal.is-in .team-photo img {
+      transform:scale(1);
+    }
+
+    .visual-card.reveal img {
+      transform:scale(1.07);
+      transition:transform 1.4s var(--ease-out);
+    }
+    .visual-card.reveal.is-in:not(:hover) img {
+      transform:scale(1);
+    }
+    .visual-card.reveal:hover img {
+      transform:scale(1.035);
+    }
+
+    .service-item {
+      transition:
+        background var(--dur-fast),
+        transform .55s var(--ease-out);
+    }
+    .service-item:hover {
+      transform:translateY(-7px);
+    }
+
+    .intro-visual.reveal .placeholder {
+      opacity:0;
+      transform:translateY(16px);
+      transition:
+        opacity .9s var(--ease-out) .2s,
+        transform .9s var(--ease-out) .2s;
+    }
+    .intro-visual.reveal.is-in .placeholder {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .project-feature.reveal .project-image img {
+      transform:scale(1.06);
+      transition:transform 1.4s var(--ease-out);
+    }
+    .project-feature.reveal.is-in .project-image img {
+      transform:scale(1);
+    }
+
     @media(prefers-reduced-motion:reduce) {
       .reveal { opacity:1; transform:none; transition:none; }
       html { scroll-behavior:auto; }
+      .team-card.reveal .team-photo img,
+      .visual-card.reveal img,
+      .project-feature.reveal .project-image img {
+        transform:none;
+        transition:none;
+      }
+      .intro-visual.reveal .placeholder {
+        opacity:1;
+        transform:none;
+        transition:none;
+      }
+      .service-item { transition:none; }
     }
 
     /* HEADER */
