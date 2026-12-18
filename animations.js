@@ -14,9 +14,7 @@
 
   const mobileQuery = window.matchMedia("(max-width: 800px)");
 
-  /* ==========================================
-     ARCHBUILD MOTION STYLES
-  ========================================== */
+  /* ARCHBUILD MOTION STYLES */
 
   const style = document.createElement("style");
 
@@ -95,15 +93,11 @@
 
   document.head.appendChild(style);
 
-  /* ==========================================
-     CONTENT LAYER
-  ========================================== */
+  /* CONTENT LAYER */
 
   body.style.isolation = "isolate";
 
-  /* ==========================================
-     BLUEPRINT CANVAS
-  ========================================== */
+  /* BLUEPRINT CANVAS */
 
   let canvas = null;
   let ctx = null;
@@ -227,7 +221,6 @@
     drawGrid();
 
     const scale = mobileQuery.matches ? 0.75 : 1;
-
     const offsetX = mobileQuery.matches ? 0 : width * 0.025;
 
     ctx.save();
@@ -368,9 +361,7 @@
 
   startCanvas();
 
-  /* ==========================================
-     SCROLL PROGRESS
-  ========================================== */
+  /* SCROLL PROGRESS */
 
   const progress = document.createElement("div");
 
@@ -404,9 +395,7 @@
 
   updateProgress();
 
-  /* ==========================================
-     SCROLL REVEAL
-  ========================================== */
+  /* SCROLL REVEAL */
 
   const revealItems = document.querySelectorAll(".reveal");
 
@@ -441,9 +430,7 @@
     });
   }
 
-  /* ==========================================
-     ACTIVE NAVIGATION
-  ========================================== */
+  /* ACTIVE NAVIGATION */
 
   const currentPath = window.location.pathname.split("/").pop() || "index.html";
 
@@ -462,9 +449,7 @@
     }
   });
 
-  /* ==========================================
-     HEADER SCROLL STATE
-  ========================================== */
+  /* HEADER SCROLL STATE */
 
   const header = document.querySelector(
     "header, .site-header, .main-header, #header"
@@ -482,9 +467,7 @@
     updateHeader();
   }
 
-  /* ==========================================
-     LUCIDE ICONS
-  ========================================== */
+  /* LUCIDE ICONS */
 
   function renderIcons() {
     try {
