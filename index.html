@@ -128,6 +128,33 @@
     }
     .reveal-scale.is-in { opacity:1; transform:scale(1); }
 
+    /* ============ HERO — FLOOR PLAN IMAGE (NAKSHA) ============ */
+    /* Ye layer sabse neeche hai — z-index -4 */
+    /* Animations (blueprint, symbols, sweep, corners) iske upar hain */
+    .hero-plan {
+      position: absolute;
+      inset: 0;
+      z-index: -4;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-plan img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.22;
+      filter: grayscale(0.1) contrast(1.05) brightness(1.04);
+      animation: planZoom 24s ease-in-out infinite alternate;
+    }
+    @keyframes planZoom {
+      0%   { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
     /* ============ HERO — BLUEPRINT LINE ANIMATION ============ */
     .hero-blueprint {
       position: absolute;
@@ -379,7 +406,7 @@
       .intro-visual.reveal .placeholder { opacity:1; transform:none; transition:none; }
       .service-item { transition:none; }
       .hero-blueprint .bp-line, .hero-symbol, .hero-sweep,
-      .hero-corner, .hero-vgrid, .marquee-track { animation:none; opacity:1; stroke-dashoffset:0; }
+      .hero-corner, .hero-vgrid, .marquee-track, .hero-plan img { animation:none; opacity:1; stroke-dashoffset:0; }
     }
 
     /* HEADER */
@@ -1188,13 +1215,14 @@
       .whatsapp-float { width:56px; height:56px; right:16px; bottom:16px; }
       .whatsapp-float svg { width:30px; height:30px; }
       .hero-symbol { display:none; }
+      .hero-plan img { opacity: 0.16; }
     }
     @media(prefers-reduced-motion:reduce) {
       .hero-watermark,.scroll-cue .line,.hero-bg-text,
       .hero-grid,.marquee-track,
       .intro-visual .placeholder svg,
       .hero-blueprint .bp-line,.hero-symbol,.hero-sweep,
-      .hero-corner,.hero-vgrid { animation:none; }
+      .hero-corner,.hero-vgrid,.hero-plan img { animation:none; }
       .visual-card img,.team-photo img,
       .project-image img,.brand-circle,
       .btn svg,.service-icon { transition:none; }
@@ -1235,60 +1263,53 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
 
+      <!-- Floor plan / Naksha image — sabse neeche (z-index -4) -->
+      <div class="hero-plan" aria-hidden="true">
+        <img src="floor-house-plan.jpg" alt="" loading="eager">
+      </div>
+
       <!-- Vertical grid lines -->
       <div class="hero-vgrid" aria-hidden="true"></div>
 
-      <!-- Blueprint SVG line drawing -->
+      <!-- Blueprint SVG line drawing — image ke upar -->
       <div class="hero-blueprint" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <!-- Building outline -->
           <path class="bp-line bp-1" d="M900 700 L900 250 L1050 150 L1200 250 L1200 700 Z"/>
-          <!-- Roof detail -->
           <path class="bp-line bp-2" d="M900 250 L1050 150 L1200 250"/>
-          <!-- Vertical divisions -->
           <path class="bp-line bp-3" d="M975 700 L975 215"/>
           <path class="bp-line bp-4" d="M1125 700 L1125 215"/>
-          <!-- Floor lines -->
           <path class="bp-line bp-5" d="M900 400 L1200 400"/>
           <path class="bp-line bp-6" d="M900 550 L1200 550"/>
-          <!-- Window grid -->
           <path class="bp-line bp-7" d="M930 430 L930 480 M970 430 L970 480 M1010 430 L1010 480 M1050 430 L1050 480 M1090 430 L1090 480 M1130 430 L1130 480 M1170 430 L1170 480"/>
-          <!-- Ground line -->
           <path class="bp-line bp-8" d="M820 700 L1280 700"/>
-          <!-- Dimension lines -->
           <path class="bp-line bp-9" d="M840 250 L840 700 M840 250 L850 260 M840 250 L830 260 M840 700 L850 690 M840 700 L830 690"/>
           <path class="bp-line bp-10" d="M900 720 L1200 720 M900 720 L910 730 M900 720 L910 710 M1200 720 L1190 730 M1200 720 L1190 710"/>
         </svg>
       </div>
 
-      <!-- Floating architectural symbols -->
+      <!-- Floating architectural symbols — image ke upar -->
       <div class="hero-symbols" aria-hidden="true">
-        <!-- Compass / drafting tool -->
         <div class="hero-symbol sym-1">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 3v18M7 21l5-18 5 18M9 17h6"/>
           </svg>
         </div>
-        <!-- Ruler -->
         <div class="hero-symbol sym-2">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <rect x="2" y="9" width="20" height="6" rx="1"/>
             <path d="M6 9v3M10 9v3M14 9v3M18 9v3"/>
           </svg>
         </div>
-        <!-- T-square / grid -->
         <div class="hero-symbol sym-3">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M3 5h18M12 5v16M7 21h10"/>
           </svg>
         </div>
-        <!-- Set square / triangle -->
         <div class="hero-symbol sym-4">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M3 21L21 21L3 3Z"/>
           </svg>
         </div>
-        <!-- Pencil -->
         <div class="hero-symbol sym-5">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 20h9M16.5 3.5l4 4L7 21H3v-4L16.5 3.5z"/>
@@ -1296,10 +1317,10 @@
         </div>
       </div>
 
-      <!-- Gradient sweep -->
+      <!-- Gradient sweep — image ke upar -->
       <div class="hero-sweep" aria-hidden="true"></div>
 
-      <!-- Corner brackets -->
+      <!-- Corner brackets — image ke upar -->
       <div class="hero-corners" aria-hidden="true">
         <div class="hero-corner tl"></div>
         <div class="hero-corner tr"></div>
