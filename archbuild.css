@@ -1274,3 +1274,75 @@ html{scroll-behavior:smooth}
 @media(max-width:800px){.hero-photo{transform:none!important}.hero-photo:after{animation-duration:11s}.building-gallery img,.team-photo img{transform:none!important}.reveal{transform:translate3d(0,22px,0);filter:none}}
 @media(hover:none){.hero-photo:after{display:none}.building-gallery figure:hover img,.team-photo:hover img{transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;filter:none!important}.hero-photo,.hero-photo>img,.building-gallery img,.team-photo img{transform:none!important;transition:none!important}.hero-photo:after,.hero-copy .eyebrow,.hero-copy h1,.hero-copy .hero-desc,.hero-copy .hero-actions{animation:none!important}}
+
+
+
+/* ARCHBUILD — refined identity system inspired by Font in Logo + Iconly */
+:root{
+  --font-display:"Manrope",sans-serif;
+  --font-body:"DM Sans",sans-serif;
+  --font-accent:"DM Serif Display",Georgia,serif;
+  --ease-architect:cubic-bezier(.19,1,.22,1);
+}
+body{font-family:var(--font-body);letter-spacing:-.01em}
+h1,h2,h3,h4,.title,.brand-name,.photo-caption h3,.form-card h3,.loan-visual h3,.score-info strong{
+  font-family:var(--font-display)!important;
+  letter-spacing:-.045em;
+  font-weight:600;
+}
+.hero h1,.title{font-weight:600;letter-spacing:-.055em}
+.hero h1 em,.about-copy .gold,.photo-caption h3{
+  font-family:var(--font-accent)!important;
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:-.035em;
+}
+p,.copy,.hero-desc{font-family:var(--font-body);letter-spacing:0}
+.eyebrow,.step-no,.nav-links a,.nav-cta,.btn,.btn-outline{font-family:var(--font-display);letter-spacing:.12em}
+.brand img{object-fit:contain}
+.brand-wordmark{width:clamp(145px,16vw,190px)!important;height:auto!important;max-height:48px}
+header{background:rgba(7,11,8,.78);backdrop-filter:blur(24px) saturate(145%);border-bottom:1px solid rgba(255,255,255,.09)}
+header.scrolled{background:rgba(7,11,8,.94)}
+.nav-links{gap:clamp(14px,2vw,27px)}
+.nav-links a{font-size:10px;letter-spacing:.09em}
+.nav-links a:after{height:1px;background:linear-gradient(90deg,var(--accent),rgba(239,68,68,.8))}
+.btn,.btn-outline,.nav-cta{border-radius:2px;min-height:48px;font-size:10px;letter-spacing:.1em;box-shadow:none}
+.btn{background:var(--accent);border-color:var(--accent);color:#07110b}
+.btn:before,.btn-outline:before,.nav-cta:before,.theme-toggle:before,.menu-btn:before,.footer-socials a:before{display:none!important;animation:none!important}
+.btn:after,.btn-outline:after,.nav-cta:after,.theme-toggle:after,.menu-btn:after,.footer-socials a:after{display:none!important}
+.btn:hover,.nav-cta:hover{background:#32dc8c;color:#06100a;translate:0 -2px;box-shadow:0 12px 30px rgba(32,200,120,.15);letter-spacing:.1em}
+.btn-outline:hover{background:rgba(32,200,120,.08);translate:0 -2px;box-shadow:none;letter-spacing:.1em}
+.menu-btn{display:none;border-radius:2px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.menu-btn:before,.menu-btn:after{display:none!important}
+.menu-btn svg{width:19px;height:19px;stroke-width:1.6}
+.hero{min-height:min(850px,100svh);padding-top:150px}
+.hero h1{max-width:720px}
+.hero-visual:before,.hero-visual:after,.hero:after{opacity:.08}
+.hero-photo{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.035);backdrop-filter:blur(12px);padding:8px}
+.hero-photo img:not(.hero-archbuild-frame img){filter:saturate(.86) contrast(1.04)}
+.hero-photo:after{background:linear-gradient(0deg,rgba(5,10,7,.78),transparent 65%)}
+.hero-archbuild-frame{background:rgba(8,13,10,.64);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(18px)}
+.hero-badge,.score-card,.hero-stamp{border:1px solid rgba(255,255,255,.14);background:rgba(10,17,12,.78);backdrop-filter:blur(18px);box-shadow:0 18px 55px rgba(0,0,0,.26)}
+.hero-badge-icon,.location-pin-icon,.feature-icon{display:grid;place-items:center}
+.hero-badge-icon svg,.location-pin-icon svg,.feature-icon svg,.icon-inline svg{width:22px;height:22px;stroke-width:1.55}
+.location-pin-icon svg{width:27px;height:27px}
+.feature-icon svg{width:27px;height:27px}
+.marquee{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.1)}
+.marquee span{font-family:var(--font-display);letter-spacing:.16em}
+section{scroll-margin-top:100px}
+.building-gallery figure,.team-photo,.service,.feature,.step,.why-item{transition:transform .65s var(--ease-architect),border-color .45s ease,background .45s ease,box-shadow .45s ease!important}
+.building-gallery figure:hover,.team-photo:hover{transform:translateY(-4px)}
+.service:hover,.feature:hover{transform:translateY(-5px);box-shadow:0 18px 55px rgba(0,0,0,.25)}
+.service,.feature,.step{border-color:rgba(255,255,255,.1)}
+.footer-socials a{border-radius:2px}
+.whatsapp-float{border-radius:50%}
+@media(max-width:800px){
+  .menu-btn{display:grid;place-items:center}
+  .brand-wordmark{width:148px!important;max-height:42px}
+  .nav-links{background:rgba(7,11,8,.97);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12)}
+  .hero{min-height:auto;padding:125px 0 65px}
+  .hero h1{letter-spacing:-.045em}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
