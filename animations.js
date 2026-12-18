@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.lucide) window.lucide.createIcons();
   const root = document.documentElement;
   const body = document.body;
   if (!body || body.dataset.archbuildMotionReady === "true") return;
