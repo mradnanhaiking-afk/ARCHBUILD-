@@ -51,26 +51,29 @@
     }
 
     .reveal {
-      opacity: 1 !important;
-      visibility: visible !important;
-      transform: none !important;
-      filter: none !important;
+      opacity: 0;
+      visibility: visible;
+      transform: translate3d(0, 36px, 0) scale(0.985);
+      filter: blur(3px);
+      will-change: opacity, transform, filter;
     }
 
     .reveal.archbuild-reveal-visible {
-      animation: archbuildReveal 0.85s cubic-bezier(
+      animation: archbuildReveal 0.95s cubic-bezier(
         0.22, 1, 0.36, 1
       ) both;
     }
 
     @keyframes archbuildReveal {
       from {
-        opacity: 0.35;
-        transform: translate3d(0, 24px, 0);
+        opacity: 0;
+        filter: blur(3px);
+        transform: translate3d(0, 36px, 0) scale(0.985);
       }
       to {
         opacity: 1;
-        transform: translate3d(0, 0, 0);
+        filter: blur(0);
+        transform: translate3d(0, 0, 0) scale(1);
       }
     }
 
