@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — ARCHBUILD by Faiz & Associates</title>
-  <meta name="description" content="About ARCHBUILD by Faiz & Associates — the architecture and design identity of Faiz & Associates, based in Ranchi, Jharkhand. Building Ideas Into Spaces." />
+  <title>About — ARCHBUILD by Faiz &amp; Associates</title>
+  <meta name="description" content="About ARCHBUILD by Faiz &amp; Associates — the architecture and design identity of Faiz &amp; Associates, based in Ranchi, Jharkhand. Building Ideas Into Spaces." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 
   <style>
     /* ============================================================
-       ARCHBUILD — DESIGN TOKENS (shared with index.html)
+       ARCHBUILD — DESIGN TOKENS  (same as index.html)
        ============================================================ */
     :root {
       --ink:        #0e0e0e;
@@ -41,9 +41,6 @@
       --radius:     14px;
     }
 
-    /* ============================================================
-       RESET
-       ============================================================ */
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
     body {
@@ -60,9 +57,6 @@
     button { font: inherit; cursor: pointer; }
     ::selection { background: var(--accent); color: var(--white); }
 
-    /* ============================================================
-       UTILITIES
-       ============================================================ */
     .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
     .eyebrow {
       font-family: var(--font-head);
@@ -83,9 +77,7 @@
     }
     .serif { font-family: var(--font-serif); font-weight: 400; font-style: italic; }
 
-    /* ============================================================
-       MOTION — reveal system
-       ============================================================ */
+    /* ---------- Reveal motion (same as index) ---------- */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -105,9 +97,7 @@
       html { scroll-behavior: auto; }
     }
 
-    /* ============================================================
-       HEADER / NAV
-       ============================================================ */
+    /* ---------- Header / Nav (same as index) ---------- */
     .site-header {
       position: fixed;
       inset: 0 0 auto 0;
@@ -208,9 +198,30 @@
     .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-    /* ============================================================
-       PAGE HERO (About)
-       ============================================================ */
+    /* ---------- Buttons (same as index) ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 1.7rem;
+      border-radius: 999px;
+      transition: transform var(--dur-fast) var(--ease-out),
+                  background var(--dur-fast) var(--ease-out),
+                  color var(--dur-fast) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
+    }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-primary { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+    /* ---------- Page hero (about) ---------- */
     .page-hero {
       position: relative;
       padding-block: 11rem 4.5rem;
@@ -277,20 +288,19 @@
       font-size: 0.95rem;
     }
 
-    /* ============================================================
-       SECTION SHELL
-       ============================================================ */
-    .section { padding-block: clamp(5rem, 11vw, 9rem); }
+    /* ---------- Section shell (same as index) ---------- */
+    section { position: relative; }
+    .section { padding-block: clamp(5rem, 11vw, 9.5rem); }
     .section-head {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.2rem;
-      margin-bottom: clamp(2.6rem, 6vw, 4.2rem);
+      margin-bottom: clamp(2.6rem, 6vw, 4.5rem);
     }
     .section-title {
       font-family: var(--font-head);
       font-weight: 700;
-      font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+      font-size: clamp(1.9rem, 4.6vw, 3.4rem);
       line-height: 1.06;
       letter-spacing: -0.02em;
       margin: 0;
@@ -298,15 +308,22 @@
     }
     .section-title .serif { color: var(--accent-2); }
 
-    /* ============================================================
-       STORY (About content)
-       ============================================================ */
+    /* ---------- Story ---------- */
     .story { background: var(--paper); }
     .story-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: clamp(2rem, 6vw, 5rem);
       align-items: start;
+    }
+    .story-copy .lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      line-height: 1.3;
+      color: var(--ink);
+      max-width: 30ch;
+      margin: 0 0 1.8rem;
     }
     .story-copy p {
       margin: 0 0 1.25rem;
@@ -315,15 +332,6 @@
       max-width: 56ch;
     }
     .story-copy p:last-child { margin-bottom: 0; }
-    .story-copy .lead {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-      line-height: 1.3;
-      color: var(--ink);
-      max-width: 30ch;
-      margin-bottom: 1.8rem;
-    }
     .story-visual {
       aspect-ratio: 4 / 5;
       border-radius: var(--radius);
@@ -353,9 +361,7 @@
       margin-top: 0.35rem;
     }
 
-    /* ============================================================
-       APPROACH (3 pillars)
-       ============================================================ */
+    /* ---------- Approach (3 pillars) ---------- */
     .approach { background: var(--paper-2); }
     .approach-grid {
       display: grid;
@@ -399,9 +405,7 @@
       line-height: 1.55;
     }
 
-    /* ============================================================
-       FOUNDER BLOCK
-       ============================================================ */
+    /* ---------- Founder (same as index) ---------- */
     .founder { background: var(--paper); }
     .founder-grid {
       display: grid;
@@ -431,7 +435,7 @@
     }
     .founder-copy .name {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-size: clamp(2rem, 4vw, 2.8rem);
       line-height: 1.05;
       margin: 1rem 0 0.3rem;
     }
@@ -452,14 +456,12 @@
       font-size: 0.85rem;
     }
     .founder-copy p {
-      max-width: 54ch;
+      max-width: 52ch;
       color: var(--ink-soft);
       font-size: 1.02rem;
     }
 
-    /* ============================================================
-       PRACTICE / SERVICES LINE
-       ============================================================ */
+    /* ---------- Practice (dark band, same as index services) ---------- */
     .practice { background: var(--ink); color: var(--paper); }
     .practice .eyebrow { color: var(--accent); }
     .practice .section-title { color: var(--paper); }
@@ -492,29 +494,10 @@
       line-height: 1.5;
     }
     .practice-cta { margin-top: 2.6rem; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: var(--font-head);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 1rem 1.7rem;
-      border-radius: 999px;
-      transition: transform var(--dur-fast) var(--ease-out),
-                  background var(--dur-fast) var(--ease-out),
-                  color var(--dur-fast) var(--ease-out),
-                  border-color var(--dur-fast) var(--ease-out);
-    }
-    .btn svg { width: 16px; height: 16px; }
-    .btn-ghost { background: transparent; color: var(--paper); border: 1px solid rgba(246,244,239,0.3); }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .practice .btn-ghost { color: var(--paper); border-color: rgba(246,244,239,0.3); }
+    .practice .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* ============================================================
-       CTA BAND
-       ============================================================ */
+    /* ---------- CTA band (light) ---------- */
     .cta-band {
       background: var(--paper-2);
       text-align: center;
@@ -548,22 +531,8 @@
       color: var(--muted);
       font-size: 1.03rem;
     }
-    .cta-band .btn-primary {
-      background: var(--ink);
-      color: var(--paper);
-      border: 1px solid var(--ink);
-      display: inline-flex;
-    }
-    .cta-band .btn-primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--white);
-      transform: translateY(-2px);
-    }
 
-    /* ============================================================
-       FOOTER
-       ============================================================ */
+    /* ---------- Footer (same as index) ---------- */
     .site-footer {
       background: var(--paper);
       border-top: 1px solid var(--line);
@@ -624,9 +593,7 @@
       letter-spacing: 0.04em;
     }
 
-    /* ============================================================
-       RESPONSIVE
-       ============================================================ */
+    /* ---------- Responsive (same as index + about) ---------- */
     @media (max-width: 1024px) {
       .practice-list { grid-template-columns: repeat(2, 1fr); }
       .practice-item:nth-child(3) { border-left: 0; padding-left: 0; }
@@ -801,202 +768,4 @@
           <article class="approach-item reveal" data-delay="3">
             <span class="approach-num">03</span>
             <svg class="approach-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 20V4h16v16H4zM4 9h16M9 4v16"/>
-            </svg>
-            <h3>Thoughtful Planning</h3>
-            <p>Planning-related requirements considered from the start, according to each project's needs.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FOUNDER ================= -->
-    <section class="section founder" aria-labelledby="founder-heading">
-      <div class="wrap">
-        <div class="founder-grid">
-          <figure class="founder-visual reveal" aria-label="Founder portrait placeholder">
-            <div style="text-align:center">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="4"/>
-                <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
-              </svg>
-              <small>Portrait Placeholder</small>
-            </div>
-          </figure>
-
-          <div class="founder-copy reveal" data-delay="1">
-            <span class="eyebrow">Founder</span>
-            <h2 class="name" id="founder-heading">Er. Faiz</h2>
-            <p class="role">
-              Founder &amp; Director
-              <span>Civil Engineer</span>
-            </p>
-            <p>
-              Er. Faiz leads ARCHBUILD by Faiz &amp; Associates, bringing a civil engineering perspective to architecture, planning and construction-related work.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PRACTICE / SERVICES ================= -->
-    <section class="section practice" aria-labelledby="practice-heading">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">What We Focus On</span>
-          <h2 class="section-title" id="practice-heading">
-            Architecture. Planning. Construction. <span class="serif">Interiors.</span>
-          </h2>
-        </div>
-
-        <div class="practice-list">
-          <article class="practice-item reveal" data-delay="1">
-            <h3>Architectural Design</h3>
-            <p>Concepts, layouts and space planning shaped around the client's vision.</p>
-          </article>
-          <article class="practice-item reveal" data-delay="2">
-            <h3>Interior Design</h3>
-            <p>Functional, comfortable and visually balanced interiors.</p>
-          </article>
-          <article class="practice-item reveal" data-delay="3">
-            <h3>Construction</h3>
-            <p>Translating planned spaces and design requirements into structures.</p>
-          </article>
-          <article class="practice-item reveal" data-delay="4">
-            <h3>Planning &amp; Approval</h3>
-            <p>Planning-related requirements and approval assistance.</p>
-          </article>
-        </div>
-
-        <div class="practice-cta reveal">
-          <a href="services.html" class="btn btn-ghost">
-            View All Services
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CTA BAND ================= -->
-    <section class="cta-band" aria-labelledby="cta-heading">
-      <div class="wrap">
-        <span class="eyebrow reveal">Let's Talk</span>
-        <h2 id="cta-heading" class="reveal" data-delay="1">
-          Have a Space in <span class="serif">Mind?</span>
-        </h2>
-        <p class="reveal" data-delay="2">
-          Connect with ARCHBUILD by Faiz &amp; Associates to discuss your architecture, interior design, construction and planning-related requirements.
-        </p>
-        <div class="reveal" data-delay="3">
-          <a href="contact.html" class="btn btn-primary">
-            Contact ARCHBUILD
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="site-footer" aria-label="Site footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <span class="brand-name">ARCHBUILD</span>
-          <span class="brand-sub">by Faiz &amp; Associates</span>
-          <p class="tagline">Turning Dreams into Reality.</p>
-          <p class="services-line">Architecture | Interior Design | Construction | Planning</p>
-          <p class="loc">Ranchi, Jharkhand, India.</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="tel:+919471537238">+91 94715 37238</a></li>
-            <li><a href="tel:+919386991602">+91 93869 91602</a></li>
-            <li><a href="mailto:faizassociates.rnc@gmail.com">faizassociates.rnc@gmail.com</a></li>
-            <li>
-              <a href="https://www.instagram.com/archbuild2016/" target="_blank" rel="noopener noreferrer">Instagram: @archbuild2016</a>
-            </li>
-            <li>
-              <span>G-8, Coral Tower, Beside Mall De-Core, Lalpur Chowk, Ranchi – 834001, Jharkhand.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 ARCHBUILD by Faiz &amp; Associates. All Rights Reserved.</span>
-        <span>Turning Dreams into Reality.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ================= SCRIPTS ================= -->
-  <script>
-    /* ---------- Sticky header ---------- */
-    const header = document.getElementById('siteHeader');
-    function onScroll() {
-      header.classList.toggle('is-stuck', window.scrollY > 12);
-    }
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    /* ---------- Mobile nav ---------- */
-    const navToggle = document.getElementById('navToggle');
-    const navLinks  = document.getElementById('navLinks');
-
-    navToggle.addEventListener('click', () => {
-      const open = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!open));
-      navLinks.classList.toggle('is-open', !open);
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navToggle.setAttribute('aria-expanded', 'false');
-        navLinks.classList.remove('is-open');
-      });
-    });
-
-    /* ---------- Scroll reveal ---------- */
-    const reveals = document.querySelectorAll('.reveal');
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
-
-      reveals.forEach(el => io.observe(el));
-    } else {
-      reveals.forEach(el => el.classList.add('is-in'));
-    }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      reveals.forEach(el => el.classList.add('is-in'));
-    }
-  </script>
-
-</body>
-</html>
+              <path d="M4 20V4h16v16H4zM4 9h16
